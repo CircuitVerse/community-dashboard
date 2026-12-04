@@ -10,10 +10,9 @@ import RelativeTime from "@/components/RelativeTime";
 import { ActivityGroup } from "@/lib/db";
 import Link from "next/link";
 import {
-  ArrowUpRight,
-  Sparkles,
   ChevronLeft,
   ChevronRight,
+  GitPullRequestArrow,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -187,9 +186,11 @@ export function PaginatedActivitySection({
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-start gap-2 flex-1 min-w-0 sm:items-center">
                       <div className="flex-1 min-w-0">
-                        <p className="truncate text-sm font-medium">
+                        <Link href={activity.link ?? "#"} target="_blank">
+                        <p className="truncate text-sm font-medium hover:underline decoration-2 [text-decoration-skip-ink:none]">
                           {activity.title ?? "Untitled Activity"}
                         </p>
+                        </Link>
                         {activity.repo && (
                           <Badge 
                             variant="outline" 
@@ -202,20 +203,12 @@ export function PaginatedActivitySection({
                       {activity.repo && (
                         <Badge 
                           variant="outline" 
-                          className={`text-xs font-mono shrink-0 hidden sm:block ${getRepoColor(activity.repo)}`}
+                          className={`text-xs font-mono mt-3.5 shrink-0 hidden sm:block ${getRepoColor(activity.repo)}`}
                         >
                           {activity.repo}
                         </Badge>
                       )}
                     </div>
-
-                    <Link
-                      href={activity.link ?? "#"}
-                      target="_blank"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-zinc-400 hover:text-[#50B78B] p-1 shrink-0"
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
                   </div>
 
                   <div className="flex items-center gap-2 mt-0.5 text-xs text-zinc-500">
@@ -239,7 +232,7 @@ export function PaginatedActivitySection({
 
                 {(activity.points ?? 0) > 0 && (
                   <div className="flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-zinc-100 dark:bg-zinc-800">
-                    <Sparkles className="h-3 w-3 text-[#50B78B]" />
+                    <GitPullRequestArrow className="h-3 w-3 text-[#50B78B]" />
                     {activity.points}
                   </div>
                 )}

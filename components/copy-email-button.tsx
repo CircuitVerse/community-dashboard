@@ -37,7 +37,7 @@ export default function CopyEmailButton() {
   };
   return (
     <div className="relative">
-      <Hint label="Email">
+      <Hint label="Tap to Copy">
         <button
           type="button"
           onClick={handleCopy}
@@ -57,7 +57,7 @@ export default function CopyEmailButton() {
       {copied && (
         <div className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap
                         rounded-md bg-zinc-900 px-2 py-1 text-xs text-white
-                        dark:bg-zinc-100 dark:text-zinc-900 shadow-md">
+                        dark:bg-zinc-100 dark:text-green-600 font-semibold shadow-md">
           Email Copied!
         </div>
       )}
