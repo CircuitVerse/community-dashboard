@@ -182,53 +182,46 @@ export function PaginatedActivitySection({
                   </AvatarFallback>
                 </Avatar>
 
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-start gap-2 flex-1 min-w-0 sm:items-center">
-                      <div className="flex-1 min-w-0">
-                        <Link href={activity.link ?? "#"} target="_blank">
-                        <p className="truncate text-sm font-medium hover:underline decoration-2 [text-decoration-skip-ink:none]">
-                          {activity.title ?? "Untitled Activity"}
-                        </p>
-                        </Link>
-                        {activity.repo && (
-                          <Badge 
-                            variant="outline" 
-                            className={`text-xs font-mono shrink-0 mt-1 sm:hidden ${getRepoColor(activity.repo)}`}
-                          >
-                            {activity.repo}
-                          </Badge>
-                        )}
-                      </div>
-                      {activity.repo && (
-                        <Badge 
-                          variant="outline" 
-                          className={`text-xs font-mono mt-3.5 shrink-0 hidden sm:block ${getRepoColor(activity.repo)}`}
-                        >
-                          {activity.repo}
-                        </Badge>
-                      )}
-                    </div>
-                  </div>
+                
+<div className="flex-1 min-w-0">
+  <div className="flex items-start gap-2 flex-1 min-w-0 sm:items-center">
+    <div className="flex-1 min-w-0">
+      {activity.link ? (
+        <Link
+          href={activity.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block truncate text-sm font-medium underline decoration-2 underline-offset-4 [text-decoration-skip-ink:none]"
+        >
+          {activity.title ?? "Untitled Activity"}
+        </Link>
+      ) : (
+        <p className="truncate text-sm font-medium">
+          {activity.title ?? "Untitled Activity"}
+        </p>
+      )}
 
-                  <div className="flex items-center gap-2 mt-0.5 text-xs text-zinc-500">
-                    <span>
-  by{" "}
-  <Link
-  href={`https://github.com/${activity.contributor}`}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="text-zinc-700 dark:text-zinc-300 hover:text-[#50B78B] hover:underline transition-colors"
->
-  {activity.contributor_name ?? activity.contributor}
-</Link>
+      {activity.repo && (
+        <Badge
+          variant="outline"
+          className={`text-xs font-mono shrink-0 mt-1 sm:hidden ${getRepoColor(activity.repo)}`}
+        >
+          {activity.repo}
+        </Badge>
+      )}
+    </div>
 
-</span>
+    {activity.repo && (
+      <Badge
+        variant="outline"
+        className={`text-xs font-mono mt-3.5 shrink-0 hidden sm:block ${getRepoColor(activity.repo)}`}
+      >
+        {activity.repo}
+      </Badge>
+    )}
+  </div>
+</div>
 
-                    <span>•</span>
-                    <RelativeTime date={new Date(activity.occured_at)} />
-                  </div>
-                </div>
 
                 {(activity.points ?? 0) > 0 && (
                   <div className="flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-zinc-100 dark:bg-zinc-800">

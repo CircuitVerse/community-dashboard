@@ -26,11 +26,11 @@ export type ActivityGroup = {
   activities: ActivityItem[];
 };
 
-type RecentActivitiesJSON = {
-  updatedAt: number;
-  entries: UserEntry[];
-  groups: ActivityGroup[];
-};
+// type RecentActivitiesJSON = {
+//   updatedAt: number;
+//   entries: UserEntry[];
+//   groups: ActivityGroup[];
+// };
 
 export type MonthBuckets = {
   w1: number;
@@ -176,7 +176,9 @@ export async function getUpdatedTime() {
       if (data.updatedAt && data.updatedAt > latestUpdatedAt) {
         latestUpdatedAt = data.updatedAt;
       }
-    } catch (error) {
+    } catch (e) {
+      console.log(e);
+      
       // Skip files that can't be parsed
       continue;
     }
@@ -267,10 +269,10 @@ export async function getAllContributorUsernames() {
   return [];
 }
 
-export async function getContributor(_username: string) {
+export async function getContributor() {
   return null;
 }
 
-export async function getContributorProfile(_username: string) {
+export async function getContributorProfile( ) {
   return { contributor: null, activities: [], totalPoints: 0, activityByDate: {} };
 }

@@ -183,7 +183,7 @@ async function fetchOrgStats(): Promise<OrgStats> {
       useLocalData = false;
     }
   } catch (e) {
-    console.log("   ⚠️ Failed to read overview.json, falling back to API");
+    console.log("   ⚠️ Failed to read overview.json, falling back to API",e);
     useLocalData = false;
   }
 
@@ -221,7 +221,7 @@ async function fetchOrgStats(): Promise<OrgStats> {
           (licenseCount[detail.license.spdx_id] || 0) + 1;
       }
     } catch (e) {
-      console.warn(`   ⚠️ Failed to fetch details for ${repo.name}`);
+      console.warn(`   ⚠️ Failed to fetch details for ${repo.name}`,e);
     }
 
     // Get releases (ALL repos, no sampling)
@@ -231,7 +231,7 @@ async function fetchOrgStats(): Promise<OrgStats> {
       );
       totalReleases += releases.length;
     } catch (e) {
-      console.warn(`   ⚠️ Failed to fetch releases for ${repo.name}`);
+      console.warn(`   ⚠️ Failed to fetch releases for ${repo.name}`,e);
     }
   }
 
