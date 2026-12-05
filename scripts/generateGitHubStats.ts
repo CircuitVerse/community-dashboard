@@ -100,7 +100,7 @@ async function fetchAllPages<T = unknown>(url: string): Promise<T[]> {
       if (data.length < 100) break;
       page++;
     } catch (e) {
-      console.warn(`Warning: Failed to fetch page ${page} of ${url}`, e);
+      console.warn(`Warning: Failed to fetch page ${page} of ${url}`);
       break;
     }
   }
@@ -115,7 +115,7 @@ async function fetchSearchCount(query: string): Promise<number> {
     );
     return data?.total_count || 0;
   } catch (e) {
-    console.warn(`Warning: Failed search query '${query}'`, e);
+    console.warn(`Warning: Failed search query '${query}'`);
     return 0;
   }
 }
@@ -221,7 +221,7 @@ async function fetchOrgStats(): Promise<OrgStats> {
           (licenseCount[detail.license.spdx_id] || 0) + 1;
       }
     } catch (e) {
-      console.warn(`   ⚠️ Failed to fetch details for ${repo.name}`,e);
+      console.warn(`   ⚠️ Failed to fetch details for ${repo.name}`);
     }
 
     // Get releases (ALL repos, no sampling)
@@ -231,7 +231,7 @@ async function fetchOrgStats(): Promise<OrgStats> {
       );
       totalReleases += releases.length;
     } catch (e) {
-      console.warn(`   ⚠️ Failed to fetch releases for ${repo.name}`,e);
+      console.warn(`   ⚠️ Failed to fetch releases for ${repo.name}`);
     }
   }
 

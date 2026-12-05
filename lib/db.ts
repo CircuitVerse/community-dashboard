@@ -177,8 +177,6 @@ export async function getUpdatedTime() {
         latestUpdatedAt = data.updatedAt;
       }
     } catch (e) {
-      console.log(e);
-      
       // Skip files that can't be parsed
       continue;
     }
