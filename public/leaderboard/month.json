@@ -1,8 +1,8 @@
 {
   "period": "month",
-  "updatedAt": 1797531940148,
-  "startDate": "2026-11-17",
-  "endDate": "2026-12-17",
+  "updatedAt": 1797564491446,
+  "startDate": "2026-11-18",
+  "endDate": "2026-12-18",
   "hiddenRoles": [],
   "topByActivity": {},
   "entries": [
@@ -1147,13 +1147,13 @@
           "count": 14,
           "points": 28
         },
-        "PR merged": {
-          "count": 6,
-          "points": 30
-        },
         "Issue opened": {
           "count": 15,
           "points": 15
+        },
+        "PR merged": {
+          "count": 6,
+          "points": 30
         },
         "Issue labeled": {
           "count": 18,
@@ -1161,6 +1161,11 @@
         }
       },
       "daily_activity": [
+        {
+          "date": "2026-12-17",
+          "count": 4,
+          "points": 7
+        },
         {
           "date": "2026-12-12",
           "count": 3,
@@ -1212,11 +1217,6 @@
           "points": 5
         },
         {
-          "date": "2026-12-17",
-          "count": 4,
-          "points": 7
-        },
-        {
           "date": "2026-12-15",
           "count": 3,
           "points": 5
@@ -1263,6 +1263,20 @@
         }
       ],
       "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-17T09:39:53Z",
+          "title": "fix - handle deleted comment creators in comments API (#8512)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8513",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-17T09:37:12Z",
+          "title": "🐞 Bug - Comments API returns 500 when a commenter's account has been deleted",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8512",
+          "points": 1
+        },
         {
           "type": "PR opened",
           "occured_at": "2026-12-12T14:50:51Z",
@@ -1338,13 +1352,6 @@
           "occured_at": "2026-11-18T18:58:07Z",
           "title": "fix - bump puma, sanitize, omniauth and msgpack for bundler-audit advisories (#8196)",
           "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8197",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-12-17T09:39:53Z",
-          "title": "fix - handle deleted comment creators in comments API (#8512)",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8513",
           "points": 2
         },
         {
@@ -1485,13 +1492,6 @@
           "occured_at": "2026-11-18T18:34:06Z",
           "title": "🐞 Bug bundler-audit fails on master - new advisories for puma, sanitize, omniauth and msgpack",
           "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8196",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-12-17T09:37:12Z",
-          "title": "🐞 Bug - Comments API returns 500 when a commenter's account has been deleted",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8512",
           "points": 1
         },
         {
@@ -3318,135 +3318,6 @@
       ]
     },
     {
-      "username": "naman79820",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/159947791?v=4",
-      "role": "Contributor",
-      "total_points": 36,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        },
-        "PR merged": {
-          "count": 1,
-          "points": 5
-        },
-        "Review submitted": {
-          "count": 7,
-          "points": 28
-        },
-        "Issue closed": {
-          "count": 1,
-          "points": 1
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-12-17",
-          "count": 2,
-          "points": 7
-        },
-        {
-          "date": "2026-12-16",
-          "count": 2,
-          "points": 8
-        },
-        {
-          "date": "2026-12-11",
-          "count": 2,
-          "points": 5
-        },
-        {
-          "date": "2026-12-09",
-          "count": 1,
-          "points": 4
-        },
-        {
-          "date": "2026-11-25",
-          "count": 1,
-          "points": 4
-        },
-        {
-          "date": "2026-11-17",
-          "count": 2,
-          "points": 8
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-12-17T18:12:02Z",
-          "title": "ci - fix failing data workflows (push race)",
-          "link": "https://github.com/CircuitVerse/community-dashboard/pull/284",
-          "points": 2
-        },
-        {
-          "type": "PR merged",
-          "occured_at": "2026-12-17T18:16:11Z",
-          "title": "ci - fix failing data workflows (push race)",
-          "link": "https://github.com/CircuitVerse/community-dashboard/pull/284",
-          "points": 5
-        },
-        {
-          "type": "Review submitted",
-          "occured_at": "2026-12-16T21:18:10Z",
-          "title": "Review on PR #8458",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8458",
-          "points": 4
-        },
-        {
-          "type": "Review submitted",
-          "occured_at": "2026-12-11T23:14:42Z",
-          "title": "Review on PR #8474",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8474",
-          "points": 4
-        },
-        {
-          "type": "Review submitted",
-          "occured_at": "2026-12-09T12:28:43Z",
-          "title": "Review on PR #8404",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8404",
-          "points": 4
-        },
-        {
-          "type": "Review submitted",
-          "occured_at": "2026-11-25T13:34:26Z",
-          "title": "Review on PR #8295",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8295",
-          "points": 4
-        },
-        {
-          "type": "Review submitted",
-          "occured_at": "2026-11-17T21:06:51Z",
-          "title": "Review on PR #8137",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8137",
-          "points": 4
-        },
-        {
-          "type": "Review submitted",
-          "occured_at": "2026-12-16T21:29:41Z",
-          "title": "Review on PR #1682",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1682",
-          "points": 4
-        },
-        {
-          "type": "Review submitted",
-          "occured_at": "2026-11-17T21:00:00Z",
-          "title": "Review on PR #1543",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1543",
-          "points": 4
-        },
-        {
-          "type": "Issue closed",
-          "occured_at": "2026-12-11T21:09:56Z",
-          "title": "Closed issue #6461 - WSL documentation shows incorrect Redis setup commands",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/6461",
-          "points": 1
-        }
-      ]
-    },
-    {
       "username": "Harkeerat24",
       "name": null,
       "avatar_url": "https://avatars.githubusercontent.com/u/225462441?v=4",
@@ -3730,6 +3601,116 @@
           "title": "Labeled issue #1574 - pending triage",
           "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1574",
           "points": 2
+        }
+      ]
+    },
+    {
+      "username": "naman79820",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/159947791?v=4",
+      "role": "Contributor",
+      "total_points": 28,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        },
+        "PR merged": {
+          "count": 1,
+          "points": 5
+        },
+        "Review submitted": {
+          "count": 5,
+          "points": 20
+        },
+        "Issue closed": {
+          "count": 1,
+          "points": 1
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-17",
+          "count": 2,
+          "points": 7
+        },
+        {
+          "date": "2026-12-16",
+          "count": 2,
+          "points": 8
+        },
+        {
+          "date": "2026-12-11",
+          "count": 2,
+          "points": 5
+        },
+        {
+          "date": "2026-12-09",
+          "count": 1,
+          "points": 4
+        },
+        {
+          "date": "2026-11-25",
+          "count": 1,
+          "points": 4
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-17T18:12:02Z",
+          "title": "ci - fix failing data workflows (push race)",
+          "link": "https://github.com/CircuitVerse/community-dashboard/pull/284",
+          "points": 2
+        },
+        {
+          "type": "PR merged",
+          "occured_at": "2026-12-17T18:16:11Z",
+          "title": "ci - fix failing data workflows (push race)",
+          "link": "https://github.com/CircuitVerse/community-dashboard/pull/284",
+          "points": 5
+        },
+        {
+          "type": "Review submitted",
+          "occured_at": "2026-12-16T21:18:10Z",
+          "title": "Review on PR #8458",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8458",
+          "points": 4
+        },
+        {
+          "type": "Review submitted",
+          "occured_at": "2026-12-11T23:14:42Z",
+          "title": "Review on PR #8474",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8474",
+          "points": 4
+        },
+        {
+          "type": "Review submitted",
+          "occured_at": "2026-12-09T12:28:43Z",
+          "title": "Review on PR #8404",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8404",
+          "points": 4
+        },
+        {
+          "type": "Review submitted",
+          "occured_at": "2026-11-25T13:34:26Z",
+          "title": "Review on PR #8295",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8295",
+          "points": 4
+        },
+        {
+          "type": "Review submitted",
+          "occured_at": "2026-12-16T21:29:41Z",
+          "title": "Review on PR #1682",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1682",
+          "points": 4
+        },
+        {
+          "type": "Issue closed",
+          "occured_at": "2026-12-11T21:09:56Z",
+          "title": "Closed issue #6461 - WSL documentation shows incorrect Redis setup commands",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/6461",
+          "points": 1
         }
       ]
     },
@@ -4344,63 +4325,6 @@
       ]
     },
     {
-      "username": "KrishangeeTayal",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/244515928?v=4",
-      "role": "Contributor",
-      "total_points": 9,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 2,
-          "points": 4
-        },
-        "PR merged": {
-          "count": 1,
-          "points": 5
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-11-18",
-          "count": 1,
-          "points": 2
-        },
-        {
-          "date": "2026-11-17",
-          "count": 1,
-          "points": 2
-        },
-        {
-          "date": "2026-11-21",
-          "count": 1,
-          "points": 5
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-11-18T17:31:19Z",
-          "title": "fix - preserve spaces when renaming circuit sheets",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1555",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-11-17T21:35:07Z",
-          "title": "fix - preserve downstream layout after feedback loops",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1549",
-          "points": 2
-        },
-        {
-          "type": "PR merged",
-          "occured_at": "2026-11-21T16:45:44Z",
-          "title": "fix - preserve downstream layout after feedback loops",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1549",
-          "points": 5
-        }
-      ]
-    },
-    {
       "username": "abhinab-choudhury",
       "name": null,
       "avatar_url": "https://avatars.githubusercontent.com/u/132006996?v=4",
@@ -4462,6 +4386,51 @@
           "title": "Labeled issue #8510 - pending triage",
           "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8510",
           "points": 2
+        }
+      ]
+    },
+    {
+      "username": "KrishangeeTayal",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/244515928?v=4",
+      "role": "Contributor",
+      "total_points": 7,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        },
+        "PR merged": {
+          "count": 1,
+          "points": 5
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-11-18",
+          "count": 1,
+          "points": 2
+        },
+        {
+          "date": "2026-11-21",
+          "count": 1,
+          "points": 5
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-11-18T17:31:19Z",
+          "title": "fix - preserve spaces when renaming circuit sheets",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1555",
+          "points": 2
+        },
+        {
+          "type": "PR merged",
+          "occured_at": "2026-11-21T16:45:44Z",
+          "title": "fix - preserve downstream layout after feedback loops",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1549",
+          "points": 5
         }
       ]
     },
@@ -4577,6 +4546,65 @@
           "occured_at": "2026-11-19T17:34:24Z",
           "title": "Labeled issue #8198 - pending triage",
           "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8198",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "satu0king",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/2092958?v=4",
+      "role": "Maintainer",
+      "total_points": 6,
+      "activity_breakdown": {
+        "Issue opened": {
+          "count": 2,
+          "points": 2
+        },
+        "Issue labeled": {
+          "count": 2,
+          "points": 4
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-17",
+          "count": 2,
+          "points": 3
+        },
+        {
+          "date": "2026-11-25",
+          "count": 2,
+          "points": 3
+        }
+      ],
+      "activities": [
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-17T22:53:12Z",
+          "title": "🛑 Main Platform is down",
+          "link": "https://github.com/CircuitVerse/upptime/issues/184",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-17T22:53:14Z",
+          "title": "Labeled issue #184 - status",
+          "link": "https://github.com/CircuitVerse/upptime/issues/184",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-11-25T05:01:16Z",
+          "title": "🛑 Main Platform is down",
+          "link": "https://github.com/CircuitVerse/upptime/issues/183",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-11-25T05:01:17Z",
+          "title": "Labeled issue #183 - status",
+          "link": "https://github.com/CircuitVerse/upptime/issues/183",
           "points": 2
         }
       ]
@@ -5300,46 +5328,6 @@
       ]
     },
     {
-      "username": "satu0king",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/2092958?v=4",
-      "role": "Maintainer",
-      "total_points": 3,
-      "activity_breakdown": {
-        "Issue opened": {
-          "count": 1,
-          "points": 1
-        },
-        "Issue labeled": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-11-25",
-          "count": 2,
-          "points": 3
-        }
-      ],
-      "activities": [
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-11-25T05:01:16Z",
-          "title": "🛑 Main Platform is down",
-          "link": "https://github.com/CircuitVerse/upptime/issues/183",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-11-25T05:01:17Z",
-          "title": "Labeled issue #183 - status",
-          "link": "https://github.com/CircuitVerse/upptime/issues/183",
-          "points": 2
-        }
-      ]
-    },
-    {
       "username": "rehanxt5",
       "name": null,
       "avatar_url": "https://avatars.githubusercontent.com/u/229279729?v=4",
@@ -5376,6 +5364,46 @@
           "title": "🐞 Bug - switchCircuit() and changeCircuitName() throw TypeError on an unknown circuit id",
           "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1617",
           "points": 1
+        }
+      ]
+    },
+    {
+      "username": "manasir747",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/228164201?v=4",
+      "role": "Contributor",
+      "total_points": 3,
+      "activity_breakdown": {
+        "Issue opened": {
+          "count": 1,
+          "points": 1
+        },
+        "Issue labeled": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-17",
+          "count": 2,
+          "points": 3
+        }
+      ],
+      "activities": [
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-17T07:56:23Z",
+          "title": "Feature - Add a movable bounding box for pasted circuit elements",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1688",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-17T07:56:25Z",
+          "title": "Labeled issue #1688 - 🌟 feature",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1688",
+          "points": 2
         }
       ]
     },
@@ -5495,46 +5523,6 @@
           "occured_at": "2026-11-25T19:44:53Z",
           "title": "Labeled issue #8323 - 🐞 bug",
           "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8323",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "manasir747",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/228164201?v=4",
-      "role": "Contributor",
-      "total_points": 3,
-      "activity_breakdown": {
-        "Issue opened": {
-          "count": 1,
-          "points": 1
-        },
-        "Issue labeled": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-12-17",
-          "count": 2,
-          "points": 3
-        }
-      ],
-      "activities": [
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-12-17T07:56:23Z",
-          "title": "Feature - Add a movable bounding box for pasted circuit elements",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1688",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-12-17T07:56:25Z",
-          "title": "Labeled issue #1688 - 🌟 feature",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1688",
           "points": 2
         }
       ]
@@ -5673,6 +5661,35 @@
           "occured_at": "2026-12-15T20:27:40Z",
           "title": "fix - restore bitwise operations on three-valued vectors",
           "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8506",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "bhumikagupta17",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/197237884?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-17",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-17T12:05:19Z",
+          "title": "Fix - Replace hardcoded Imgur API with backend image upload",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8515",
           "points": 2
         }
       ]
@@ -6050,35 +6067,6 @@
           "occured_at": "2026-11-20T09:31:31Z",
           "title": "build(deps) - update puma, sanitize, omniauth, msgpack to clear advisories (#8196)",
           "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8200",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "bhumikagupta17",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/197237884?v=4",
-      "role": "Contributor",
-      "total_points": 2,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-12-17",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-12-17T12:05:19Z",
-          "title": "Fix - Replace hardcoded Imgur API with backend image upload",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8515",
           "points": 2
         }
       ]

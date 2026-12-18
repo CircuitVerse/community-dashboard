@@ -1,9 +1,9 @@
 {
   "period": "year",
-  "updatedAt": 1797531940121,
-  "lastFetchedAt": 1797531940121,
-  "startDate": "2025-12-17",
-  "endDate": "2026-12-17",
+  "updatedAt": 1797564491420,
+  "lastFetchedAt": 1797564491420,
+  "startDate": "2025-12-18",
+  "endDate": "2026-12-18",
   "hiddenRoles": [],
   "topByActivity": {},
   "entries": [
@@ -28713,13 +28713,13 @@
           "count": 47,
           "points": 94
         },
-        "PR merged": {
-          "count": 17,
-          "points": 85
-        },
         "Issue opened": {
           "count": 29,
           "points": 29
+        },
+        "PR merged": {
+          "count": 17,
+          "points": 85
         },
         "Issue labeled": {
           "count": 38,
@@ -29011,6 +29011,20 @@
       "raw_activities": [
         {
           "type": "PR opened",
+          "occured_at": "2026-12-17T09:39:53Z",
+          "title": "fix - handle deleted comment creators in comments API (#8512)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8513",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-17T09:37:12Z",
+          "title": "🐞 Bug - Comments API returns 500 when a commenter's account has been deleted",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8512",
+          "points": 1
+        },
+        {
+          "type": "PR opened",
           "occured_at": "2026-11-09T14:45:26Z",
           "title": "style - fix argument alignment in toggle_star_spec (#8142)",
           "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8143",
@@ -29175,13 +29189,6 @@
           "occured_at": "2026-11-18T18:58:07Z",
           "title": "fix - bump puma, sanitize, omniauth and msgpack for bundler-audit advisories (#8196)",
           "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8197",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-12-17T09:39:53Z",
-          "title": "fix - handle deleted comment creators in comments API (#8512)",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8513",
           "points": 2
         },
         {
@@ -29406,13 +29413,6 @@
           "occured_at": "2026-11-15T09:09:03Z",
           "title": "🐞 Bug Setup docs list outdated Ruby versions across all guides",
           "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8180",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-12-17T09:37:12Z",
-          "title": "🐞 Bug - Comments API returns 500 when a commenter's account has been deleted",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8512",
           "points": 1
         },
         {
@@ -45640,333 +45640,27 @@
       ]
     },
     {
-      "username": "Audatic07",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/167913271?v=4",
-      "role": "Contributor",
-      "total_points": 72,
-      "activity_breakdown": {
-        "PR merged": {
-          "count": 6,
-          "points": 30
-        },
-        "PR opened": {
-          "count": 10,
-          "points": 20
-        },
-        "Issue opened": {
-          "count": 8,
-          "points": 8
-        },
-        "Issue labeled": {
-          "count": 7,
-          "points": 14
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-02-24",
-          "count": 1,
-          "points": 5
-        },
-        {
-          "date": "2026-02-22",
-          "count": 5,
-          "points": 9
-        },
-        {
-          "date": "2026-02-17",
-          "count": 2,
-          "points": 3
-        },
-        {
-          "date": "2026-02-15",
-          "count": 1,
-          "points": 5
-        },
-        {
-          "date": "2026-02-14",
-          "count": 4,
-          "points": 10
-        },
-        {
-          "date": "2026-02-13",
-          "count": 2,
-          "points": 3
-        },
-        {
-          "date": "2026-02-11",
-          "count": 5,
-          "points": 15
-        },
-        {
-          "date": "2026-02-10",
-          "count": 2,
-          "points": 3
-        },
-        {
-          "date": "2026-02-09",
-          "count": 1,
-          "points": 2
-        },
-        {
-          "date": "2026-02-07",
-          "count": 2,
-          "points": 3
-        },
-        {
-          "date": "2026-02-06",
-          "count": 4,
-          "points": 10
-        },
-        {
-          "date": "2026-02-02",
-          "count": 1,
-          "points": 2
-        },
-        {
-          "date": "2026-02-01",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "raw_activities": [
-        {
-          "type": "PR merged",
-          "occured_at": "2026-02-24T02:36:38Z",
-          "title": "Fix - added graceful error handling on recover project",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/931",
-          "points": 5
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-02-22T19:11:55Z",
-          "title": "feat - added download notif on both web and tauri versions",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/977",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-02-22T18:48:08Z",
-          "title": "Feat - Added notification feedback when using Export as File",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/976",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-02-22T17:25:52Z",
-          "title": "Feature - Feedback notification popup when completing Export as File",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/975",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-02-22T17:25:53Z",
-          "title": "Labeled issue #975 - 🌟 feature",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/975",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-02-22T17:25:54Z",
-          "title": "Labeled issue #975 - pending triage",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/975",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-02-17T09:05:39Z",
-          "title": "🐞 Bug - Export as File not working on tauri app",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/960",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-02-17T09:05:40Z",
-          "title": "Labeled issue #960 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/960",
-          "points": 2
-        },
-        {
-          "type": "PR merged",
-          "occured_at": "2026-02-15T08:05:25Z",
-          "title": "Fix - Added help button to RGB LED matrix",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/938",
-          "points": 5
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-02-14T18:38:31Z",
-          "title": "Fix - Added help button to RGB LED matrix",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/938",
-          "points": 2
-        },
-        {
-          "type": "PR merged",
-          "occured_at": "2026-02-14T16:07:55Z",
-          "title": "feat - added rgb led matrix documentation",
-          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/516",
-          "points": 5
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-02-14T18:31:45Z",
-          "title": "🐞 Bug - Help button for RGB LED Matrix missing",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/937",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-02-14T18:31:46Z",
-          "title": "Labeled issue #937 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/937",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-02-13T09:22:53Z",
-          "title": "feat - added rgb led matrix documentation",
-          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/516",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-02-13T08:30:51Z",
-          "title": "Documentation for RGB LED Matrix",
-          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/issues/515",
-          "points": 1
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-02-11T09:17:10Z",
-          "title": "Fix - Added help link to Controlled Inverter",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/933",
-          "points": 2
-        },
-        {
-          "type": "PR merged",
-          "occured_at": "2026-02-11T15:57:35Z",
-          "title": "Fix - Added help link to Controlled Inverter",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/933",
-          "points": 5
-        },
-        {
-          "type": "PR merged",
-          "occured_at": "2026-02-11T15:56:11Z",
-          "title": "Added controlled inverter docs",
-          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/513",
-          "points": 5
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-02-11T09:01:25Z",
-          "title": "🐞 Bug - Help button for Controlled Inverter missing",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/932",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-02-11T09:01:27Z",
-          "title": "Labeled issue #932 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/932",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-02-10T08:32:14Z",
-          "title": "Added controlled inverter docs",
-          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/513",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-02-10T15:21:29Z",
-          "title": "Documentation of RGB LED matrix",
-          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/issues/514",
-          "points": 1
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-02-09T16:40:29Z",
-          "title": "Fix - added graceful error handling on recover project",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/931",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-02-07T14:30:00Z",
-          "title": "🐞 Bug - Simulator stops responding after \"Recover Project\"",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/927",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-02-07T14:30:01Z",
-          "title": "Labeled issue #927 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/927",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-02-06T05:36:58Z",
-          "title": "fix - added help link of Image Annotation",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/926",
-          "points": 2
-        },
-        {
-          "type": "PR merged",
-          "occured_at": "2026-02-06T13:33:46Z",
-          "title": "fix - added help link of Image Annotation",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/926",
-          "points": 5
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-02-06T05:17:17Z",
-          "title": "🐞 Bug - Help link for ImageAnnotation missing",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/925",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-02-06T05:17:18Z",
-          "title": "Labeled issue #925 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/925",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-02-02T19:23:10Z",
-          "title": "refactor - Convert AndGate.js to AndGate.ts",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/917",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-02-01T17:33:14Z",
-          "title": "Fix - search bar allowing blank/whitespace queries (closes #196)",
-          "link": "https://github.com/CircuitVerse/Blog/pull/263",
-          "points": 2
-        }
-      ]
-    },
-    {
       "username": "satu0king",
       "name": null,
       "avatar_url": "https://avatars.githubusercontent.com/u/2092958?v=4",
       "role": "Maintainer",
-      "total_points": 70,
+      "total_points": 73,
       "activity_breakdown": {
         "Issue opened": {
-          "count": 30,
-          "points": 30
+          "count": 31,
+          "points": 31
         },
         "Issue labeled": {
-          "count": 20,
-          "points": 40
+          "count": 21,
+          "points": 42
         }
       },
       "daily_activity": [
+        {
+          "date": "2026-12-17",
+          "count": 2,
+          "points": 3
+        },
         {
           "date": "2026-11-25",
           "count": 2,
@@ -46079,6 +45773,20 @@
         }
       ],
       "raw_activities": [
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-17T22:53:12Z",
+          "title": "🛑 Main Platform is down",
+          "link": "https://github.com/CircuitVerse/upptime/issues/184",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-17T22:53:14Z",
+          "title": "Labeled issue #184 - status",
+          "link": "https://github.com/CircuitVerse/upptime/issues/184",
+          "points": 2
+        },
         {
           "type": "Issue opened",
           "occured_at": "2026-11-25T05:01:16Z",
@@ -46428,6 +46136,317 @@
           "title": "🛑 Main Platform is down",
           "link": "https://github.com/CircuitVerse/upptime/issues/165",
           "points": 1
+        }
+      ]
+    },
+    {
+      "username": "Audatic07",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/167913271?v=4",
+      "role": "Contributor",
+      "total_points": 72,
+      "activity_breakdown": {
+        "PR merged": {
+          "count": 6,
+          "points": 30
+        },
+        "PR opened": {
+          "count": 10,
+          "points": 20
+        },
+        "Issue opened": {
+          "count": 8,
+          "points": 8
+        },
+        "Issue labeled": {
+          "count": 7,
+          "points": 14
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-02-24",
+          "count": 1,
+          "points": 5
+        },
+        {
+          "date": "2026-02-22",
+          "count": 5,
+          "points": 9
+        },
+        {
+          "date": "2026-02-17",
+          "count": 2,
+          "points": 3
+        },
+        {
+          "date": "2026-02-15",
+          "count": 1,
+          "points": 5
+        },
+        {
+          "date": "2026-02-14",
+          "count": 4,
+          "points": 10
+        },
+        {
+          "date": "2026-02-13",
+          "count": 2,
+          "points": 3
+        },
+        {
+          "date": "2026-02-11",
+          "count": 5,
+          "points": 15
+        },
+        {
+          "date": "2026-02-10",
+          "count": 2,
+          "points": 3
+        },
+        {
+          "date": "2026-02-09",
+          "count": 1,
+          "points": 2
+        },
+        {
+          "date": "2026-02-07",
+          "count": 2,
+          "points": 3
+        },
+        {
+          "date": "2026-02-06",
+          "count": 4,
+          "points": 10
+        },
+        {
+          "date": "2026-02-02",
+          "count": 1,
+          "points": 2
+        },
+        {
+          "date": "2026-02-01",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "raw_activities": [
+        {
+          "type": "PR merged",
+          "occured_at": "2026-02-24T02:36:38Z",
+          "title": "Fix - added graceful error handling on recover project",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/931",
+          "points": 5
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-02-22T19:11:55Z",
+          "title": "feat - added download notif on both web and tauri versions",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/977",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-02-22T18:48:08Z",
+          "title": "Feat - Added notification feedback when using Export as File",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/976",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-02-22T17:25:52Z",
+          "title": "Feature - Feedback notification popup when completing Export as File",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/975",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-02-22T17:25:53Z",
+          "title": "Labeled issue #975 - 🌟 feature",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/975",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-02-22T17:25:54Z",
+          "title": "Labeled issue #975 - pending triage",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/975",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-02-17T09:05:39Z",
+          "title": "🐞 Bug - Export as File not working on tauri app",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/960",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-02-17T09:05:40Z",
+          "title": "Labeled issue #960 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/960",
+          "points": 2
+        },
+        {
+          "type": "PR merged",
+          "occured_at": "2026-02-15T08:05:25Z",
+          "title": "Fix - Added help button to RGB LED matrix",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/938",
+          "points": 5
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-02-14T18:38:31Z",
+          "title": "Fix - Added help button to RGB LED matrix",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/938",
+          "points": 2
+        },
+        {
+          "type": "PR merged",
+          "occured_at": "2026-02-14T16:07:55Z",
+          "title": "feat - added rgb led matrix documentation",
+          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/516",
+          "points": 5
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-02-14T18:31:45Z",
+          "title": "🐞 Bug - Help button for RGB LED Matrix missing",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/937",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-02-14T18:31:46Z",
+          "title": "Labeled issue #937 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/937",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-02-13T09:22:53Z",
+          "title": "feat - added rgb led matrix documentation",
+          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/516",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-02-13T08:30:51Z",
+          "title": "Documentation for RGB LED Matrix",
+          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/issues/515",
+          "points": 1
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-02-11T09:17:10Z",
+          "title": "Fix - Added help link to Controlled Inverter",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/933",
+          "points": 2
+        },
+        {
+          "type": "PR merged",
+          "occured_at": "2026-02-11T15:57:35Z",
+          "title": "Fix - Added help link to Controlled Inverter",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/933",
+          "points": 5
+        },
+        {
+          "type": "PR merged",
+          "occured_at": "2026-02-11T15:56:11Z",
+          "title": "Added controlled inverter docs",
+          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/513",
+          "points": 5
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-02-11T09:01:25Z",
+          "title": "🐞 Bug - Help button for Controlled Inverter missing",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/932",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-02-11T09:01:27Z",
+          "title": "Labeled issue #932 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/932",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-02-10T08:32:14Z",
+          "title": "Added controlled inverter docs",
+          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/513",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-02-10T15:21:29Z",
+          "title": "Documentation of RGB LED matrix",
+          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/issues/514",
+          "points": 1
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-02-09T16:40:29Z",
+          "title": "Fix - added graceful error handling on recover project",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/931",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-02-07T14:30:00Z",
+          "title": "🐞 Bug - Simulator stops responding after \"Recover Project\"",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/927",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-02-07T14:30:01Z",
+          "title": "Labeled issue #927 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/927",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-02-06T05:36:58Z",
+          "title": "fix - added help link of Image Annotation",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/926",
+          "points": 2
+        },
+        {
+          "type": "PR merged",
+          "occured_at": "2026-02-06T13:33:46Z",
+          "title": "fix - added help link of Image Annotation",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/926",
+          "points": 5
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-02-06T05:17:17Z",
+          "title": "🐞 Bug - Help link for ImageAnnotation missing",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/925",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-02-06T05:17:18Z",
+          "title": "Labeled issue #925 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/925",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-02-02T19:23:10Z",
+          "title": "refactor - Convert AndGate.js to AndGate.ts",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/917",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-02-01T17:33:14Z",
+          "title": "Fix - search bar allowing blank/whitespace queries (closes #196)",
+          "link": "https://github.com/CircuitVerse/Blog/pull/263",
+          "points": 2
         }
       ]
     },
@@ -67551,6 +67570,59 @@
       ]
     },
     {
+      "username": "SAMEERARIF43",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/230652396?v=4",
+      "role": "Contributor",
+      "total_points": 6,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 3,
+          "points": 6
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-17",
+          "count": 1,
+          "points": 2
+        },
+        {
+          "date": "2026-12-15",
+          "count": 1,
+          "points": 2
+        },
+        {
+          "date": "2026-12-14",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "raw_activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-17T12:45:14Z",
+          "title": "fix - remove redundant data-bs-auto-close from navbar dropdowns",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8516",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-15T18:47:39Z",
+          "title": "fix - handle missing notification resources (#8501)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8503",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T12:03:40Z",
+          "title": "docs - document raw HTML shortcode",
+          "link": "https://github.com/CircuitVerse/Blog/pull/281",
+          "points": 2
+        }
+      ]
+    },
+    {
       "username": "knowprasad",
       "name": null,
       "avatar_url": "https://avatars.githubusercontent.com/u/144908638?v=4",
@@ -67662,59 +67734,6 @@
           "occured_at": "2026-09-18T17:38:59Z",
           "title": "Labeled issue #1314 - 🐞 bug",
           "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1314",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "SAMEERARIF43",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/230652396?v=4",
-      "role": "Contributor",
-      "total_points": 6,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 3,
-          "points": 6
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-12-17",
-          "count": 1,
-          "points": 2
-        },
-        {
-          "date": "2026-12-15",
-          "count": 1,
-          "points": 2
-        },
-        {
-          "date": "2026-12-14",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "raw_activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-12-17T12:45:14Z",
-          "title": "fix - remove redundant data-bs-auto-close from navbar dropdowns",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8516",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-12-15T18:47:39Z",
-          "title": "fix - handle missing notification resources (#8501)",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8503",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-12-14T12:03:40Z",
-          "title": "docs - document raw HTML shortcode",
-          "link": "https://github.com/CircuitVerse/Blog/pull/281",
           "points": 2
         }
       ]
@@ -72448,6 +72467,46 @@
       ]
     },
     {
+      "username": "manasir747",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/228164201?v=4",
+      "role": "Contributor",
+      "total_points": 3,
+      "activity_breakdown": {
+        "Issue opened": {
+          "count": 1,
+          "points": 1
+        },
+        "Issue labeled": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-17",
+          "count": 2,
+          "points": 3
+        }
+      ],
+      "raw_activities": [
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-17T07:56:23Z",
+          "title": "Feature - Add a movable bounding box for pasted circuit elements",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1688",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-17T07:56:25Z",
+          "title": "Labeled issue #1688 - 🌟 feature",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1688",
+          "points": 2
+        }
+      ]
+    },
+    {
       "username": "Digvijay557",
       "name": null,
       "avatar_url": "https://avatars.githubusercontent.com/u/209659476?v=4",
@@ -72563,46 +72622,6 @@
           "occured_at": "2026-11-25T19:44:53Z",
           "title": "Labeled issue #8323 - 🐞 bug",
           "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8323",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "manasir747",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/228164201?v=4",
-      "role": "Contributor",
-      "total_points": 3,
-      "activity_breakdown": {
-        "Issue opened": {
-          "count": 1,
-          "points": 1
-        },
-        "Issue labeled": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-12-17",
-          "count": 2,
-          "points": 3
-        }
-      ],
-      "raw_activities": [
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-12-17T07:56:23Z",
-          "title": "Feature - Add a movable bounding box for pasted circuit elements",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1688",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-12-17T07:56:25Z",
-          "title": "Labeled issue #1688 - 🌟 feature",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1688",
           "points": 2
         }
       ]
@@ -74006,6 +74025,35 @@
       ]
     },
     {
+      "username": "bhumikagupta17",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/197237884?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-17",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "raw_activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-17T12:05:19Z",
+          "title": "Fix - Replace hardcoded Imgur API with backend image upload",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8515",
+          "points": 2
+        }
+      ]
+    },
+    {
       "username": "Harsh-DevOps117",
       "name": null,
       "avatar_url": "https://avatars.githubusercontent.com/u/217444297?v=4",
@@ -74842,35 +74890,6 @@
           "occured_at": "2026-11-14T09:32:39Z",
           "title": "fix - prevent signed_id error for unpersisted profile picture (#8174)",
           "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8177",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "bhumikagupta17",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/197237884?v=4",
-      "role": "Contributor",
-      "total_points": 2,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-12-17",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "raw_activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-12-17T12:05:19Z",
-          "title": "Fix - Replace hardcoded Imgur API with backend image upload",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8515",
           "points": 2
         }
       ]
