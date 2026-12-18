@@ -51,7 +51,7 @@ const Navbar = ({ config }: NavbarProps) => {
           </Link>
 
           {/* Nav Links */}
-          <nav className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-full border bg-white/30 dark:bg-zinc-950/30 backdrop-blur-md shadow-sm">
+          <nav className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-full  bg-white/30 dark:bg-zinc-950/30 backdrop-blur-md ">
             {navItems.map((item) => {
               const active = isActive(item.href);
 
