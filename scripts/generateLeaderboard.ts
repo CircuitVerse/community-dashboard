@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { pathToFileURL } from "url";
 import { coreTeamMembers, alumniMembers } from "../lib/team-data";
 import {
   LEADERBOARD_POINTS,
@@ -26,10 +27,13 @@ const ALUMNI_USERNAMES = new Set(alumniMembers.map(m => m.username.toLowerCase()
 
 const ORG = "CircuitVerse";
 const GITHUB_API = "https://api.github.com";
-const TOKEN = process.env.GITHUB_TOKEN
 
-if (!TOKEN) {
-  throw new Error("❌ GITHUB_TOKEN is required");
+function getGitHubToken(): string {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) {
+    throw new Error("❌ GITHUB_TOKEN is required");
+  }
+  return token;
 }
 
 /* -------------------------------------------------------
@@ -157,7 +161,7 @@ function chunk<T>(arr: T[], size: number): T[][] {
 async function ghSearch(url: string) {
   const res = await fetch(url, {
     headers: {
-      Authorization: `Bearer ${TOKEN}`,
+      Authorization: `Bearer ${getGitHubToken()}`,
       Accept: "application/vnd.github+json",
     },
   });
@@ -275,7 +279,7 @@ async function fetchOrgRepos(): Promise<string[]> {
       `${GITHUB_API}/orgs/${ORG}/repos?per_page=100&page=${page}`,
       {
         headers: {
-          Authorization: `Bearer ${TOKEN}`,
+          Authorization: `Bearer ${getGitHubToken()}`,
           Accept: "application/vnd.github+json",
         },
       }
@@ -306,7 +310,7 @@ async function fetchRepoPRs(repo: string, since: Date): Promise<GitHubPR[]> {
       `${GITHUB_API}/repos/${ORG}/${repo}/pulls?state=all&per_page=100&page=${page}&sort=updated&direction=desc`,
       {
         headers: {
-          Authorization: `Bearer ${TOKEN}`,
+          Authorization: `Bearer ${getGitHubToken()}`,
           Accept: "application/vnd.github+json",
         },
       }
@@ -340,7 +344,7 @@ async function fetchPRReviews(repo: string, prNumber: number): Promise<GitHubRev
     `${GITHUB_API}/repos/${ORG}/${repo}/pulls/${prNumber}/reviews`,
     {
       headers: {
-        Authorization: `Bearer ${TOKEN}`,
+        Authorization: `Bearer ${getGitHubToken()}`,
         Accept: "application/vnd.github+json",
       },
     }
@@ -451,7 +455,7 @@ export type RepoStats = {
 async function fetchRepoMeta(repo:string) {
    const res = await fetch(`${GITHUB_API}/repos/${ORG}/${repo}`, {
     headers: {
-      Authorization: `Bearer ${TOKEN}`,
+      Authorization: `Bearer ${getGitHubToken()}`,
       Accept: "application/vnd.github+json",
     }
   });
@@ -461,14 +465,14 @@ async function fetchRepoMeta(repo:string) {
   return res.json()
 }
 
-async function fetchAll<T = unknown>(url: string): Promise<T[]> {
+export async function fetchAll<T = unknown>(url: string): Promise<T[]> {
    let page = 1;
    const results: T[] = [];
    while (true) {
     const join = url.includes("?") ? "&" : "?";
     const res = await fetch(`${url}${join}per_page=100&page=${page}`, {
        headers: {
-         Authorization: `Bearer ${TOKEN}`,
+         Authorization: `Bearer ${getGitHubToken()}`,
          Accept: "application/vnd.github+json",
        },
      });
@@ -513,7 +517,7 @@ async function fetchPRsOpened(repo: string, current_start: Date) {
   while (true) {
     const res = await fetch(
       `${GITHUB_API}/repos/${ORG}/${repo}/pulls?state=all&sort=created&direction=desc&per_page=100&page=${page}`,
-      { headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json" } }
+      { headers: { Authorization: `Bearer ${getGitHubToken()}`, Accept: "application/vnd.github+json" } }
     );
 
     if (!res.ok) break;
@@ -629,7 +633,7 @@ async function generateRepoOverview() {
    FETCH ISSUE TRIAGING ACTIVITIES
 ------------------------------------------------------- */
 
-async function fetchIssueTriagingActivities(
+export async function fetchIssueTriagingActivities(
   users: Map<string, Contributor>,
   since: Date,
   now: Date
@@ -669,7 +673,7 @@ async function fetchIssueTriagingActivities(
   console.log("✅ Issue triaging activities scan completed");
 }
 
-async function processIssueTriagingEvents(
+export async function processIssueTriagingEvents(
   users: Map<string, Contributor>,
   issue: GitHubSearchItem,
   since: Date,
@@ -765,7 +769,8 @@ async function processIssueTriagingEvents(
       }
     }
   } catch (error) {
-    console.error(`     ❌ Error processing issue events: ${error}`);
+    console.error(`     ❌ Error processing issue events for ${issue.html_url}: ${error}`);
+    throw error;
   }
 }
 
@@ -792,7 +797,7 @@ interface ExistingYearData {
   }>;
 }
 
-function loadExistingYearData(): ExistingYearData | null {
+export function loadExistingYearData(): ExistingYearData | null {
   const filePath = path.join(process.cwd(), "public", "leaderboard", "year.json");
   if (!fs.existsSync(filePath)) return null;
   try {
@@ -841,8 +846,9 @@ const deduplicateAndRecalculate = deduplicateAndRecalculateContributors;
    GENERATE YEAR
 ------------------------------------------------------- */
 
-async function generateYear() {
+export async function generateYear() {
   console.log("🚀 Generating leaderboard");
+  getGitHubToken();
 
   const now = new Date();
   const users = new Map<string, Contributor>();
@@ -1029,8 +1035,16 @@ function generateRecentActivities(source: YearData, days = 14) {
    RUN
 ------------------------------------------------------- */
 
-generateYear().catch((e) => {
-  console.error("❌ Leaderboard generation failed");
-  console.error(e);
-  process.exit(1);
-});
+const entryArg = typeof process !== "undefined" ? process.argv[1] : undefined;
+const isMainModule =
+  typeof entryArg === "string" &&
+  entryArg.length > 0 &&
+  pathToFileURL(path.resolve(entryArg)).href === import.meta.url;
+
+if (isMainModule) {
+  generateYear().catch((e) => {
+    console.error("❌ Leaderboard generation failed");
+    console.error(e);
+    process.exit(1);
+  });
+}
