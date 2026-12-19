@@ -2,21 +2,28 @@ name: Generate Releases Data
 
 on:
   schedule:
-    - cron: "0 0 * * *" # daily
+    - cron: "15 0 * * *" # daily
   workflow_dispatch:
+
+concurrency:
+  group: releases-generation
+  cancel-in-progress: false
+
+permissions:
+  contents: write
 
 jobs:
   generate:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 18
+          node-version: 20
 
-      - run: npm install
+      - run: npm ci
 
       - run: npx tsx scripts/generateReleases.ts
         env:
@@ -27,5 +34,12 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add public/releases/releases.json
-          git commit -m "chore: update releases data" || exit 0
-          git push
+          if git diff --staged --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "chore: update releases data"
+          # Other data workflows push to the same branch; rebase onto them before pushing.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin "$GITHUB_REF_NAME" && git push origin HEAD:"$GITHUB_REF_NAME" && exit 0
+            echo "Push attempt $attempt failed, retrying..."
+            sleep $((attempt * 5))
+          done
+          exit 1

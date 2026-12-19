@@ -1,1269 +1,539 @@
 {
   "period": "week",
-  "updatedAt": 1791945882348,
-  "startDate": "2026-10-07",
-  "endDate": "2026-10-14",
+  "updatedAt": 1797650580563,
+  "startDate": "2026-12-12",
+  "endDate": "2026-12-19",
   "hiddenRoles": [],
   "topByActivity": {},
   "entries": [
     {
-      "username": "tachyons",
+      "username": "aryan7071",
       "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/3112976?v=4",
-      "role": "Maintainer",
-      "total_points": 74,
-      "activity_breakdown": {
-        "Issue opened": {
-          "count": 19,
-          "points": 19
-        },
-        "Issue labeled": {
-          "count": 23,
-          "points": 46
-        },
-        "Issue closed": {
-          "count": 9,
-          "points": 9
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-13",
-          "count": 51,
-          "points": 74
-        }
-      ],
-      "activities": [
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:36Z",
-          "title": "typecheck(v1) - merge duplicate useState script blocks in Export and Import dialogs (4 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1423",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:35Z",
-          "title": "typecheck(v1) - canvas strict fixes — rotateAngle tuple type and context null guards (7 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1422",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:35Z",
-          "title": "typecheck(v1) - fix engine simulation-queue types — contentionPending, resolve, message data (8 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1421",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:34Z",
-          "title": "typecheck(v1) - one-line use-site fixes batch — subcircuit, utils, zoom, layout, hotkeys (7 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1420",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:33Z",
-          "title": "typecheck(v1) - fix Node JavaScript-inference shape — queueProperties, verilogLabel, bitWidth (13 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1419",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:33Z",
-          "title": "typecheck(v1) - type DOM and ref access in CustomShortcut dialog (2 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1417",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:33Z",
-          "title": "typecheck(v1) - make SimulationArea interface match runtime use — bounds, canvas, objectList (9 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1418",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:30Z",
-          "title": "typecheck(v1) - narrow SelectableElement at canvas and hotkey use sites (10 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1413",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:30Z",
-          "title": "typecheck(v1) - pin CircuitElement propagationDelay type via JSDoc (9 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1416",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:30Z",
-          "title": "typecheck(v1) - fix DeleteCircuit store cast and unreachable nullish coalescing (3 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1415",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T14:08:30Z",
-          "title": "typecheck(v1) - widen Circuit and switchCircuit id types in events.ts (4 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1414",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T13:34:17Z",
-          "title": "refactor(v1) - migrate restrictedElementDiv.js to RestrictedElementNotice.vue reactive component",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1411",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T13:34:17Z",
-          "title": "refactor(v1) - remove jQuery from ApplyThemes and CombinationalAnalysis Vue dialogs",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1412",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T13:34:17Z",
-          "title": "refactor(v1) - add lang=ts + script setup to Logo and TextEditor Vue Single-File Components",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1410",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T13:34:11Z",
-          "title": "refactor(v1) - convert sequential + testbench ForceGate to TypeScript",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1407",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T13:34:11Z",
-          "title": "refactor(v1) - convert verilog arithmetic shims to TypeScript",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1408",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T13:34:11Z",
-          "title": "refactor(v1) - convert Clock + Dlatch sequential elements to TypeScript",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1406",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T13:34:11Z",
-          "title": "refactor(v1) - convert LSB + MSB splitter helpers to TypeScript",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1409",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T13:34:05Z",
-          "title": "refactor(v1) - convert Ground + Power modules to TypeScript",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1405",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:38Z",
-          "title": "Labeled issue #1423 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1423",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:37Z",
-          "title": "Labeled issue #1422 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1422",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:36Z",
-          "title": "Labeled issue #1421 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1421",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:37Z",
-          "title": "Labeled issue #1421 - JS to TS migration",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1421",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:35Z",
-          "title": "Labeled issue #1419 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1419",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:32Z",
-          "title": "Labeled issue #1416 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1416",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:34Z",
-          "title": "Labeled issue #1418 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1418",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:35Z",
-          "title": "Labeled issue #1418 - JS to TS migration",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1418",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:35Z",
-          "title": "Labeled issue #1420 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1420",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:11:25Z",
-          "title": "Labeled issue #1413 - JS to TS migration",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1413",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:34Z",
-          "title": "Labeled issue #1417 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1417",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T13:34:12Z",
-          "title": "Labeled issue #1406 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1406",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T13:34:18Z",
-          "title": "Labeled issue #1411 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1411",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T13:34:06Z",
-          "title": "Labeled issue #1405 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1405",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T13:34:07Z",
-          "title": "Labeled issue #1405 - JS to TS migration",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1405",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T13:34:19Z",
-          "title": "Labeled issue #1412 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1412",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T13:34:18Z",
-          "title": "Labeled issue #1410 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1410",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:32Z",
-          "title": "Labeled issue #1415 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1415",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T14:08:33Z",
-          "title": "Labeled issue #1414 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1414",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T13:34:12Z",
-          "title": "Labeled issue #1407 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1407",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T13:34:13Z",
-          "title": "Labeled issue #1409 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1409",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T13:34:12Z",
-          "title": "Labeled issue #1408 - good first issue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1408",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T13:34:13Z",
-          "title": "Labeled issue #1408 - JS to TS migration",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1408",
-          "points": 2
-        },
-        {
-          "type": "Issue closed",
-          "occured_at": "2026-10-13T13:40:01Z",
-          "title": "Closed issue #1339 - 🐞 Bug - Fix zero-delay event handling in EventQueue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1339",
-          "points": 1
-        },
-        {
-          "type": "Issue closed",
-          "occured_at": "2026-10-13T13:39:57Z",
-          "title": "Closed issue #1364 - 🐞 Bug - Changing TTY rows or columns deletes all connected wires",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1364",
-          "points": 1
-        },
-        {
-          "type": "Issue closed",
-          "occured_at": "2026-10-13T13:40:01Z",
-          "title": "Closed issue #1374 - Performance - Improve testbench output lookup using map",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1374",
-          "points": 1
-        },
-        {
-          "type": "Issue closed",
-          "occured_at": "2026-10-13T11:49:47Z",
-          "title": "Closed issue #1395 - 🐞 Bug - vuesim crashes when saved node indices are stale/undefined",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1395",
-          "points": 1
-        },
-        {
-          "type": "Issue closed",
-          "occured_at": "2026-10-13T13:44:03Z",
-          "title": "Closed issue #1305 - 🐞 Bug - Render Image dialog offers BMP, GIF and TIFF but always saves a PNG",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1305",
-          "points": 1
-        },
-        {
-          "type": "Issue closed",
-          "occured_at": "2026-10-13T13:00:37Z",
-          "title": "Closed issue #1234 - refactor - convert XOR, XNOR, Buffer, and ControlledInverter modules to TypeScript in v1",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1234",
-          "points": 1
-        },
-        {
-          "type": "Issue closed",
-          "occured_at": "2026-10-13T13:39:57Z",
-          "title": "Closed issue #792 - 🐞 Bug - Verilog module does not initialize correctly on first launch in Tauri app (works after refresh)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/792",
-          "points": 1
-        },
-        {
-          "type": "Issue closed",
-          "occured_at": "2026-10-13T13:41:43Z",
-          "title": "Closed issue #491 - Sync the src changes to v0 and v1 versions of the simualtor",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/491",
-          "points": 1
-        },
-        {
-          "type": "Issue closed",
-          "occured_at": "2026-10-13T13:41:26Z",
-          "title": "Closed issue #412 - 🐞 Bug - eslint not configured for typescript",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/412",
-          "points": 1
-        }
-      ]
-    },
-    {
-      "username": "tushaar-05",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/131668855?v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/175052103?v=4",
       "role": "Contributor",
-      "total_points": 33,
+      "total_points": 34,
       "activity_breakdown": {
         "PR opened": {
-          "count": 11,
-          "points": 22
+          "count": 5,
+          "points": 10
         },
         "Issue opened": {
-          "count": 3,
-          "points": 3
+          "count": 5,
+          "points": 5
         },
         "Issue labeled": {
-          "count": 4,
-          "points": 8
+          "count": 7,
+          "points": 14
+        },
+        "PR merged": {
+          "count": 1,
+          "points": 5
         }
       },
       "daily_activity": [
         {
-          "date": "2026-10-13",
-          "count": 8,
-          "points": 16
+          "date": "2026-12-18",
+          "count": 4,
+          "points": 7
         },
         {
-          "date": "2026-10-11",
+          "date": "2026-12-17",
+          "count": 4,
+          "points": 7
+        },
+        {
+          "date": "2026-12-12",
           "count": 3,
           "points": 5
         },
         {
-          "date": "2026-10-09",
+          "date": "2026-12-15",
+          "count": 3,
+          "points": 5
+        },
+        {
+          "date": "2026-12-14",
+          "count": 3,
+          "points": 5
+        },
+        {
+          "date": "2026-12-13",
+          "count": 1,
+          "points": 5
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-18T18:33:57Z",
+          "title": "fix(simulator) - connect paired Tunnels in Verilog export (#1695)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1696",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-18T18:12:38Z",
+          "title": "🐞 Bug - Verilog export doesn't connect paired Tunnels, so the output is left undriven",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1695",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-18T18:12:39Z",
+          "title": "Labeled issue #1695 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1695",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-18T18:12:40Z",
+          "title": "Labeled issue #1695 - pending triage",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1695",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-17T09:39:53Z",
+          "title": "fix - handle deleted comment creators in comments API (#8512)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8513",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-17T09:37:12Z",
+          "title": "🐞 Bug - Comments API returns 500 when a commenter's account has been deleted",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8512",
+          "points": 1
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-12T14:50:51Z",
+          "title": "fix(simulator) - ignore undefined clock in Counter edge detection (#1654)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1655",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-15T20:12:56Z",
+          "title": "fix - destroy featured circuit when its project is deleted (#8502)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8505",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T18:14:43Z",
+          "title": "fix(simulator) - remove rejected subcircuit from scope on cyclic paste",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1677",
+          "points": 2
+        },
+        {
+          "type": "PR merged",
+          "occured_at": "2026-12-13T10:24:09Z",
+          "title": "fix(simulator) - ignore undefined clock in Counter edge detection (#1654)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1655",
+          "points": 5
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-12T14:27:50Z",
+          "title": "🐞 Bug - Counter counts an extra step on every edit while its clock (from a flip-flop or gate) is high",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1654",
+          "points": 1
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-15T18:13:31Z",
+          "title": "🐞 Bug - Deleting a featured project returns a 500 (InvalidForeignKey on featured_circuits)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8502",
+          "points": 1
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-14T17:50:23Z",
+          "title": "🐞 Bug - Pasting a subcircuit into a circuit it contains leaves a hidden cyclic copy and crashes with RangeError",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1676",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-12T14:27:51Z",
+          "title": "Labeled issue #1654 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1654",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-17T09:37:13Z",
+          "title": "Labeled issue #8512 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8512",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-17T09:37:14Z",
+          "title": "Labeled issue #8512 - pending triage",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8512",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-15T18:13:33Z",
+          "title": "Labeled issue #8502 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8502",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-14T17:50:25Z",
+          "title": "Labeled issue #1676 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1676",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "d4-dhiraj",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/211018717?v=4",
+      "role": "Contributor",
+      "total_points": 25,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 3,
+          "points": 6
+        },
+        "Issue opened": {
+          "count": 5,
+          "points": 5
+        },
+        "Issue labeled": {
+          "count": 7,
+          "points": 14
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-16",
+          "count": 1,
+          "points": 2
+        },
+        {
+          "date": "2026-12-14",
           "count": 7,
           "points": 12
+        },
+        {
+          "date": "2026-12-13",
+          "count": 4,
+          "points": 6
+        },
+        {
+          "date": "2026-12-15",
+          "count": 3,
+          "points": 5
         }
       ],
       "activities": [
         {
           "type": "PR opened",
-          "occured_at": "2026-10-13T22:36:49Z",
-          "title": "typecheck(v1) - widen Circuit and switchCircuit id types in events.ts (#1414)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1435",
+          "occured_at": "2026-12-16T15:53:18Z",
+          "title": "fix(properties-panel) - prevent numeric inputs from breaking while typing (#1684)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1685",
           "points": 2
         },
         {
           "type": "PR opened",
-          "occured_at": "2026-10-13T22:14:47Z",
-          "title": "typecheck(v1) - fix DeleteCircuit store cast and nullish coalescing precedence (#1415)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1434",
+          "occured_at": "2026-12-14T20:17:15Z",
+          "title": "fix(properties-panel) - show subcircuit properties in Edit Layout (#1665)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1679",
           "points": 2
         },
         {
           "type": "PR opened",
-          "occured_at": "2026-10-13T21:51:17Z",
-          "title": "typecheck(v1) - make SimulationArea interface match runtime use — bounds, canvas, objectList (#1418)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1433",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-13T21:16:26Z",
-          "title": "typecheck(v1) - type DOM and ref access in CustomShortcut dialog (#1417)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1432",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-13T20:42:37Z",
-          "title": "refactor(v1) - add lang=ts + script setup to Logo and TextEditor SFCs (#1410)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1430",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-13T20:28:18Z",
-          "title": "typecheck(v1) - one-line use-site fixes batch — subcircuit, utils, zoom, layout, hotkeys (#1420)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1429",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-13T19:48:47Z",
-          "title": "typecheck(v1) - canvas strict fixes — rotateAngle tuple type and context null guards (#1422)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1427",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-13T16:55:01Z",
-          "title": "refactor(v1) - remove jQuery from ApplyThemes and CombinationalAnalysis Vue dialogs (#1412)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1424",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-11T12:19:58Z",
-          "title": "fix(ui) - add close/back buttons to truth table and center table layout (#1391)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1392",
+          "occured_at": "2026-12-14T07:35:29Z",
+          "title": "feat - add hover effect to quick toolbar buttons (#1664)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1669",
           "points": 2
         },
         {
           "type": "Issue opened",
-          "occured_at": "2026-10-11T12:03:43Z",
-          "title": "🐞 Bug - Combinational Analysis Truth Table lacks Close/Cancel button (trapping user in modal) and table is uncentered",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1391",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-11T12:03:44Z",
-          "title": "Labeled issue #1391 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1391",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-09T14:24:31Z",
-          "title": "fix(ui) - prevent event bubbling on delete, clear stale selection, and add delete confirmation (#1387)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1388",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-09T12:15:56Z",
-          "title": "fix(ui) - fix Custom Shortcut dialog buttons and pencil click target (#1385)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1386",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-09T14:15:22Z",
-          "title": "🐞 Bug - \"Open Offline\" dialog fails to open projects after deletion due to stale selection & event bubbling on delete button",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1387",
+          "occured_at": "2026-12-13T11:34:35Z",
+          "title": "🐞 Bug - Subcircuit properties panel missing in Edit Layout and broken after Cancel (v0 and v1)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1665",
           "points": 1
         },
         {
           "type": "Issue opened",
-          "occured_at": "2026-10-09T11:58:19Z",
-          "title": "🐞 Bug - Custom Shortcut dialog buttons (Save, Close, Reset) crash with TypeError, and keybinding entry erases command name",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1385",
+          "occured_at": "2026-12-13T10:47:34Z",
+          "title": "Feature - Add hover effect to quick toolbar buttons",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1664",
+          "points": 1
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-15T19:54:34Z",
+          "title": "🐞 Bug - editing numeric properties like Bit Width in properties panel breaks typing or shows alerts",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1684",
+          "points": 1
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-14T05:05:22Z",
+          "title": "🐞 Bug - Label Direction is overridden when Orientation is changed",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1667",
+          "points": 1
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-14T04:55:22Z",
+          "title": "🐞 Bug - Label Direction is overridden when Orientation is changed",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8485",
           "points": 1
         },
         {
           "type": "Issue labeled",
-          "occured_at": "2026-10-09T11:58:20Z",
-          "title": "Labeled issue #1385 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1385",
+          "occured_at": "2026-12-13T10:47:35Z",
+          "title": "Labeled issue #1664 - 🌟 feature",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1664",
           "points": 2
         },
         {
           "type": "Issue labeled",
-          "occured_at": "2026-10-09T11:58:21Z",
-          "title": "Labeled issue #1385 - pending triage",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1385",
+          "occured_at": "2026-12-15T19:54:35Z",
+          "title": "Labeled issue #1684 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1684",
           "points": 2
         },
         {
           "type": "Issue labeled",
-          "occured_at": "2026-10-09T14:15:24Z",
-          "title": "Labeled issue #1387 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1387",
+          "occured_at": "2026-12-15T19:54:36Z",
+          "title": "Labeled issue #1684 - pending triage",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1684",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-14T05:05:23Z",
+          "title": "Labeled issue #1667 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1667",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-14T04:55:23Z",
+          "title": "Labeled issue #8485 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8485",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-14T04:55:24Z",
+          "title": "Labeled issue #8485 - pending triage",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8485",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-13T11:34:36Z",
+          "title": "Labeled issue #1665 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1665",
           "points": 2
         }
       ]
     },
     {
-      "username": "mohi2006august",
+      "username": "s1dhu98",
       "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/218565496?v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/239673730?v=4",
       "role": "Contributor",
-      "total_points": 31,
+      "total_points": 22,
       "activity_breakdown": {
+        "PR opened": {
+          "count": 4,
+          "points": 8
+        },
+        "PR merged": {
+          "count": 1,
+          "points": 5
+        },
         "Issue opened": {
-          "count": 9,
-          "points": 9
+          "count": 3,
+          "points": 3
         },
         "Issue labeled": {
-          "count": 11,
-          "points": 22
+          "count": 3,
+          "points": 6
         }
       },
       "daily_activity": [
         {
-          "date": "2026-10-12",
-          "count": 20,
-          "points": 31
+          "date": "2026-12-12",
+          "count": 4,
+          "points": 7
+        },
+        {
+          "date": "2026-12-14",
+          "count": 6,
+          "points": 10
+        },
+        {
+          "date": "2026-12-13",
+          "count": 1,
+          "points": 5
         }
       ],
       "activities": [
         {
+          "type": "PR opened",
+          "occured_at": "2026-12-12T22:13:52Z",
+          "title": "fix(testbench) - reset sequential circuit before each Run All group (#1658)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1659",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-12T21:58:12Z",
+          "title": "fix - cap project slug length so long names can be saved (#8459)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8479",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T23:44:22Z",
+          "title": "fix - make undo/redo shortcuts work with Shift and Caps Lock (#1680)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1681",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T11:16:28Z",
+          "title": "fix(testbench) - keep the user's Clock Enabled setting after a test run (#1672)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1673",
+          "points": 2
+        },
+        {
+          "type": "PR merged",
+          "occured_at": "2026-12-13T09:41:18Z",
+          "title": "fix - correct Adder and ALU carry-out at 32-bit width (#1647)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1648",
+          "points": 5
+        },
+        {
           "type": "Issue opened",
-          "occured_at": "2026-10-12T18:45:10Z",
-          "title": "🐞 Bug - CommentsController may return 500 on malformed params because it uses params.dig",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8018",
+          "occured_at": "2026-12-12T22:09:43Z",
+          "title": "Bug - Testbench \"Run All\" does not reset a sequential circuit before the first group, so leftover state fails correct tests",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1658",
           "points": 1
         },
         {
           "type": "Issue opened",
-          "occured_at": "2026-10-12T18:43:59Z",
-          "title": "🐞 Bug - GroupMembersController authenticates after loading and authorizing the record",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8017",
+          "occured_at": "2026-12-14T23:38:26Z",
+          "title": "Bug - Ctrl+Shift+Z doesn't redo, and Ctrl+Z / Ctrl+Y do nothing when Caps Lock is on",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1680",
           "points": 1
         },
         {
           "type": "Issue opened",
-          "occured_at": "2026-10-12T18:42:21Z",
-          "title": "🐞 Bug - Push subscriptions skip CSRF protection, create duplicate rows and never prune expired endpoints",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8016",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-12T18:36:45Z",
-          "title": "🐞 Bug - Hotkey binder has a no-op \"if;\" statement and rewrites localStorage inside a loop",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8015",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-12T18:34:53Z",
-          "title": "🐞 Bug - Testbench crashes with a bare TypeError when input/output labels or RST are missing from the circuit",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8014",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-12T18:33:21Z",
-          "title": "🐞 Bug - Group invitations mishandle email case and whitespace, so existing users get pending invites instead of being added",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8013",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-12T18:31:41Z",
-          "title": "🐞 Bug - LTI grade passback sends a score of 0 to the LMS for letter-scale and custom-scale grades",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8012",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-12T18:28:39Z",
-          "title": "🐞 Bug Grades CSV export is vulnerable to CSV/formula injection",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8011",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-12T18:27:04Z",
-          "title": "🐞 Bug Grade format validation uses ^/$ so multi-line input bypasses the grading scale",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8010",
+          "occured_at": "2026-12-14T11:04:35Z",
+          "title": "Bug - Running the testbench turns the clock back on even when Clock Enabled is off",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1672",
           "points": 1
         },
         {
           "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:45:11Z",
-          "title": "Labeled issue #8018 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8018",
+          "occured_at": "2026-12-12T22:09:45Z",
+          "title": "Labeled issue #1658 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1658",
           "points": 2
         },
         {
           "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:34:54Z",
-          "title": "Labeled issue #8014 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8014",
+          "occured_at": "2026-12-14T23:38:27Z",
+          "title": "Labeled issue #1680 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1680",
           "points": 2
         },
         {
           "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:44:01Z",
-          "title": "Labeled issue #8017 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8017",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:27:05Z",
-          "title": "Labeled issue #8010 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8010",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:27:06Z",
-          "title": "Labeled issue #8010 - pending triage",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8010",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:36:47Z",
-          "title": "Labeled issue #8015 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8015",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:31:43Z",
-          "title": "Labeled issue #8012 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8012",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:42:22Z",
-          "title": "Labeled issue #8016 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8016",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:33:23Z",
-          "title": "Labeled issue #8013 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8013",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:28:40Z",
-          "title": "Labeled issue #8011 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8011",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T18:28:41Z",
-          "title": "Labeled issue #8011 - pending triage",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8011",
+          "occured_at": "2026-12-14T11:04:37Z",
+          "title": "Labeled issue #1672 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1672",
           "points": 2
         }
       ]
     },
     {
-      "username": "Saurabhyadav0",
+      "username": "naman79820",
       "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/134767123?v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/159947791?u=c48301089f863779d54d2227553923ff284ac6a4&v=4",
       "role": "Contributor",
-      "total_points": 24,
+      "total_points": 19,
       "activity_breakdown": {
-        "Issue opened": {
-          "count": 6,
-          "points": 6
-        },
-        "Issue labeled": {
-          "count": 8,
-          "points": 16
+        "Review submitted": {
+          "count": 3,
+          "points": 12
         },
         "PR opened": {
           "count": 1,
           "points": 2
+        },
+        "PR merged": {
+          "count": 1,
+          "points": 5
         }
       },
       "daily_activity": [
         {
-          "date": "2026-10-13",
-          "count": 10,
-          "points": 16
+          "date": "2026-12-18",
+          "count": 1,
+          "points": 4
         },
         {
-          "date": "2026-10-12",
-          "count": 5,
+          "date": "2026-12-17",
+          "count": 2,
+          "points": 7
+        },
+        {
+          "date": "2026-12-16",
+          "count": 2,
           "points": 8
         }
       ],
       "activities": [
         {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T19:47:24Z",
-          "title": "🐞 Bug - Adding a project collaborator silently fails when the email contains uppercase letters",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8024",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T07:38:43Z",
-          "title": "🐞 Bug - Forked project starts with the original project's star count",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8023",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T07:33:19Z",
-          "title": "🐞 Bug - Users can vote for their own contest submission",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8022",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T07:27:08Z",
-          "title": "🐞 Bug - Users can submit a project to a contest that has already ended",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8021",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T19:47:25Z",
-          "title": "Labeled issue #8024 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8024",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T19:47:26Z",
-          "title": "Labeled issue #8024 - pending triage",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8024",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T07:38:44Z",
-          "title": "Labeled issue #8023 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8023",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T07:27:10Z",
-          "title": "Labeled issue #8021 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8021",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T07:33:20Z",
-          "title": "Labeled issue #8022 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8022",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T07:33:21Z",
-          "title": "Labeled issue #8022 - pending triage",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8022",
-          "points": 2
+          "type": "Review submitted",
+          "occured_at": "2026-12-18T17:41:26Z",
+          "title": "Review on PR #1682",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1682",
+          "points": 4
         },
         {
           "type": "PR opened",
-          "occured_at": "2026-10-12T21:02:30Z",
-          "title": "fix - resolve missing i18n keys in contribute and org UI (#8006)",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8019",
+          "occured_at": "2026-12-17T18:12:02Z",
+          "title": "ci - fix failing data workflows (push race)",
+          "link": "https://github.com/CircuitVerse/community-dashboard/pull/284",
           "points": 2
         },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-12T22:23:44Z",
-          "title": "🐞 Bug - Browser language (Accept-Language header) is never used to pick the site language",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8020",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-12T04:25:38Z",
-          "title": "🐞 Bug - Missing translation keys on Contribute page, Organizations header link and Organization form",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8006",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T22:23:46Z",
-          "title": "Labeled issue #8020 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8020",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T04:25:39Z",
-          "title": "Labeled issue #8006 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8006",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "iamtanishqjain",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/71930864?v=4",
-      "role": "Contributor",
-      "total_points": 11,
-      "activity_breakdown": {
-        "PR merged": {
-          "count": 1,
-          "points": 5
-        },
-        "PR opened": {
-          "count": 2,
-          "points": 4
-        },
-        "Issue opened": {
-          "count": 2,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-13",
-          "count": 1,
-          "points": 5
-        },
-        {
-          "date": "2026-10-10",
-          "count": 2,
-          "points": 3
-        },
-        {
-          "date": "2026-10-08",
-          "count": 2,
-          "points": 3
-        }
-      ],
-      "activities": [
         {
           "type": "PR merged",
-          "occured_at": "2026-10-13T13:44:01Z",
-          "title": "fix(vuesim) - drop the image formats the canvas cannot produce",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1306",
+          "occured_at": "2026-12-17T18:16:11Z",
+          "title": "ci - fix failing data workflows (push race)",
+          "link": "https://github.com/CircuitVerse/community-dashboard/pull/284",
           "points": 5
         },
         {
-          "type": "PR opened",
-          "occured_at": "2026-10-10T18:49:49Z",
-          "title": "fix(vuesim) - add the missing Verilog modules for Dlatch, JK and SR in v1",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1389",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-10T18:50:13Z",
-          "title": "🐞 Bug - v1 Verilog export omits the module for D Latch, JK and SR flip flops",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1390",
-          "points": 1
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-08T14:21:38Z",
-          "title": "fix(vuesim) - describe what BitSelector does in its tooltip",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1380",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-08T14:21:57Z",
-          "title": "🐞 Bug - BitSelector's tooltip describes the Splitter",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1381",
-          "points": 1
-        }
-      ]
-    },
-    {
-      "username": "ShinichiShi",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/141218988?v=4",
-      "role": "Contributor",
-      "total_points": 10,
-      "activity_breakdown": {
-        "PR merged": {
-          "count": 1,
-          "points": 5
-        },
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        },
-        "Issue opened": {
-          "count": 1,
-          "points": 1
-        },
-        "Issue labeled": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-13",
-          "count": 1,
-          "points": 5
-        },
-        {
-          "date": "2026-10-12",
-          "count": 3,
-          "points": 5
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR merged",
-          "occured_at": "2026-10-13T11:49:45Z",
-          "title": "fix - crash in subcircuit rendering when nodes are undefined",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1396",
-          "points": 5
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-12T15:53:03Z",
-          "title": "fix - crash in subcircuit rendering when nodes are undefined",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1396",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-12T15:30:25Z",
-          "title": "🐞 Bug - vuesim crashes when saved node indices are stale/undefined",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1395",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T15:30:27Z",
-          "title": "Labeled issue #1395 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1395",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "ManyaJain111",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/224918778?v=4",
-      "role": "Contributor",
-      "total_points": 8,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        },
-        "Issue opened": {
-          "count": 2,
-          "points": 2
-        },
-        "Issue labeled": {
-          "count": 2,
-          "points": 4
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-13",
-          "count": 3,
-          "points": 5
-        },
-        {
-          "date": "2026-10-07",
-          "count": 2,
-          "points": 3
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-13T09:48:59Z",
-          "title": "fix(vuesim) - preserve project name when circuit data is null (#1336)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1398",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-13T10:45:28Z",
-          "title": "🐞 Bug - Memory leak due to uncleaned setInterval on unmount in PropertiesPanel.vue",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1400",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-13T10:45:30Z",
-          "title": "Labeled issue #1400 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1400",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-07T19:44:11Z",
-          "title": "🐞 Bug - 404 error after clicking keep editing circuit after saving",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1378",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-07T19:44:13Z",
-          "title": "Labeled issue #1378 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1378",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "amankv1234",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/186990161?v=4",
-      "role": "Contributor",
-      "total_points": 8,
-      "activity_breakdown": {
-        "PR merged": {
-          "count": 1,
-          "points": 5
-        },
-        "Issue opened": {
-          "count": 1,
-          "points": 1
-        },
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-13",
-          "count": 1,
-          "points": 5
-        },
-        {
-          "date": "2026-10-09",
-          "count": 1,
-          "points": 1
-        },
-        {
-          "date": "2026-10-08",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR merged",
-          "occured_at": "2026-10-13T13:00:35Z",
-          "title": "refactor(v1) - convert XorGate, XnorGate, Buffer, ControlledInverter to TypeScript",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1274",
-          "points": 5
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-09T09:07:52Z",
-          "title": "Performance - Optimize PR Review fetching to prevent GitHub API rate limiting",
-          "link": "https://github.com/CircuitVerse/community-dashboard/issues/282",
-          "points": 1
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-08T16:37:03Z",
-          "title": "feat - Add \"Copy to Clipboard\" button in Render Image dialog",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1382",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "eshanthh",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/235510433?v=4",
-      "role": "Contributor",
-      "total_points": 7,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 2,
+          "type": "Review submitted",
+          "occured_at": "2026-12-16T21:18:10Z",
+          "title": "Review on PR #8458",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8458",
           "points": 4
         },
-        "Issue opened": {
-          "count": 1,
-          "points": 1
-        },
-        "Issue labeled": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
         {
-          "date": "2026-10-12",
-          "count": 1,
-          "points": 2
-        },
-        {
-          "date": "2026-10-07",
-          "count": 3,
-          "points": 5
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-12T05:14:07Z",
-          "title": "fix - use existing locale keys for organization UI text",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8007",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-07T17:08:01Z",
-          "title": "fix - 500 error when project search pagination is omitted",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/7996",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-07T17:03:45Z",
-          "title": "🐞 Bug - Project search API returns 500 when pagination parameters are omitted",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/7995",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-07T17:03:47Z",
-          "title": "Labeled issue #7995 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/7995",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "Meghali54",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/174095061?v=4",
-      "role": "Contributor",
-      "total_points": 7,
-      "activity_breakdown": {
-        "Issue opened": {
-          "count": 3,
-          "points": 3
-        },
-        "Issue labeled": {
-          "count": 2,
+          "type": "Review submitted",
+          "occured_at": "2026-12-16T21:29:41Z",
+          "title": "Review on PR #1682",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1682",
           "points": 4
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-09",
-          "count": 4,
-          "points": 6
-        },
-        {
-          "date": "2026-10-08",
-          "count": 1,
-          "points": 1
-        }
-      ],
-      "activities": [
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-09T06:28:58Z",
-          "title": "Feature - Add recently closed circuit history",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1384",
-          "points": 1
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-09T06:15:58Z",
-          "title": "Feature - Add a pre-run circuit validation and diagnostics panel",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1383",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-09T06:15:59Z",
-          "title": "Labeled issue #1383 - 🌟 feature",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1383",
-          "points": 2
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-09T06:28:59Z",
-          "title": "Labeled issue #1384 - 🌟 feature",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1384",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-08T08:53:22Z",
-          "title": "Fix incorrect answer options in the Binary Multiplication quiz",
-          "link": "https://github.com/CircuitVerse/Interactive-Book/issues/804",
-          "points": 1
         }
       ]
     },
@@ -1271,6 +541,492 @@
       "username": "UwaisBaig",
       "name": null,
       "avatar_url": "https://avatars.githubusercontent.com/u/223514962?v=4",
+      "role": "Contributor",
+      "total_points": 12,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 6,
+          "points": 12
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-13",
+          "count": 3,
+          "points": 6
+        },
+        {
+          "date": "2026-12-14",
+          "count": 3,
+          "points": 6
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-13T15:27:46Z",
+          "title": "fix(security) - prevent CSV formula injection in Grade.to_csv (#8011) 🤖🤖🤖",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8484",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-13T15:27:42Z",
+          "title": "fix(security) - enforce grades_finalized in GradePolicy#mentor? (#7182) 🤖🤖🤖",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8483",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-13T15:27:40Z",
+          "title": "fix(api) - remove duplicate update! call in AssignmentsController#update (#7179) 🤖🤖🤖",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8482",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T17:27:49Z",
+          "title": "fix(ci) - use repo_token input for actions/first-interaction@v3 (#7029) 🤖🤖🤖",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8493",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T17:27:46Z",
+          "title": "fix(performance) - eager load users in Assignment notification callbacks (#7181) 🤖🤖🤖",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8492",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T17:27:42Z",
+          "title": "fix(jobs) - isolate per-project submission errors in AssignmentDeadlineSubmissionJob (#7185) 🤖🤖🤖",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8491",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "JituRewar",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/229604335?v=4",
+      "role": "Contributor",
+      "total_points": 12,
+      "activity_breakdown": {
+        "Issue opened": {
+          "count": 2,
+          "points": 2
+        },
+        "Issue labeled": {
+          "count": 2,
+          "points": 4
+        },
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        },
+        "Review submitted": {
+          "count": 1,
+          "points": 4
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-18",
+          "count": 2,
+          "points": 3
+        },
+        {
+          "date": "2026-12-13",
+          "count": 3,
+          "points": 5
+        },
+        {
+          "date": "2026-12-17",
+          "count": 1,
+          "points": 4
+        }
+      ],
+      "activities": [
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-18T08:51:57Z",
+          "title": "🐞 Bug - Property changes are not reflected on the canvas after copying a selected element in the v0/v1 simulator",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1689",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-18T08:51:58Z",
+          "title": "Labeled issue #1689 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1689",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-13T10:32:40Z",
+          "title": "fix - reset stuck Ctrl and Shift keys in v0 and v1",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1663",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-13T10:22:06Z",
+          "title": "🐞 Bug - Ctrl and Shift remain stuck after switching to another app",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1662",
+          "points": 1
+        },
+        {
+          "type": "Review submitted",
+          "occured_at": "2026-12-17T17:29:05Z",
+          "title": "Review on PR #1686",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1686",
+          "points": 4
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-13T10:22:07Z",
+          "title": "Labeled issue #1662 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1662",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "Harkeerat24",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/225462441?v=4",
+      "role": "Contributor",
+      "total_points": 11,
+      "activity_breakdown": {
+        "Review submitted": {
+          "count": 2,
+          "points": 8
+        },
+        "Issue closed": {
+          "count": 3,
+          "points": 3
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-13",
+          "count": 4,
+          "points": 10
+        },
+        {
+          "date": "2026-12-12",
+          "count": 1,
+          "points": 1
+        }
+      ],
+      "activities": [
+        {
+          "type": "Review submitted",
+          "occured_at": "2026-12-13T10:14:48Z",
+          "title": "Review on PR #1655",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1655",
+          "points": 4
+        },
+        {
+          "type": "Review submitted",
+          "occured_at": "2026-12-13T09:40:18Z",
+          "title": "Review on PR #1648",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1648",
+          "points": 4
+        },
+        {
+          "type": "Issue closed",
+          "occured_at": "2026-12-13T10:24:10Z",
+          "title": "Closed issue #1654 - 🐞 Bug - Counter counts an extra step on every edit while its clock (from a flip-flop or gate) is high",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1654",
+          "points": 1
+        },
+        {
+          "type": "Issue closed",
+          "occured_at": "2026-12-13T09:41:20Z",
+          "title": "Closed issue #1647 - Bug - Adder and ALU report wrong carry-out at 32-bit width",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1647",
+          "points": 1
+        },
+        {
+          "type": "Issue closed",
+          "occured_at": "2026-12-12T08:48:47Z",
+          "title": "Closed issue #1603 - 🐞 Bug - getThemeCardSvg() references non-existent --bg-tab instead of --bg-tabs",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1603",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "username": "Ruc-hi21",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/217314483?v=4",
+      "role": "Contributor",
+      "total_points": 11,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 4,
+          "points": 8
+        },
+        "Issue opened": {
+          "count": 1,
+          "points": 1
+        },
+        "Issue labeled": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-18",
+          "count": 6,
+          "points": 11
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-18T07:00:34Z",
+          "title": "docs - sync Kamal guide with deploy config and add production steps (#8546)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8548",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-18T06:43:45Z",
+          "title": "fix(deploy) - read POSTGRES_URL from Kamal secrets (#8546)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8547",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-18T05:59:19Z",
+          "title": "docs - point SETUP.md production section to Kamal guide",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8545",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-18T05:43:37Z",
+          "title": "fix - handle deleted projects in star/fork notifications (#8501)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8544",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-18T06:20:55Z",
+          "title": "🐞 Bug - Kamal ignores POSTGRES_URL secret and KAMAL_DEPLOYMENT.md is out of sync with config/deploy.yml",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8546",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-18T06:20:56Z",
+          "title": "Labeled issue #8546 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8546",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "abhinab-choudhury",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/132006996?v=4",
+      "role": "Contributor",
+      "total_points": 9,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 2,
+          "points": 4
+        },
+        "Issue opened": {
+          "count": 1,
+          "points": 1
+        },
+        "Issue labeled": {
+          "count": 2,
+          "points": 4
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-16",
+          "count": 5,
+          "points": 9
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-16T16:54:20Z",
+          "title": "fix - stop leaking admin emails in user serializer (#8510)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8511",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-16T14:51:40Z",
+          "title": "fix - add fallback UI for missing or invalid project images (#570)",
+          "link": "https://github.com/CircuitVerse/mobile-app/pull/687",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-16T16:25:14Z",
+          "title": "🐞 Bug - Admin users' email and personal details leak to any authenticated user via UserSerializer",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8510",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-16T16:25:16Z",
+          "title": "Labeled issue #8510 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8510",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-16T16:25:17Z",
+          "title": "Labeled issue #8510 - pending triage",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8510",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "Goblin-24",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/198809286?v=4",
+      "role": "Contributor",
+      "total_points": 8,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        },
+        "Issue opened": {
+          "count": 2,
+          "points": 2
+        },
+        "Issue labeled": {
+          "count": 2,
+          "points": 4
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-14",
+          "count": 1,
+          "points": 2
+        },
+        {
+          "date": "2026-12-12",
+          "count": 4,
+          "points": 6
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T18:26:06Z",
+          "title": "fix(simulator) - stop canvas drag when pointer is released outside simulationArea",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1678",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-12T21:32:37Z",
+          "title": "🐞 Bug - Releasing mouse button outside canvas leaves canvas stuck in dragging mode",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1657",
+          "points": 1
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-12T15:02:32Z",
+          "title": "🐞 Bug - Unmatched opening parenthesis ( in Boolean function crashes Combinational Analysis silently",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1656",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-12T21:32:39Z",
+          "title": "Labeled issue #1657 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1657",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-12T15:02:33Z",
+          "title": "Labeled issue #1656 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1656",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "gopalrajlohiya11-ui",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/251212121?v=4",
+      "role": "Contributor",
+      "total_points": 7,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        },
+        "Issue opened": {
+          "count": 1,
+          "points": 1
+        },
+        "Issue labeled": {
+          "count": 2,
+          "points": 4
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-13",
+          "count": 4,
+          "points": 7
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-13T00:52:50Z",
+          "title": "fix(v1) - update InsertSubcircuit empty state when reopening (#1660)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1661",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-13T00:16:29Z",
+          "title": "Bug - Insert Subcircuit dialog in v1 shows empty list and wrong button after closing and removing other circuits",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1660",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-13T00:16:30Z",
+          "title": "Labeled issue #1660 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1660",
+          "points": 2
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-13T00:16:31Z",
+          "title": "Labeled issue #1660 - pending triage",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1660",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "YashKumar-404",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/192852439?v=4",
       "role": "Contributor",
       "total_points": 6,
       "activity_breakdown": {
@@ -1281,72 +1037,90 @@
       },
       "daily_activity": [
         {
-          "date": "2026-10-07",
-          "count": 3,
-          "points": 6
+          "date": "2026-12-18",
+          "count": 2,
+          "points": 4
+        },
+        {
+          "date": "2026-12-15",
+          "count": 1,
+          "points": 2
         }
       ],
       "activities": [
         {
           "type": "PR opened",
-          "occured_at": "2026-10-07T20:47:04Z",
-          "title": "fix(simulator) - honor explicit delay=0 in EventQueue.add (#7802)",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/7999",
+          "occured_at": "2026-12-18T13:44:31Z",
+          "title": "fix - save groups once per API request (#7857)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8550",
           "points": 2
         },
         {
           "type": "PR opened",
-          "occured_at": "2026-10-07T20:43:39Z",
-          "title": "fix(simulator) - safe selection handling and operator precedence in copyToClipboard (#7874)",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/7998",
+          "occured_at": "2026-12-18T13:44:30Z",
+          "title": "fix - handle validation errors when copying a project (#7456)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8549",
           "points": 2
         },
         {
           "type": "PR opened",
-          "occured_at": "2026-10-07T20:23:20Z",
-          "title": "fix(simulator) - handle nil image data_url safely in SimulatorHelper (#7575)",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/7997",
+          "occured_at": "2026-12-15T20:27:40Z",
+          "title": "fix - restore bitwise operations on three-valued vectors",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8506",
           "points": 2
         }
       ]
     },
     {
-      "username": "Me-Priyank",
+      "username": "SAMEERARIF43",
       "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/143987856?u=6426025e5ffabefa05db4baf8b0fd3d71d7bb4e2&v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/230652396?v=4",
       "role": "Contributor",
-      "total_points": 5,
+      "total_points": 6,
       "activity_breakdown": {
-        "Review submitted": {
-          "count": 1,
-          "points": 4
-        },
-        "Issue closed": {
-          "count": 1,
-          "points": 1
+        "PR opened": {
+          "count": 3,
+          "points": 6
         }
       },
       "daily_activity": [
         {
-          "date": "2026-10-07",
-          "count": 2,
-          "points": 5
+          "date": "2026-12-17",
+          "count": 1,
+          "points": 2
+        },
+        {
+          "date": "2026-12-15",
+          "count": 1,
+          "points": 2
+        },
+        {
+          "date": "2026-12-14",
+          "count": 1,
+          "points": 2
         }
       ],
       "activities": [
         {
-          "type": "Review submitted",
-          "occured_at": "2026-10-07T06:31:58Z",
-          "title": "Review on PR #1369",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1369",
-          "points": 4
+          "type": "PR opened",
+          "occured_at": "2026-12-17T12:45:14Z",
+          "title": "fix - remove redundant data-bs-auto-close from navbar dropdowns",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8516",
+          "points": 2
         },
         {
-          "type": "Issue closed",
-          "occured_at": "2026-10-07T06:32:40Z",
-          "title": "Closed issue #1366 - Bug - f/F key intercepted by fit-to-selection shortcut, preventing hex/text input in ROM, Text, and Keyboard components",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1366",
-          "points": 1
+          "type": "PR opened",
+          "occured_at": "2026-12-15T18:47:39Z",
+          "title": "fix - handle missing notification resources (#8501)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8503",
+          "points": 2
+        },
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T12:03:40Z",
+          "title": "docs - document raw HTML shortcode",
+          "link": "https://github.com/CircuitVerse/Blog/pull/281",
+          "points": 2
         }
       ]
     },
@@ -1357,57 +1131,6 @@
       "role": "Contributor",
       "total_points": 5,
       "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        },
-        "Issue opened": {
-          "count": 1,
-          "points": 1
-        },
-        "Issue labeled": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-12",
-          "count": 3,
-          "points": 5
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-12T07:08:15Z",
-          "title": "perf - optimize circuit element rendering with viewport culling",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1394",
-          "points": 2
-        },
-        {
-          "type": "Issue opened",
-          "occured_at": "2026-10-12T07:01:23Z",
-          "title": "Feature - Optimize circuit element rendering with viewport culling",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1393",
-          "points": 1
-        },
-        {
-          "type": "Issue labeled",
-          "occured_at": "2026-10-12T07:01:25Z",
-          "title": "Labeled issue #1393 - 🌟 feature",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1393",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "JituRewar",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/229604335?v=4",
-      "role": "Contributor",
-      "total_points": 5,
-      "activity_breakdown": {
         "PR merged": {
           "count": 1,
           "points": 5
@@ -1415,7 +1138,7 @@
       },
       "daily_activity": [
         {
-          "date": "2026-10-07",
+          "date": "2026-12-12",
           "count": 1,
           "points": 5
         }
@@ -1423,46 +1146,17 @@
       "activities": [
         {
           "type": "PR merged",
-          "occured_at": "2026-10-07T06:32:39Z",
-          "title": "fix(simulator) - prevent fit-to-selection shortcut from intercepting keyDown component input",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1369",
+          "occured_at": "2026-12-12T08:48:46Z",
+          "title": "fix(themer) - use --bg-tabs instead of --bg-tab in theme preview SVG",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1604",
           "points": 5
         }
       ]
     },
     {
-      "username": "ujjwalv01",
+      "username": "Somilg11",
       "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/219022963?v=4",
-      "role": "Contributor",
-      "total_points": 5,
-      "activity_breakdown": {
-        "PR merged": {
-          "count": 1,
-          "points": 5
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-13",
-          "count": 1,
-          "points": 5
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR merged",
-          "occured_at": "2026-10-13T13:27:06Z",
-          "title": "feat(simulator) - Move keyboard, clipboard and Tauri bindings from `listeners.js` into composables",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1310",
-          "points": 5
-        }
-      ]
-    },
-    {
-      "username": "Eternity0207",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/77221000?v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/142201449?v=4",
       "role": "Contributor",
       "total_points": 5,
       "activity_breakdown": {
@@ -1481,7 +1175,7 @@
       },
       "daily_activity": [
         {
-          "date": "2026-10-13",
+          "date": "2026-12-14",
           "count": 3,
           "points": 5
         }
@@ -1489,31 +1183,87 @@
       "activities": [
         {
           "type": "PR opened",
-          "occured_at": "2026-10-13T09:54:08Z",
-          "title": "fix(verilog) - skip elements with no connected outputs in Verilog export",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1399",
+          "occured_at": "2026-12-14T09:20:29Z",
+          "title": "fix - keep RGB LED Matrix address pins at least 1 bit (#1670)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1671",
           "points": 2
         },
         {
           "type": "Issue opened",
-          "occured_at": "2026-10-13T08:17:24Z",
-          "title": "🐞 Bug - Verilog export generates invalid \"assign undefined\" lines for gates with an unconnected output",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1397",
+          "occured_at": "2026-12-14T09:04:48Z",
+          "title": "🐞 Bug - RGB LED Matrix creates 0-bit address pins when rows or columns equal 1",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1670",
           "points": 1
         },
         {
           "type": "Issue labeled",
-          "occured_at": "2026-10-13T08:17:26Z",
-          "title": "Labeled issue #1397 - 🐞 bug",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1397",
+          "occured_at": "2026-12-14T09:04:50Z",
+          "title": "Labeled issue #1670 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1670",
           "points": 2
         }
       ]
     },
     {
-      "username": "beedell-roke",
+      "username": "manasir747",
       "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/42837531?v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/228164201?v=4",
+      "role": "Contributor",
+      "total_points": 5,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        },
+        "Issue opened": {
+          "count": 1,
+          "points": 1
+        },
+        "Issue labeled": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-18",
+          "count": 1,
+          "points": 2
+        },
+        {
+          "date": "2026-12-17",
+          "count": 2,
+          "points": 3
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-18T14:06:17Z",
+          "title": "feat(v1) - add draggable bounding box to pasted circuits (#1688)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1692",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-17T07:56:23Z",
+          "title": "Feature - Add a movable bounding box for pasted circuit elements",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1688",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-17T07:56:25Z",
+          "title": "Labeled issue #1688 - 🌟 feature",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1688",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "titanstride",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/300147069?v=4",
       "role": "Contributor",
       "total_points": 5,
       "activity_breakdown": {
@@ -1528,7 +1278,7 @@
       },
       "daily_activity": [
         {
-          "date": "2026-10-12",
+          "date": "2026-12-18",
           "count": 3,
           "points": 5
         }
@@ -1536,31 +1286,82 @@
       "activities": [
         {
           "type": "Issue opened",
-          "occured_at": "2026-10-12T13:57:00Z",
-          "title": "Provide a way to have diagrams automatically adjust their layout to what is optimal.",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8008",
+          "occured_at": "2026-12-18T10:38:34Z",
+          "title": "🐞 Bug - Importing a .cv file replaces unsaved work without warning",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1690",
           "points": 1
         },
         {
           "type": "Issue labeled",
-          "occured_at": "2026-10-12T13:57:01Z",
-          "title": "Labeled issue #8008 - 🌟 feature",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8008",
+          "occured_at": "2026-12-18T10:38:35Z",
+          "title": "Labeled issue #1690 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1690",
           "points": 2
         },
         {
           "type": "Issue labeled",
-          "occured_at": "2026-10-12T13:57:02Z",
-          "title": "Labeled issue #8008 - pending triage",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8008",
+          "occured_at": "2026-12-18T10:38:36Z",
+          "title": "Labeled issue #1690 - pending triage",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1690",
           "points": 2
         }
       ]
     },
     {
-      "username": "naman79820",
+      "username": "MrBengaliHacker",
       "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/159947791?u=c48301089f863779d54d2227553923ff284ac6a4&v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/183312522?v=4",
+      "role": "Contributor",
+      "total_points": 5,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        },
+        "Issue opened": {
+          "count": 1,
+          "points": 1
+        },
+        "Issue labeled": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-14",
+          "count": 3,
+          "points": 5
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T17:12:14Z",
+          "title": "fix(verilog) - wrap VerilogEditorPanel template in single root element",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1675",
+          "points": 2
+        },
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-14T16:59:40Z",
+          "title": "🐞 Bug - Vue runtime directive warning on VerilogEditorPanel",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1674",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-14T16:59:41Z",
+          "title": "Labeled issue #1674 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1674",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "parth-9292",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/343520170?v=4",
       "role": "Contributor",
       "total_points": 4,
       "activity_breakdown": {
@@ -1571,7 +1372,7 @@
       },
       "daily_activity": [
         {
-          "date": "2026-10-13",
+          "date": "2026-12-13",
           "count": 1,
           "points": 4
         }
@@ -1579,367 +1380,640 @@
       "activities": [
         {
           "type": "Review submitted",
-          "occured_at": "2026-10-13T17:44:35Z",
-          "title": "Review on PR #8019",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8019",
+          "occured_at": "2026-12-13T20:16:42Z",
+          "title": "Review on PR #1659",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1659",
           "points": 4
         }
       ]
     },
     {
-      "username": "aryan7071",
+      "username": "riyarathi2211",
       "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/175052103?v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/196675857?v=4",
       "role": "Contributor",
       "total_points": 4,
       "activity_breakdown": {
-        "PR opened": {
+        "Issue opened": {
           "count": 2,
-          "points": 4
+          "points": 2
+        },
+        "Issue labeled": {
+          "count": 1,
+          "points": 2
         }
       },
       "daily_activity": [
         {
-          "date": "2026-10-13",
+          "date": "2026-12-18",
           "count": 2,
-          "points": 4
+          "points": 3
+        },
+        {
+          "date": "2026-12-15",
+          "count": 1,
+          "points": 1
         }
       ],
       "activities": [
         {
-          "type": "PR opened",
-          "occured_at": "2026-10-13T20:14:50Z",
-          "title": "fix - stop 'f' shortcut blocking text input and remove double registration of ForceGate/TB_Input/TB_Output",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1428",
+          "type": "Issue opened",
+          "occured_at": "2026-12-18T15:31:22Z",
+          "title": "🐞 Bug - Title Overlapping output pins and incorrect output bit-width handling in Verilog Divider (v1)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1693",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-18T15:31:23Z",
+          "title": "Labeled issue #1693 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1693",
           "points": 2
         },
         {
-          "type": "PR opened",
-          "occured_at": "2026-10-13T17:41:04Z",
-          "title": "refactor(v1) - convert sequential and testbench ForceGate to TypeScript",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1425",
-          "points": 2
+          "type": "Issue opened",
+          "occured_at": "2026-12-15T16:13:35Z",
+          "title": "Code Quality- Duplicate Method Declaration",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1683",
+          "points": 1
         }
       ]
     },
     {
-      "username": "YashKumar-404",
+      "username": "Digvijay557",
       "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/192852439?v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/209659476?v=4",
       "role": "Contributor",
       "total_points": 4,
       "activity_breakdown": {
-        "PR opened": {
+        "Issue opened": {
           "count": 2,
-          "points": 4
+          "points": 2
+        },
+        "Issue labeled": {
+          "count": 1,
+          "points": 2
         }
       },
       "daily_activity": [
         {
-          "date": "2026-10-12",
+          "date": "2026-12-18",
           "count": 1,
-          "points": 2
+          "points": 1
         },
         {
-          "date": "2026-10-10",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-12T14:47:32Z",
-          "title": "fix - validate assignment deadline before saving (#8005)",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8009",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-10T16:39:57Z",
-          "title": "fix - reuse one SES client across mail deliveries (#7994)",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8004",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "peterheo",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/104219687?v=4",
-      "role": "Contributor",
-      "total_points": 4,
-      "activity_breakdown": {
-        "PR opened": {
+          "date": "2026-12-13",
           "count": 2,
-          "points": 4
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-13",
-          "count": 2,
-          "points": 4
+          "points": 3
         }
       ],
       "activities": [
         {
-          "type": "PR opened",
-          "occured_at": "2026-10-13T21:08:36Z",
-          "title": "typecheck(v1) - fix engine simulation-queue types — contentionPending, resolve, message data (8 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1431",
-          "points": 2
+          "type": "Issue opened",
+          "occured_at": "2026-12-18T12:41:18Z",
+          "title": "Fix - Typo - dialogBoxConformation → dialogBoxConfirmation (v1)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1691",
+          "points": 1
         },
         {
-          "type": "PR opened",
-          "occured_at": "2026-10-13T18:47:26Z",
-          "title": "typecheck(v1) - merge duplicate useState script blocks in Export and Import dialogs (4 errors)",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1426",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "ridhimagehlot18-ship-it",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/229157066?v=4",
-      "role": "Contributor",
-      "total_points": 4,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 2,
-          "points": 4
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-11",
-          "count": 1,
-          "points": 2
+          "type": "Issue opened",
+          "occured_at": "2026-12-13T15:24:30Z",
+          "title": "Highlight a terminal's connected wire and terminal on hover",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1666",
+          "points": 1
         },
         {
-          "date": "2026-10-09",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-11T06:01:11Z",
-          "title": "docs - improve technical accuracy and clarity of Verilog documentation (#531)",
-          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/544",
-          "points": 2
-        },
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-09T13:47:07Z",
-          "title": "docs - clarify definations for MSB,LSB and Decoder in ch-4",
-          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/543",
+          "type": "Issue labeled",
+          "occured_at": "2026-12-13T15:24:31Z",
+          "title": "Labeled issue #1666 - 🌟 feature",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/issues/1666",
           "points": 2
         }
       ]
     },
     {
-      "username": "magic-peach",
+      "username": "satu0king",
       "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/146705736?v=4",
-      "role": "Contributor",
-      "total_points": 2,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-10",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-10T07:07:52Z",
-          "title": "feat(assignments) - add student grading result view",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8003",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "iUjjwalRaj",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/173326668?v=4",
-      "role": "Contributor",
-      "total_points": 2,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-07",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-07T04:42:24Z",
-          "title": "fix(controllers) - authenticate user before action in CollaborationsController",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/7993",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "shubhamrai9122-creator",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/224145541?v=4",
-      "role": "Contributor",
-      "total_points": 2,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-09",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-09T08:23:48Z",
-          "title": "fix(api) - prevent RangeError by sanitizing pagination parameters in BaseController#paginate (#8001)",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8002",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "bropal404",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/46397896?v=4",
-      "role": "Contributor",
-      "total_points": 2,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-08",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-08T16:46:02Z",
-          "title": "Fix - Project search API returning 500 when pagination parameters are omitted",
-          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8000",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "anshurajbisoyi98-ctrl",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/230949664?v=4",
-      "role": "Contributor",
-      "total_points": 2,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-07",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-07T19:46:39Z",
-          "title": "fix(simulator) - remove deleted nodes from their parent's nodeList",
-          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1379",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "mkumar1205-beep",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/233480203?v=4",
-      "role": "Contributor",
-      "total_points": 2,
-      "activity_breakdown": {
-        "PR opened": {
-          "count": 1,
-          "points": 2
-        }
-      },
-      "daily_activity": [
-        {
-          "date": "2026-10-07",
-          "count": 1,
-          "points": 2
-        }
-      ],
-      "activities": [
-        {
-          "type": "PR opened",
-          "occured_at": "2026-10-07T08:29:44Z",
-          "title": "Add widget previews for Interactive Book widgets",
-          "link": "https://github.com/CircuitVerse/mobile-app/pull/674",
-          "points": 2
-        }
-      ]
-    },
-    {
-      "username": "Nihal4777",
-      "name": null,
-      "avatar_url": "https://avatars.githubusercontent.com/u/65150640?v=4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2092958?v=4",
       "role": "Maintainer",
-      "total_points": 1,
+      "total_points": 3,
       "activity_breakdown": {
-        "Issue closed": {
+        "Issue opened": {
           "count": 1,
           "points": 1
+        },
+        "Issue labeled": {
+          "count": 1,
+          "points": 2
         }
       },
       "daily_activity": [
         {
-          "date": "2026-10-08",
-          "count": 1,
-          "points": 1
+          "date": "2026-12-17",
+          "count": 2,
+          "points": 3
         }
       ],
       "activities": [
         {
-          "type": "Issue closed",
-          "occured_at": "2026-10-08T12:26:26Z",
-          "title": "Closed issue #804 - Fix incorrect answer options in the Binary Multiplication quiz",
-          "link": "https://github.com/CircuitVerse/Interactive-Book/issues/804",
+          "type": "Issue opened",
+          "occured_at": "2026-12-17T22:53:12Z",
+          "title": "🛑 Main Platform is down",
+          "link": "https://github.com/CircuitVerse/upptime/issues/184",
           "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-17T22:53:14Z",
+          "title": "Labeled issue #184 - status",
+          "link": "https://github.com/CircuitVerse/upptime/issues/184",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "SahuParth2246",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/254521109?v=4",
+      "role": "Contributor",
+      "total_points": 3,
+      "activity_breakdown": {
+        "Issue opened": {
+          "count": 1,
+          "points": 1
+        },
+        "Issue labeled": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-14",
+          "count": 2,
+          "points": 3
+        }
+      ],
+      "activities": [
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-14T07:14:37Z",
+          "title": "🐞 Bug",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8487",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-14T07:14:39Z",
+          "title": "Labeled issue #8487 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8487",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "mahir23873",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/217590231?v=4",
+      "role": "Contributor",
+      "total_points": 3,
+      "activity_breakdown": {
+        "Issue opened": {
+          "count": 1,
+          "points": 1
+        },
+        "Issue labeled": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-14",
+          "count": 2,
+          "points": 3
+        }
+      ],
+      "activities": [
+        {
+          "type": "Issue opened",
+          "occured_at": "2026-12-14T05:27:42Z",
+          "title": "🐞 Bug Slack invite link (circuitverse.org/slack) has expired",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8486",
+          "points": 1
+        },
+        {
+          "type": "Issue labeled",
+          "occured_at": "2026-12-14T05:27:43Z",
+          "title": "Labeled issue #8486 - 🐞 bug",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/issues/8486",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "Me-Priyank",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/143987856?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-14",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T10:44:32Z",
+          "title": "feat - add security team to about page",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8489",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "Saniya-r-Shaikh",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/194808393?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-15",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-15T09:20:49Z",
+          "title": "fix(testbench) - prevent adding a test with zero inputs or outputs",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1682",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "AryamanKumarBhaskar",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/325191865?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-14",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T16:34:37Z",
+          "title": "chore - harden production security and observability (#7898)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8490",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "upendra-12345",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/189828613?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-18",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-18T19:52:39Z",
+          "title": "fix - correct verilog divider output pins and widths(#1693)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1697",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "anmolverma1309",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/186503192?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-18",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-18T17:07:40Z",
+          "title": "fix(recovery) - make unsaved project recovery reliable",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1694",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "sayalilachake11-blip",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/296842199?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-15",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-15T11:48:57Z",
+          "title": "fix-Keycloak documentation",
+          "link": "https://github.com/CircuitVerse/CircuitVerseDocs/pull/549",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "bhumikagupta17",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/197237884?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-17",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-17T12:05:19Z",
+          "title": "Fix - Replace hardcoded Imgur API with backend image upload",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8515",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "salik-coder",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/195448904?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-13",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-13T09:43:01Z",
+          "title": "refactor - extract pagination into Paginator - - PaginatorComponent",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8481",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "TanmayySinghh",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/324862617?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-12",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-12T11:23:38Z",
+          "title": "feat - add language switcher to lookbook (#5852)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8478",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "manojsaipradyumnabommakanti8-blip",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/289745352?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-16",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-16T18:07:09Z",
+          "title": "fix - remove duplicate generateVerilog in ConstantVal (#1683)",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1686",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "iyogisharma001",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/210994909?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-15",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-15T03:46:41Z",
+          "title": "refactor - migrate Trumbowyg to ViewComponent (#5785)",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8497",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "Matejz132",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/142257075?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-14",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T23:07:39Z",
+          "title": "Update README.md",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8496",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "nikhilreddy334455",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/317189112?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-14",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T07:30:02Z",
+          "title": "fix(simulator) - sync label direction dropdown when element orientatio…",
+          "link": "https://github.com/CircuitVerse/cv-frontend-vue/pull/1668",
+          "points": 2
+        }
+      ]
+    },
+    {
+      "username": "bhanurjb07",
+      "name": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/198527102?v=4",
+      "role": "Contributor",
+      "total_points": 2,
+      "activity_breakdown": {
+        "PR opened": {
+          "count": 1,
+          "points": 2
+        }
+      },
+      "daily_activity": [
+        {
+          "date": "2026-12-14",
+          "count": 1,
+          "points": 2
+        }
+      ],
+      "activities": [
+        {
+          "type": "PR opened",
+          "occured_at": "2026-12-14T07:27:05Z",
+          "title": "docs - fix typos in setup documentation",
+          "link": "https://github.com/CircuitVerse/CircuitVerse/pull/8488",
+          "points": 2
         }
       ]
     }
