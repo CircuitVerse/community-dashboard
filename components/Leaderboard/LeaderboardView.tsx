@@ -278,14 +278,15 @@ export default function LeaderboardView({
     if (rolesParam) {
       return new Set(rolesParam.split(","));
     }
-    const allRoles = new Set<string>();
-    entries.forEach((entry) => {
-      if (entry.role && !hiddenRoles.includes(entry.role)) {
-        allRoles.add(entry.role);
-      }
-    });
-    return allRoles;
-  }, [searchParams, entries, hiddenRoles]);
+    // const allRoles = new Set<string>();
+    // entries.forEach((entry) => {
+    //   if (entry.role && !hiddenRoles.includes(entry.role)) {
+    //     allRoles.add(entry.role);
+    //   }
+    // });
+    // return allRoles;
+    return new Set<string>();
+  }, [searchParams]);
 
   const availableRoles = useMemo(() => {
     const roles = new Set<string>();
@@ -309,6 +310,11 @@ export default function LeaderboardView({
         (entry) => entry.role && selectedRoles.has(entry.role)
       );
     }
+    else if (hiddenRoles.length > 0) {
+      entriesForRanking = entriesForRanking.filter(
+        (entry) => !entry.role || !hiddenRoles.includes(entry.role)
+      );
+    }
 
     // Sort by current sort criteria and calculate ranks
     const sorted = sortEntries(entriesForRanking, sortBy);
@@ -317,7 +323,7 @@ export default function LeaderboardView({
       rankMap.set(entry.username, index + 1);
     });
     return rankMap;
-  }, [entries, selectedRoles, sortBy]);
+  }, [entries, selectedRoles, sortBy, hiddenRoles]);
 
   const filteredEntries = useMemo(() => {
     let filtered = entries;
@@ -325,6 +331,11 @@ export default function LeaderboardView({
     if (selectedRoles.size > 0) {
       filtered = filtered.filter(
         (entry) => entry.role && selectedRoles.has(entry.role)
+      );
+    }
+    else if (hiddenRoles.length > 0) {
+      filtered = filtered.filter(
+        (entry) => !entry.role || !hiddenRoles.includes(entry.role)
       );
     }
 
@@ -347,7 +358,7 @@ export default function LeaderboardView({
     }
 
     return filtered;
-  }, [entries, selectedRoles, debouncedSearchQuery, sortBy]);
+  }, [entries, selectedRoles, debouncedSearchQuery, sortBy, hiddenRoles]);
 
   // Calculate total pages
   const totalPages = useMemo(() => {
@@ -583,15 +594,28 @@ export default function LeaderboardView({
                 "
               >
                 {/* Search bar - full width on mobile/tablet */}
-                <div className="relative w-full lg:w-[16rem]">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input
-                    type="text"
-                    placeholder="Search contributors..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-9 h-9 w-full bg-white dark:bg-[#07170f] border border-[#50B78B]/60 dark:border-[#50B78B]/40 focus-visible:ring-2 focus-visible:ring-[#50B78B]"
-                  />
+                <div className="flex items-center gap-2 w-full lg:w-auto">
+                  <div className="relative flex-1 lg:w-[16rem]">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      type="text"
+                      placeholder="Search contributors..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="pl-9 h-9 w-full bg-white dark:bg-[#07170f] border border-[#50B78B]/60 dark:border-[#50B78B]/40 focus-visible:ring-2 focus-visible:ring-[#50B78B]"
+                    />
+                  </div>
+                  {(selectedRoles.size > 0 || searchQuery || sortBy !== "points") && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={clearFilters}
+                      className="h-9 hover:bg-[#50B78B]/20 cursor-pointer"
+                    >
+                      <X className="h-4 w-4 mr-1" />
+                      Clear
+                    </Button>
+                  )}
                 </div>
 
                 {/* Controls row - grid/list on left, filter on right */}
@@ -652,17 +676,6 @@ export default function LeaderboardView({
                   </div>
 
                   <div className="flex items-center gap-2">
-                    {(selectedRoles.size > 0 || searchQuery || sortBy !== "points") && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={clearFilters}
-                        className="h-9 hover:bg-[#50B78B]/20 cursor-pointer"
-                      >
-                        <X className="h-4 w-4 mr-1" />
-                        Clear
-                      </Button>
-                    )}
 
                     <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
                       <PopoverTrigger asChild>
