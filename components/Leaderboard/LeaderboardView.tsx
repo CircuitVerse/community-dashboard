@@ -435,12 +435,12 @@ export default function LeaderboardView({
   };
 
   const clearFilters = () => {
-    const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
+    // const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
     const params = new URLSearchParams(searchParams.toString());
-    if (isMobile) {
-      setSearchQuery("");
-      return;
-    }
+    // if (isMobile) {
+    //   setSearchQuery("");
+    //   return;
+    // }
     params.delete("roles");
     params.delete("sort");
     params.delete("order");
