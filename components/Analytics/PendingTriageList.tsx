@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ExternalLink, Clock, AlertTriangle, Tag } from "lucide-react";
 import Link from "next/link";
+import { useAnalytics } from "@/components/Analytics/AnalyticsProvider";
 
 interface Issue {
   number: number;
@@ -26,28 +26,7 @@ interface AnalyticsData {
 }
 
 export function PendingTriageList() {
-  const [data, setData] = useState<AnalyticsData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('/api/analytics');
-        if (!response.ok) {
-          throw new Error('Failed to fetch issues pending triage');
-        }
-        const result = await response.json();
-        setData(result);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    fetchData();
-  }, []);
+  const { data, isLoading, error } = useAnalytics<AnalyticsData>();
 
   const formatAge = (hours: number) => {
     if (hours < 24) {

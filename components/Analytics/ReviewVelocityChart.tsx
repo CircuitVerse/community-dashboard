@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import { useAnalytics } from "@/components/Analytics/AnalyticsProvider";
 
 interface ChartData {
   name: string;
@@ -16,46 +16,24 @@ interface DailyReviewItem {
   avgTimeHours: number;
 }
 
+interface AnalyticsData {
+  reviewMetrics?: {
+    dailyReviewData?: DailyReviewItem[];
+  };
+}
+
 export function ReviewVelocityChart() {
-  const [data, setData] = useState<ChartData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: analytics, isLoading, error } = useAnalytics<AnalyticsData>();
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('/api/analytics');
-        if (!response.ok) {
-          throw new Error('Failed to fetch review velocity data');
-        }
-        
-        const result = await response.json();
-        
-        // Use the dailyReviewData from the API if available
-        if (result.reviewMetrics?.dailyReviewData) {
-          const chartData = result.reviewMetrics.dailyReviewData.map((item: DailyReviewItem) => {
-            // Parse date as UTC to avoid timezone shifts
-            const utcDate = new Date(item.date + 'T00:00:00Z');
-            return {
-              name: utcDate.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }),
-              reviews: item.reviews,
-              avgTime: Math.round(item.avgTimeHours),
-            };
-          });
-          setData(chartData);
-        } else {
-          // Set empty data instead of random mock data
-          setData([]);
-        }
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    fetchData();
-  }, []);
+  const data: ChartData[] = (analytics?.reviewMetrics?.dailyReviewData ?? []).map((item) => {
+    // Parse date as UTC to avoid timezone shifts
+    const utcDate = new Date(item.date + 'T00:00:00Z');
+    return {
+      name: utcDate.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }),
+      reviews: item.reviews,
+      avgTime: Math.round(item.avgTimeHours),
+    };
+  });
 
   if (isLoading) {
     return (

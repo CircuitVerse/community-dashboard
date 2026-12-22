@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { GitPullRequest, Clock, TrendingUp, Users, Divide } from "lucide-react";
+import { useAnalytics } from "@/components/Analytics/AnalyticsProvider";
 
 interface ReviewMetrics {
   totalReviews: number;
@@ -23,28 +23,7 @@ interface AnalyticsData {
 }
 
 export function ReviewMetricsCard() {
-  const [data, setData] = useState<AnalyticsData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('/api/analytics');
-        if (!response.ok) {
-          throw new Error('Failed to fetch review metrics');
-        }
-        const result = await response.json();
-        setData(result);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    fetchData();
-  }, []);
+  const { data, isLoading, error } = useAnalytics<AnalyticsData>();
 
   if (isLoading) {
     return (
