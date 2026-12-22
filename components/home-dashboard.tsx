@@ -208,10 +208,10 @@ export default function HomeDashboard({
                     Recent Activities
                   </h2>
                   <Link
-                    href="/leaderboard"
+                    href="/feed"
                     className="flex items-center gap-2 text-sm font-medium text-[#50B78B] hover:underline"
                   >
-                    View Leaderboard <ArrowRight className="h-4 w-4" />
+                    View All Activity <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
                 {week.length === 0 ? (
