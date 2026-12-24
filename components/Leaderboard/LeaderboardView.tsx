@@ -272,19 +272,12 @@ export default function LeaderboardView({
   };
 
   // Get selected roles from query params
-  // If no roles are selected, default to all visible roles (excluding hidden ones)
+  // If no roles are selected, default to an empty Set (hiddenRoles are excluded separately)
   const selectedRoles = useMemo(() => {
     const rolesParam = searchParams.get("roles");
     if (rolesParam) {
       return new Set(rolesParam.split(","));
     }
-    // const allRoles = new Set<string>();
-    // entries.forEach((entry) => {
-    //   if (entry.role && !hiddenRoles.includes(entry.role)) {
-    //     allRoles.add(entry.role);
-    //   }
-    // });
-    // return allRoles;
     return new Set<string>();
   }, [searchParams]);
 
@@ -312,7 +305,7 @@ export default function LeaderboardView({
     }
     else if (hiddenRoles.length > 0) {
       entriesForRanking = entriesForRanking.filter(
-        (entry) => !entry.role || !hiddenRoles.includes(entry.role)
+        (entry) => entry.role && !hiddenRoles.includes(entry.role)
       );
     }
 
@@ -335,7 +328,7 @@ export default function LeaderboardView({
     }
     else if (hiddenRoles.length > 0) {
       filtered = filtered.filter(
-        (entry) => !entry.role || !hiddenRoles.includes(entry.role)
+        (entry) => entry.role && !hiddenRoles.includes(entry.role)
       );
     }
 
@@ -435,16 +428,10 @@ export default function LeaderboardView({
   };
 
   const clearFilters = () => {
-    // const isMobile = typeof window !== "undefined" && window.innerWidth < 640;
     const params = new URLSearchParams(searchParams.toString());
-    // if (isMobile) {
-    //   setSearchQuery("");
-    //   return;
-    // }
     params.delete("roles");
     params.delete("sort");
     params.delete("order");
-    // Reset to page 1 when clearing filters
     params.delete("page");
     setCurrentPage(1);
     // Note: We preserve the limit param when clearing filters
@@ -533,7 +520,7 @@ export default function LeaderboardView({
   };
 
   const filteredTopByActivity = useMemo(() => {
-    if (selectedRoles.size === 0) {
+    if (selectedRoles.size === 0 && hiddenRoles.length === 0) {
       return topByActivity;
     }
 
@@ -542,7 +529,10 @@ export default function LeaderboardView({
     for (const [activityName, contributors] of Object.entries(topByActivity)) {
       const filteredContributors = contributors.filter((contributor) => {
         const entry = entries.find((e) => e.username === contributor.username);
-        return entry?.role && selectedRoles.has(entry.role);
+        if (selectedRoles.size > 0) {
+          return entry?.role && selectedRoles.has(entry.role);
+        }
+        return entry?.role && !hiddenRoles.includes(entry.role);
       });
 
       if (filteredContributors.length > 0) {
@@ -551,7 +541,7 @@ export default function LeaderboardView({
     }
 
     return filtered;
-  }, [topByActivity, selectedRoles, entries]);
+  }, [topByActivity, selectedRoles, hiddenRoles, entries]);
 
   const periodLabels = {
     week: "Weekly",
