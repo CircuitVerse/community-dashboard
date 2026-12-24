@@ -10,10 +10,9 @@ import RelativeTime from "@/components/RelativeTime";
 import { ActivityGroup } from "@/lib/db";
 import Link from "next/link";
 import {
-  ArrowUpRight,
-  Sparkles,
   ChevronLeft,
   ChevronRight,
+  GitPullRequestArrow,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -172,74 +171,102 @@ export function PaginatedActivitySection({
               >
                 <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#50B78B] opacity-0 group-hover:opacity-100 transition" />
 
-                <Avatar className="h-9 w-9 sm:h-10 sm:w-10 shrink-0">
-                  <AvatarImage
-                    src={activity.contributor_avatar_url ?? undefined}
-                  />
-                  <AvatarFallback>
-                    {(activity.contributor_name ?? activity.contributor)
-                      .slice(0, 2)
-                      .toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-start gap-2 flex-1 min-w-0 sm:items-center">
-                      <div className="flex-1 min-w-0">
-                        <p className="truncate text-sm font-medium">
-                          {activity.title ?? "Untitled Activity"}
-                        </p>
-                        {activity.repo && (
-                          <Badge 
-                            variant="outline" 
-                            className={`text-xs font-mono shrink-0 mt-1 sm:hidden ${getRepoColor(activity.repo)}`}
-                          >
-                            {activity.repo}
-                          </Badge>
-                        )}
-                      </div>
-                      {activity.repo && (
-                        <Badge 
-                          variant="outline" 
-                          className={`text-xs font-mono shrink-0 hidden sm:block ${getRepoColor(activity.repo)}`}
-                        >
-                          {activity.repo}
-                        </Badge>
-                      )}
-                    </div>
-
-                    <Link
-                      href={activity.link ?? "#"}
-                      target="_blank"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-zinc-400 hover:text-[#50B78B] p-1 shrink-0"
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-
-                  <div className="flex items-center gap-2 mt-0.5 text-xs text-zinc-500">
-                    <span>
-  by{" "}
+                
+<div className="flex items-center gap-3 shrink-0">
   <Link
-  href={`https://github.com/${activity.contributor}`}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="text-zinc-700 dark:text-zinc-300 hover:text-[#50B78B] hover:underline transition-colors"
->
-  {activity.contributor_name ?? activity.contributor}
-</Link>
+    href={`https://github.com/${activity.contributor}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`View ${activity.contributor_name ?? activity.contributor}'s GitHub profile`}
+    className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#50B78B]"
+  >
+    <Avatar className="h-9 w-9 sm:h-10 sm:w-10">
+      <AvatarImage
+        src={activity.contributor_avatar_url ?? undefined}
+      />
+      <AvatarFallback>
+        {(activity.contributor_name ?? activity.contributor)
+          .slice(0, 2)
+          .toUpperCase()}
+      </AvatarFallback>
+    </Avatar>
+  </Link>
 
-</span>
+  {/* <Link
+    href={`https://github.com/${activity.contributor}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="hidden sm:block max-w-28 truncate text-xs text-zinc-500 hover:text-[#50B78B] hover:underline"
+  >
+    {activity.contributor_name ?? activity.contributor}
+  </Link> */}
+</div>
 
-                    <span>•</span>
-                    <RelativeTime date={new Date(activity.occured_at)} />
-                  </div>
-                </div>
+
+                
+
+<div className="flex-1 min-w-0">
+  <div className="flex items-start gap-2 flex-1 min-w-0 sm:items-center">
+    <div className="flex-1 min-w-0">
+      {activity.link ? (
+        <Link
+          href={activity.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block truncate text-sm font-medium underline decoration-2 underline-offset-4 [text-decoration-skip-ink:none]"
+        >
+          {activity.title ?? "Untitled Activity"}
+        </Link>
+      ) : (
+        <p className="truncate text-sm font-medium">
+          {activity.title ?? "Untitled Activity"}
+        </p>
+      )}
+
+      <div className="flex items-center gap-2 mt-0.5 text-xs text-zinc-500">
+        <span>
+          by{" "}
+          <Link
+            href={`https://github.com/${activity.contributor}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-zinc-700 dark:text-zinc-300 hover:text-[#50B78B] hover:underline transition-colors"
+          >
+            {activity.contributor_name ?? activity.contributor}
+          </Link>
+        </span>
+
+        <span>•</span>
+
+        <RelativeTime date={new Date(activity.occured_at)} />
+      </div>
+
+      {activity.repo && (
+        <Badge
+          variant="outline"
+          className={`text-xs font-mono shrink-0 mt-1 sm:hidden ${getRepoColor(activity.repo)}`}
+        >
+          {activity.repo}
+        </Badge>
+      )}
+    </div>
+
+    {activity.repo && (
+      <Badge
+        variant="outline"
+        className={`text-xs font-mono mt-3.5 shrink-0 hidden sm:block ${getRepoColor(activity.repo)}`}
+      >
+        {activity.repo}
+      </Badge>
+    )}
+  </div>
+</div>
+
+
 
                 {(activity.points ?? 0) > 0 && (
                   <div className="flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-zinc-100 dark:bg-zinc-800">
-                    <Sparkles className="h-3 w-3 text-[#50B78B]" />
+                    <GitPullRequestArrow className="h-3 w-3 text-[#50B78B]" />
                     {activity.points}
                   </div>
                 )}
