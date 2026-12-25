@@ -79,7 +79,7 @@ export const Footer = async ({ config }: FooterProps) => {
 
               <Hint label="YouTube">
                 <Link
-                  href="https://www.youtube.com/@circuitverse4457"
+                  href="https://www.youtube.com/@circuitverse-official"
                   target="_blank"
                   className="text-zinc-400 hover:bg-zinc-100 group/yt dark:hover:bg-zinc-800 p-2 sm:p-2 rounded-full transition-all duration-200"
                   aria-label="YouTube"
