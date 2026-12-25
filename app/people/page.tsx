@@ -44,13 +44,9 @@ async function fetchPeople(): Promise<PeopleResponse> {
   const base = process.env.NEXT_PUBLIC_BASE_URL;
   const apiUrl = base ? `${base}/api/people` : "/api/people";
 
-  try {
-    const res = await fetch(apiUrl, { cache: "no-store" });
-    if (!res.ok) return { updatedAt: 0, people: [], coreTeam: [], alumni: [] };
-    return res.json();
-  } catch {
-    return { updatedAt: 0, people: [], coreTeam: [], alumni: [] };
-  }
+  const res = await fetch(apiUrl, { cache: "no-store" });
+  if (!res.ok) throw new Error(`Failed to fetch people: ${res.status}`);
+  return res.json();
 }
 
 export default function PeoplePage() {
