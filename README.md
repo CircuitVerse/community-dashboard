@@ -148,7 +148,7 @@ types/
 | Activity         | Points | What counts |
 |------------------|--------|-------------|
 | PR merged        | 5      | A merged pull request |
-| Review submitted | 4      | Approval or change request on someone else's PR, once per PR |
+| Review submitted | 4      |Approval or change request on someone else's PR, once per PR per generation run |
 | PR opened        | 2      | Opening a pull request |
 | Issue labeled    | 2      | Adding a label (some, like `stale` or `duplicate`, don't count) |
 | Issue assigned   | 2      | Assigning an issue to someone else |
