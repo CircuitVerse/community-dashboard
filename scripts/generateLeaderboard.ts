@@ -354,7 +354,9 @@ async function fetchOrgRepos(): Promise<string[]> {
     );
 
     if (!res.ok) {
-      throw new Error(`Failed to fetch PRs for ${repo}: ${res.status}`);
+      throw new Error(
+        `Failed to fetch repositories: ${res.status} ${res.statusText}`
+      );
     }
 
     await smartSleep(res, 500);
@@ -383,8 +385,9 @@ async function fetchRepoPRs(repo: string, since: Date): Promise<GitHubPR[]> {
       }
     );
     if (!res.ok) {
-      console.error(`   ⚠️ Failed to fetch PRs for ${repo}: ${res.status}`);
-      break;
+      throw new Error(
+        `Failed to fetch PRs for ${repo}: ${res.status} ${res.statusText}`
+      );
     }
     const data = await res.json();
     if (!data.length) break;
