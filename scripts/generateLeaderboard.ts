@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { coreTeamMembers, alumniMembers } from "../lib/team-data";
 import { getConfig, getHiddenRoles } from "../lib/config";
+import { fetchPRReviews } from "../lib/reviewFetching";
 import {
   createReviewTracker,
   extractExistingReviews,
@@ -406,79 +407,49 @@ async function fetchRepoPRs(repo: string, since: Date): Promise<GitHubPR[]> {
   return prs;
 }
 
-async function fetchPRReviews(repo: string, prNumber: number): Promise<GitHubReview[]> {
-  const reviews: GitHubReview[] = [];
-  let page = 1;
-
-  while (true) {
-    const res = await fetch(
-      `${GITHUB_API}/repos/${ORG}/${repo}/pulls/${prNumber}/reviews?per_page=100&page=${page}`,
-      {
-        headers: {
-          Authorization: `Bearer ${TOKEN}`,
-          Accept: "application/vnd.github+json",
-        },
-      }
-    );
-
-    if (!res.ok) {
-      console.error(`   ⚠️ Failed to fetch reviews for ${repo}#${prNumber}: ${res.status}`);
-      break;
-    }
-
-    await smartSleep(res, 500);
-
-    const data: GitHubReview[] = await res.json();
-    reviews.push(...data);
-
-    if (data.length < 100) break;
-
-    page++;
-  }
-
-  return reviews;
-}
 
 async function fetchAllReviews(
   users: Map<string, Contributor>,
   since: Date,
-  now: Date
+  now: Date,
+  reviewWindowStart: Date
 ) {
   console.log("🔍 Review submitted");
-  
-  // Fetch all repos in the organization
+
   const allRepos = await fetchOrgRepos();
-  
-  // Track reviews to avoid duplicates (one review per reviewer per PR)
-  const existingReviews = extractExistingReviews(users.values());
+
+  const existingReviews = extractExistingReviews(
+    users.values(),
+    reviewWindowStart
+  );
   const shouldCountReview = createReviewTracker(existingReviews);
-  
-  // Parallel batch size
+
   const BATCH_SIZE = 5;
-  
+
   for (const repoName of allRepos) {
     console.log(`   → ${repoName}`);
     const prs = await fetchRepoPRs(repoName, since);
     console.log(`      ${prs.length} PRs found (fetching in batches of ${BATCH_SIZE})`);
-    
-    // Process PRs in parallel batches
+
     const prBatches = chunk(prs, BATCH_SIZE);
-    
+
     for (const batch of prBatches) {
-      // Fetch reviews for batch in parallel
       const reviewResults = await Promise.all(
-        batch.map(pr => fetchPRReviews(repoName, pr.number).then(reviews => ({ pr, reviews })))
+        batch.map(pr =>
+          fetchPRReviews(repoName, pr.number, {
+            org: ORG,
+            token: TOKEN!,
+            apiUrl: GITHUB_API,
+            smartSleep,
+          }).then(reviews => ({ pr, reviews }))
+        )
       );
-      
-      // Process review results
+
       for (const { pr, reviews } of reviewResults) {
         for (const review of reviews) {
-          // Skip bots
-          // Check date
           const reviewDate = new Date(review.submitted_at);
           if (reviewDate < since || reviewDate > now) continue;
 
-          // Validate review and prevent duplicate reviews
           if (
             !shouldCountReview({
               reviewer: review.user,
@@ -488,18 +459,20 @@ async function fetchAllReviews(
               state: review.state,
             })
           ) continue;
-          
+
           addActivity(
             ensureUser(users, review.user),
             "Review submitted",
             review.submitted_at,
             POINTS["Review submitted"],
-            { title: `Review on PR #${pr.number}`, link: `https://github.com/${ORG}/${repoName}/pull/${pr.number}` }
+            {
+              title: `Review on PR #${pr.number}`,
+              link: `https://github.com/${ORG}/${repoName}/pull/${pr.number}`,
+            }
           );
         }
       }
-      
-      // Small delay between batches to avoid overwhelming the API
+
       await sleep(300);
     }
   }
@@ -946,12 +919,21 @@ function mergeExistingActivities(
 
 
 
-function deduplicateAndRecalculate(users: Map<string, Contributor>) {
+function deduplicateAndRecalculate(
+  users: Map<string, Contributor>,
+  reviewWindowStart: Date
+) {
   for (const user of users.values()) {
-    // Deduplicate raw_activities by unique key
     const seen = new Set<string>();
 
     user.raw_activities = user.raw_activities.filter(act => {
+      if (
+        act.type === "Review submitted" &&
+        new Date(act.occured_at) < reviewWindowStart
+      ) {
+        return false;
+      }
+
       const reviewMatch = act.link?.match(
         /^https:\/\/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)\/?$/
       );
@@ -967,7 +949,6 @@ function deduplicateAndRecalculate(users: Map<string, Contributor>) {
       return true;
     });
 
-    // Recalculate totals from deduplicated activities
     user.total_points = 0;
     user.activity_breakdown = {};
     user.daily_activity = [];
@@ -975,10 +956,8 @@ function deduplicateAndRecalculate(users: Map<string, Contributor>) {
     const dailyMap = new Map<string, { count: number; points: number }>();
 
     for (const act of user.raw_activities) {
-      // Update total points
       user.total_points += act.points;
 
-      // Update activity breakdown
       if (!user.activity_breakdown[act.type]) {
         user.activity_breakdown[act.type] = { count: 0, points: 0 };
       }
@@ -987,7 +966,6 @@ function deduplicateAndRecalculate(users: Map<string, Contributor>) {
       breakdown.count++;
       breakdown.points += act.points;
 
-      // Update daily activity
       const day = act.occured_at.slice(0, 10);
 
       if (!dailyMap.has(day)) {
@@ -999,7 +977,6 @@ function deduplicateAndRecalculate(users: Map<string, Contributor>) {
       d.points += act.points;
     }
 
-    // Convert daily map to array
     user.daily_activity = [...dailyMap.entries()]
       .map(([date, d]) => ({ date, count: d.count, points: d.points }))
       .sort((a, b) => b.date.localeCompare(a.date));
@@ -1015,6 +992,7 @@ async function generateYear() {
   console.log("🚀 Generating leaderboard");
 
   const now = new Date();
+  const reviewWindowStart = daysAgo(365);
   const users = new Map<string, Contributor>();
   
   // Load existing data for incremental update
@@ -1029,7 +1007,7 @@ async function generateYear() {
     console.log(`📦 Incremental update since ${iso(since)}`);
   } else {
     // Full fetch: last 365 days
-    since = daysAgo(365);
+    since = reviewWindowStart;
     console.log(`📦 Full fetch from ${iso(since)}`);
   }
 
@@ -1086,14 +1064,14 @@ async function generateYear() {
   }
 
   // Fetch reviews
-  await fetchAllReviews(users, since, now);
+  await fetchAllReviews(users, since, now, reviewWindowStart);
 
   // Fetch issue triaging activities
   await fetchIssueTriagingActivities(users, since, now);
   
   // Deduplicate and recalculate all totals
   console.log("🧹 Deduplicating activities...");
-  deduplicateAndRecalculate(users);
+  deduplicateAndRecalculate(users, reviewWindowStart);
 
   const entries = [...users.values()]
     .filter((u) => u.total_points > 0)
@@ -1103,7 +1081,7 @@ async function generateYear() {
   fs.mkdirSync(outDir, { recursive: true });
 
   // Calculate actual date range (always show full year range for display)
-  const displaySince = daysAgo(365);
+  const displaySince = reviewWindowStart;
   
   const yearData = {
     period: "year",

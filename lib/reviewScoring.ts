@@ -17,12 +17,18 @@ export function extractExistingReviews(
     raw_activities: Array<{
       type: string;
       link?: string | null;
+      occured_at: string;
     }>;
-  }>
+  }>,
+  since: Date
 ) {
   return [...users].flatMap(user =>
     user.raw_activities
-      .filter(activity => activity.type === "Review submitted")
+      .filter(
+        activity =>
+          activity.type === "Review submitted" &&
+          new Date(activity.occured_at) >= since
+      )
       .flatMap(activity => {
         const match = activity.link?.match(
           /^https:\/\/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)\/?$/

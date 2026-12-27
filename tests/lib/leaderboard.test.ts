@@ -104,20 +104,29 @@ describe("PR Review Scoring & Leaderboard Sorting", () => {
       })
     ).toBe(true);
   });
-  it("extracts existing reviews from stored activity links", () => {
-    const existingReviews = extractExistingReviews([
-      {
-        username: "Alice",
-        raw_activities: [
-          {
-            type: "Review submitted",
-            link: "https://github.com/CircuitVerse/app/pull/123",
-          },
-        ],
-      },
-    ]);
+  it("only extracts existing reviews within the rolling review window", () => {
+    const since = new Date("2026-01-01T00:00:00Z");
 
-    const shouldCountReview = createReviewTracker(existingReviews);
+    const existingReviews = extractExistingReviews(
+      [
+        {
+          username: "Alice",
+          raw_activities: [
+            {
+              type: "Review submitted",
+              link: "https://github.com/CircuitVerse/app/pull/123",
+              occured_at: "2026-01-15T10:00:00Z",
+            },
+            {
+              type: "Review submitted",
+              link: "https://github.com/CircuitVerse/app/pull/456",
+              occured_at: "2025-12-15T10:00:00Z",
+            },
+          ],
+        },
+      ],
+      since
+    );
 
     expect(existingReviews).toEqual([
       {
@@ -126,6 +135,8 @@ describe("PR Review Scoring & Leaderboard Sorting", () => {
         prNumber: 123,
       },
     ]);
+
+    const shouldCountReview = createReviewTracker(existingReviews);
 
     expect(
       shouldCountReview({
@@ -136,6 +147,16 @@ describe("PR Review Scoring & Leaderboard Sorting", () => {
         state: "APPROVED",
       })
     ).toBe(false);
+
+    expect(
+      shouldCountReview({
+        reviewer: { login: "alice", type: "User" },
+        prAuthor: "bob",
+        repo: "app",
+        prNumber: 456,
+        state: "APPROVED",
+      })
+    ).toBe(true);
   });
   it("assigns four points per qualifying review", () => {
     expect(REVIEW_POINTS).toBe(4);
