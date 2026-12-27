@@ -420,7 +420,25 @@ async function fetchAllReviews(
   const allRepos = await fetchOrgRepos();
   
   // Track reviews to avoid duplicates (one review per reviewer per PR)
-  const shouldCountReview = createReviewTracker();
+  const existingReviews = [...users.values()].flatMap(user =>
+    user.raw_activities
+      .filter(act => act.type === "Review submitted")
+      .flatMap(act => {
+        const match = act.link?.match(
+          /^https:\/\/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)\/?$/
+        );
+
+        if (!match || !match[1] || !match[2]) return [];
+
+        return [{
+          reviewer: user.username,
+          repo: match[1],
+          prNumber: Number(match[2]),
+        }];
+      })
+  );
+
+  const shouldCountReview = createReviewTracker(existingReviews);
   
   // Parallel batch size
   const BATCH_SIZE = 5;
@@ -1026,17 +1044,17 @@ async function generateYear() {
     );
   }
 
-  // Fetch reviews
-  await fetchAllReviews(users, since, now);
-  
-  // Fetch issue triaging activities
-  await fetchIssueTriagingActivities(users, since, now);
-  
-  // Merge existing activities (incremental mode)
+  // Merge existing activities before fetching new reviews
   if (isIncremental) {
     console.log("🔄 Merging with existing data...");
     mergeExistingActivities(users, existing);
   }
+
+  // Fetch reviews
+  await fetchAllReviews(users, since, now);
+
+  // Fetch issue triaging activities
+  await fetchIssueTriagingActivities(users, since, now);
   
   // Deduplicate and recalculate all totals
   console.log("🧹 Deduplicating activities...");

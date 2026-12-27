@@ -53,10 +53,52 @@ describe("PR Review Scoring & Leaderboard Sorting", () => {
       })
     ).toBe(false);
 
-    // Comment-only review
+    // Comment-only review using a fresh tracker
+    const shouldCountComment = createReviewTracker();
+
     expect(
-      shouldCountReview({ ...validReview, state: "COMMENTED" })
+      shouldCountComment({ ...validReview, state: "COMMENTED" })
     ).toBe(false);
+
+    // Changes requested review should qualify
+    const shouldCountChangesRequested = createReviewTracker();
+
+    expect(
+      shouldCountChangesRequested({
+        ...validReview,
+        state: "CHANGES_REQUESTED",
+      })
+    ).toBe(true);
+  });
+
+  it("does not count reviews already present in existing activities", () => {
+    const shouldCountReview = createReviewTracker([
+      {
+        reviewer: "alice",
+        repo: "app",
+        prNumber: 1,
+      },
+    ]);
+
+    expect(
+      shouldCountReview({
+        reviewer: { login: "Alice", type: "User" },
+        prAuthor: "bob",
+        repo: "APP",
+        prNumber: 1,
+        state: "APPROVED",
+      })
+    ).toBe(false);
+
+    expect(
+      shouldCountReview({
+        reviewer: { login: "alice", type: "User" },
+        prAuthor: "bob",
+        repo: "app",
+        prNumber: 2,
+        state: "APPROVED",
+      })
+    ).toBe(true);
   });
 
   it("assigns four points per qualifying review", () => {
