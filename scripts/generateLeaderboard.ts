@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
 import { coreTeamMembers, alumniMembers } from "../lib/team-data";
+import { getConfig, getHiddenRoles } from "../lib/config";
+import { createReviewTracker, REVIEW_POINTS } from "../lib/reviewScoring";
 
 // Create sets for fast lookup
 const CORE_TEAM_USERNAMES = new Set(coreTeamMembers.map(m => m.username.toLowerCase()));
@@ -26,7 +28,7 @@ const POINTS = {
   "PR opened": 2,
   "PR merged": 5,
   "Issue opened": 1,
-  "Review submitted": 4,
+  "Review submitted": REVIEW_POINTS,
   "Issue labeled": 2,
   "Issue assigned": 2,
   "Issue closed": 1,
@@ -418,7 +420,7 @@ async function fetchAllReviews(
   const allRepos = await fetchOrgRepos();
   
   // Track reviews to avoid duplicates (one review per reviewer per PR)
-  const reviewSeen = new Set<string>();
+  const shouldCountReview = createReviewTracker();
   
   // Parallel batch size
   const BATCH_SIZE = 5;
@@ -441,24 +443,20 @@ async function fetchAllReviews(
       for (const { pr, reviews } of reviewResults) {
         for (const review of reviews) {
           // Skip bots
-          if (!review.user?.login) continue;
-          if (review.user.login.endsWith("[bot]")) continue;
-          if (review.user.type && review.user.type !== "User") continue;
-          
-          // Skip self-reviews
-          if (review.user.login === pr.user.login) continue;
-          
-          // Only count approved or changes_requested
-          if (!["APPROVED", "CHANGES_REQUESTED"].includes(review.state)) continue;
-          
           // Check date
           const reviewDate = new Date(review.submitted_at);
           if (reviewDate < since || reviewDate > now) continue;
-          
-          // Deduplicate: only count one review per reviewer per PR
-          const dedupKey = `${review.user.login}:${repoName}:${pr.number}`;
-          if (reviewSeen.has(dedupKey)) continue;
-          reviewSeen.add(dedupKey);
+
+          // Validate review and prevent duplicate reviews
+          if (
+            !shouldCountReview({
+              reviewer: review.user,
+              prAuthor: pr.user.login,
+              repo: repoName,
+              prNumber: pr.number,
+              state: review.state,
+            })
+          ) continue;
           
           addActivity(
             ensureUser(users, review.user),

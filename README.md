@@ -148,9 +148,9 @@ types/
 | PR Merged       | 5      |
 | PR opened       | 2      |
 | Issue opened    | 1      |
-| PR reviewed     | 4      |
+| PR reviewed (`Review submitted`) | 4 |
 
-> PR reviews and label triaging are intentionally excluded for now and will be added via separate issues.
+> PR review scoring is being introduced. The proposed rules award 4 points for one qualifying review per reviewer per PR (`APPROVED` or `CHANGES_REQUESTED`), excluding bots and self-reviews. These rules are subject to maintainer confirmation.
 
 ---
 

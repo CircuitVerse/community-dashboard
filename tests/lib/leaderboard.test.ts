@@ -1,0 +1,109 @@
+import { describe, it, expect } from "vitest";
+import { getActivityCount, sortEntries } from "@/lib/leaderboard";
+import { createReviewTracker, REVIEW_POINTS } from "@/lib/reviewScoring";
+import type { LeaderboardEntry } from "@/components/Leaderboard/LeaderboardCard";
+
+
+
+describe("PR Review Scoring & Leaderboard Sorting", () => {
+  it("accepts valid reviews and rejects bots, self-reviews, invalid states, and duplicates", () => {
+    const shouldCountReview = createReviewTracker();
+
+    const validReview = {
+      reviewer: { login: "alice", type: "User" },
+      prAuthor: "bob",
+      repo: "app",
+      prNumber: 1,
+      state: "APPROVED",
+    };
+
+    expect(shouldCountReview(validReview)).toBe(true);
+
+    // Same reviewer with different capitalization on the same PR
+    expect(
+      shouldCountReview({
+        ...validReview,
+        reviewer: { login: "ALICE", type: "User" },
+      })
+    ).toBe(false);
+
+    // Duplicate review by the same reviewer on the same PR
+    expect(
+      shouldCountReview({ ...validReview, state: "CHANGES_REQUESTED" })
+    ).toBe(false);
+
+    // Same reviewer on a different PR
+    expect(
+      shouldCountReview({ ...validReview, prNumber: 2 })
+    ).toBe(true);
+
+    // Bot review
+    expect(
+      shouldCountReview({
+        ...validReview,
+        reviewer: { login: "dependabot[bot]", type: "Bot" },
+      })
+    ).toBe(false);
+
+    // Self-review
+    expect(
+      shouldCountReview({
+        ...validReview,
+        reviewer: { login: "bob", type: "User" },
+      })
+    ).toBe(false);
+
+    // Comment-only review
+    expect(
+      shouldCountReview({ ...validReview, state: "COMMENTED" })
+    ).toBe(false);
+  });
+
+  it("assigns four points per qualifying review", () => {
+    expect(REVIEW_POINTS).toBe(4);
+  });
+
+  it("reads Review submitted count via getActivityCount", () => {
+    const entry: LeaderboardEntry = {
+      username: "alice",
+      name: "Alice",
+      avatar_url: null,
+      total_points: 12,
+      activity_breakdown: {
+        "Review submitted": { count: 3, points: 12 },
+      },
+    };
+
+    expect(getActivityCount(entry, "Review submitted")).toBe(3);
+    expect(getActivityCount(entry, "PR merged")).toBe(0);
+  });
+
+  it("sorts leaderboard entries by reviews count, then total_points, then username", () => {
+    const entries: LeaderboardEntry[] = [
+      {
+        username: "bob",
+        name: "Bob",
+        avatar_url: null,
+        total_points: 20,
+        activity_breakdown: { "Review submitted": { count: 1, points: 4 } },
+      },
+      {
+        username: "alice",
+        name: "Alice",
+        avatar_url: null,
+        total_points: 12,
+        activity_breakdown: { "Review submitted": { count: 3, points: 12 } },
+      },
+      {
+        username: "charlie",
+        name: "Charlie",
+        avatar_url: null,
+        total_points: 16,
+        activity_breakdown: { "Review submitted": { count: 3, points: 12 } },
+      },
+    ];
+
+    const sorted = sortEntries(entries, "reviews");
+    expect(sorted.map((e) => e.username)).toEqual(["charlie", "alice", "bob"]);
+  });
+});
