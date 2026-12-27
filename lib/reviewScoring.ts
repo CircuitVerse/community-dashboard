@@ -11,6 +11,34 @@ export interface ReviewInput {
 
 export const REVIEW_POINTS = 4;
 
+export function extractExistingReviews(
+  users: Iterable<{
+    username: string;
+    raw_activities: Array<{
+      type: string;
+      link?: string | null;
+    }>;
+  }>
+) {
+  return [...users].flatMap(user =>
+    user.raw_activities
+      .filter(activity => activity.type === "Review submitted")
+      .flatMap(activity => {
+        const match = activity.link?.match(
+          /^https:\/\/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)\/?$/
+        );
+
+        if (!match || !match[1] || !match[2]) return [];
+
+        return [{
+          reviewer: user.username,
+          repo: match[1],
+          prNumber: Number(match[2]),
+        }];
+      })
+  );
+}
+
 export function isEligibleReview(review: ReviewInput): boolean {
   const user = review.reviewer;
 

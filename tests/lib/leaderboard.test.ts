@@ -1,6 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { getActivityCount, sortEntries } from "@/lib/leaderboard";
-import { createReviewTracker, REVIEW_POINTS } from "@/lib/reviewScoring";
+import {
+  createReviewTracker,
+  extractExistingReviews,
+  REVIEW_POINTS,
+} from "@/lib/reviewScoring";
 import type { LeaderboardEntry } from "@/components/Leaderboard/LeaderboardCard";
 
 
@@ -100,7 +104,39 @@ describe("PR Review Scoring & Leaderboard Sorting", () => {
       })
     ).toBe(true);
   });
+  it("extracts existing reviews from stored activity links", () => {
+    const existingReviews = extractExistingReviews([
+      {
+        username: "Alice",
+        raw_activities: [
+          {
+            type: "Review submitted",
+            link: "https://github.com/CircuitVerse/app/pull/123",
+          },
+        ],
+      },
+    ]);
 
+    const shouldCountReview = createReviewTracker(existingReviews);
+
+    expect(existingReviews).toEqual([
+      {
+        reviewer: "Alice",
+        repo: "app",
+        prNumber: 123,
+      },
+    ]);
+
+    expect(
+      shouldCountReview({
+        reviewer: { login: "alice", type: "User" },
+        prAuthor: "bob",
+        repo: "app",
+        prNumber: 123,
+        state: "APPROVED",
+      })
+    ).toBe(false);
+  });
   it("assigns four points per qualifying review", () => {
     expect(REVIEW_POINTS).toBe(4);
   });
@@ -143,9 +179,21 @@ describe("PR Review Scoring & Leaderboard Sorting", () => {
         total_points: 16,
         activity_breakdown: { "Review submitted": { count: 3, points: 12 } },
       },
+      {
+        username: "david",
+        name: "David",
+        avatar_url: null,
+        total_points: 12,
+        activity_breakdown: { "Review submitted": { count: 3, points: 12 } },
+      },
     ];
 
     const sorted = sortEntries(entries, "reviews");
-    expect(sorted.map((e) => e.username)).toEqual(["charlie", "alice", "bob"]);
+     expect(sorted.map((e) => e.username)).toEqual([
+      "charlie",
+      "alice",
+      "david",
+      "bob",
+    ]);
   });
 });

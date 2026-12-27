@@ -2,7 +2,11 @@ import fs from "fs";
 import path from "path";
 import { coreTeamMembers, alumniMembers } from "../lib/team-data";
 import { getConfig, getHiddenRoles } from "../lib/config";
-import { createReviewTracker, REVIEW_POINTS } from "../lib/reviewScoring";
+import {
+  createReviewTracker,
+  extractExistingReviews,
+  REVIEW_POINTS,
+} from "../lib/reviewScoring";
 
 // Create sets for fast lookup
 const CORE_TEAM_USERNAMES = new Set(coreTeamMembers.map(m => m.username.toLowerCase()));
@@ -420,24 +424,7 @@ async function fetchAllReviews(
   const allRepos = await fetchOrgRepos();
   
   // Track reviews to avoid duplicates (one review per reviewer per PR)
-  const existingReviews = [...users.values()].flatMap(user =>
-    user.raw_activities
-      .filter(act => act.type === "Review submitted")
-      .flatMap(act => {
-        const match = act.link?.match(
-          /^https:\/\/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)\/?$/
-        );
-
-        if (!match || !match[1] || !match[2]) return [];
-
-        return [{
-          reviewer: user.username,
-          repo: match[1],
-          prNumber: Number(match[2]),
-        }];
-      })
-  );
-
+  const existingReviews = extractExistingReviews(users.values());
   const shouldCountReview = createReviewTracker(existingReviews);
   
   // Parallel batch size
