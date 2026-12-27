@@ -235,33 +235,44 @@ async function searchByDateChunks(
    CORE HELPERS
 ------------------------------------------------------- */
 
+
+function getContributorRole(
+  username: string,
+  fallbackRole = "Contributor"
+): string {
+  const usernameLower = username.toLowerCase();
+
+  if (CORE_TEAM_USERNAMES.has(usernameLower)) {
+    return "Maintainer";
+  }
+
+  if (ALUMNI_USERNAMES.has(usernameLower)) {
+    return "Alumni";
+  }
+
+  return fallbackRole;
+}
+
 function ensureUser(
   map: Map<string, Contributor>,
   user: { login: string; name?: string | null; avatar_url?: string | null }
 ): Contributor {
   if (!map.has(user.login)) {
-    // Determine role based on team membership
-    const usernameLower = user.login.toLowerCase();
-    let role = "Contributor";
-    if (CORE_TEAM_USERNAMES.has(usernameLower)) {
-      role = "Maintainer";
-    } else if (ALUMNI_USERNAMES.has(usernameLower)) {
-      role = "Alumni";
-    }
-    
     map.set(user.login, {
       username: user.login,
       name: user.name ?? null,
       avatar_url: user.avatar_url ?? null,
-      role,
+      role: getContributorRole(user.login),
       total_points: 0,
       activity_breakdown: {},
       daily_activity: [],
       raw_activities: [],
     });
   }
+
   return map.get(user.login)!;
 }
+
 
 function addActivity(
   entry: Contributor,
@@ -396,21 +407,36 @@ async function fetchRepoPRs(repo: string, since: Date): Promise<GitHubPR[]> {
 }
 
 async function fetchPRReviews(repo: string, prNumber: number): Promise<GitHubReview[]> {
-  const res = await fetch(
-    `${GITHUB_API}/repos/${ORG}/${repo}/pulls/${prNumber}/reviews`,
-    {
-      headers: {
-        Authorization: `Bearer ${TOKEN}`,
-        Accept: "application/vnd.github+json",
-      },
+  const reviews: GitHubReview[] = [];
+  let page = 1;
+
+  while (true) {
+    const res = await fetch(
+      `${GITHUB_API}/repos/${ORG}/${repo}/pulls/${prNumber}/reviews?per_page=100&page=${page}`,
+      {
+        headers: {
+          Authorization: `Bearer ${TOKEN}`,
+          Accept: "application/vnd.github+json",
+        },
+      }
+    );
+
+    if (!res.ok) {
+      console.error(`   ⚠️ Failed to fetch reviews for ${repo}#${prNumber}: ${res.status}`);
+      break;
     }
-  );
-  if (!res.ok) {
-    console.error(`   ⚠️ Failed to fetch reviews for ${repo}#${prNumber}: ${res.status}`);
-    return [];
+
+    await smartSleep(res, 500);
+
+    const data: GitHubReview[] = await res.json();
+    reviews.push(...data);
+
+    if (data.length < 100) break;
+
+    page++;
   }
-  await smartSleep(res, 500);
-  return res.json();
+
+  return reviews;
 }
 
 async function fetchAllReviews(
@@ -880,29 +906,35 @@ function loadExistingYearData(): ExistingYearData | null {
   }
 }
 
+
 function mergeExistingActivities(
   users: Map<string, Contributor>,
   existing: ExistingYearData | null
 ) {
   if (!existing) return;
-  
+
   for (const entry of existing.entries) {
     // Create or get user
     let user = users.get(entry.username);
+
     if (!user) {
       user = {
         username: entry.username,
         name: entry.name,
         avatar_url: entry.avatar_url,
-        role: entry.role,
+        role: getContributorRole(entry.username, entry.role),
         total_points: 0,
         activity_breakdown: {},
         daily_activity: [],
         raw_activities: [],
       };
+
       users.set(entry.username, user);
+    } else {
+      // Refresh role using current team membership
+      user.role = getContributorRole(entry.username, user.role);
     }
-    
+
     // Merge raw_activities from existing data
     if (entry.raw_activities) {
       for (const act of entry.raw_activities) {
@@ -912,52 +944,68 @@ function mergeExistingActivities(
   }
 }
 
+
+
 function deduplicateAndRecalculate(users: Map<string, Contributor>) {
   for (const user of users.values()) {
     // Deduplicate raw_activities by unique key
     const seen = new Set<string>();
+
     user.raw_activities = user.raw_activities.filter(act => {
-      const key = `${act.type}:${act.occured_at}:${act.link ?? act.title}`;
+      const reviewMatch = act.link?.match(
+        /^https:\/\/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)\/?$/
+      );
+
+      const key =
+        act.type === "Review submitted" && reviewMatch
+          ? `Review submitted:${(reviewMatch[1] ?? "").toLowerCase()}:${reviewMatch[2]}`
+          : `${act.type}:${act.occured_at}:${act.link ?? act.title}`;
+
       if (seen.has(key)) return false;
+
       seen.add(key);
       return true;
     });
-    
+
     // Recalculate totals from deduplicated activities
     user.total_points = 0;
     user.activity_breakdown = {};
     user.daily_activity = [];
-    
+
     const dailyMap = new Map<string, { count: number; points: number }>();
-    
+
     for (const act of user.raw_activities) {
       // Update total points
       user.total_points += act.points;
-      
+
       // Update activity breakdown
       if (!user.activity_breakdown[act.type]) {
         user.activity_breakdown[act.type] = { count: 0, points: 0 };
       }
+
       const breakdown = user.activity_breakdown[act.type]!;
       breakdown.count++;
       breakdown.points += act.points;
-      
+
       // Update daily activity
       const day = act.occured_at.slice(0, 10);
+
       if (!dailyMap.has(day)) {
         dailyMap.set(day, { count: 0, points: 0 });
       }
+
       const d = dailyMap.get(day)!;
       d.count++;
       d.points += act.points;
     }
-    
+
     // Convert daily map to array
     user.daily_activity = [...dailyMap.entries()]
       .map(([date, d]) => ({ date, count: d.count, points: d.points }))
       .sort((a, b) => b.date.localeCompare(a.date));
   }
 }
+
 
 /* -------------------------------------------------------
    GENERATE YEAR
