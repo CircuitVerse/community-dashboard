@@ -11,6 +11,49 @@ export interface ReviewInput {
 
 export const REVIEW_POINTS = 4;
 
+export interface ReviewActivity {
+  type: string;
+  link?: string | null;
+  occured_at: string;
+}
+
+export function selectLatestReviewActivities<T extends ReviewActivity>(
+  activities: T[],
+  since: Date,
+): T[] {
+  const latestReviews = new Map<string, T>();
+
+for (const activity of activities) {
+  const reviewTime = new Date(activity.occured_at);
+
+  if (
+    activity.type !== "Review submitted" ||
+    Number.isNaN(reviewTime.getTime()) ||
+    reviewTime < since
+  ) {
+    continue;
+  }
+
+    const match = activity.link?.match(
+      /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/pull\/(\d+)\/?$/,
+    );
+
+    if (!match?.[1] || !match?.[2]) continue;
+
+    const key = `${match[1].toLowerCase()}/${match[2].toLowerCase()}:${match[3]}`;
+    const existing = latestReviews.get(key);
+
+    if (
+      !existing ||
+      new Date(activity.occured_at) > new Date(existing.occured_at)
+    ) {
+      latestReviews.set(key, activity);
+    }
+  }
+
+  return [...latestReviews.values()];
+}
+
 export function extractExistingReviews(
   users: Iterable<{
     username: string;
@@ -20,28 +63,30 @@ export function extractExistingReviews(
       occured_at: string;
     }>;
   }>,
-  since: Date
+  since: Date,
 ) {
-  return [...users].flatMap(user =>
+  return [...users].flatMap((user) =>
     user.raw_activities
       .filter(
-        activity =>
+        (activity) =>
           activity.type === "Review submitted" &&
-          new Date(activity.occured_at) >= since
+          new Date(activity.occured_at) >= since,
       )
-      .flatMap(activity => {
+      .flatMap((activity) => {
         const match = activity.link?.match(
-          /^https:\/\/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)\/?$/
+          /^https:\/\/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)\/?$/,
         );
 
         if (!match || !match[1] || !match[2]) return [];
 
-        return [{
-          reviewer: user.username,
-          repo: match[1],
-          prNumber: Number(match[2]),
-        }];
-      })
+        return [
+          {
+            reviewer: user.username,
+            repo: match[1],
+            prNumber: Number(match[2]),
+          },
+        ];
+      }),
   );
 }
 
@@ -51,7 +96,9 @@ export function isEligibleReview(review: ReviewInput): boolean {
   if (!user?.login) return false;
   if (user.type && user.type !== "User") return false;
   if (user.login.endsWith("[bot]")) return false;
-  if (user.login === review.prAuthor) return false;
+  if (user.login.toLowerCase() === review.prAuthor.toLowerCase()) {
+    return false;
+  }
 
   return ["APPROVED", "CHANGES_REQUESTED"].includes(review.state);
 }
@@ -61,13 +108,13 @@ export function createReviewTracker(
     reviewer: string;
     repo: string;
     prNumber: number;
-  }> = []
+  }> = [],
 ) {
   const seen = new Set<string>();
 
   for (const review of initialReviews) {
     seen.add(
-      `${review.reviewer.toLowerCase()}:${review.repo.toLowerCase()}:${review.prNumber}`
+      `${review.reviewer.toLowerCase()}:${review.repo.toLowerCase()}:${review.prNumber}`,
     );
   }
 
@@ -82,4 +129,27 @@ export function createReviewTracker(
     seen.add(key);
     return true;
   };
+}
+
+export function deduplicateReviewActivities<T extends ReviewActivity>(
+  activities: T[],
+): T[] {
+  const seen = new Set<string>();
+
+  return activities.filter((activity) => {
+    if (activity.type !== "Review submitted") return true;
+
+    const match = activity.link?.match(
+      /^https:\/\/github\.com\/[^/]+\/([^/]+)\/pull\/(\d+)\/?$/,
+    );
+
+    if (!match) return false;
+
+    const key = `${activity.link!.toLowerCase()}:${activity.occured_at}`;
+
+    if (seen.has(key)) return false;
+
+    seen.add(key);
+    return true;
+  });
 }
