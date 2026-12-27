@@ -354,8 +354,7 @@ async function fetchOrgRepos(): Promise<string[]> {
     );
 
     if (!res.ok) {
-        console.error(`   ⚠️ Failed to fetch repos: ${res.status}`);
-        break;
+      throw new Error(`Failed to fetch PRs for ${repo}: ${res.status}`);
     }
 
     await smartSleep(res, 500);
@@ -903,9 +902,6 @@ function mergeExistingActivities(
       };
 
       users.set(entry.username, user);
-    } else {
-      // Refresh role using current team membership
-      user.role = getContributorRole(entry.username, user.role);
     }
 
     // Merge raw_activities from existing data
@@ -1086,7 +1082,7 @@ async function generateYear() {
   const yearData = {
     period: "year",
     updatedAt: Date.now(),
-    lastFetchedAt: Date.now(),  // Track when we last fetched for incremental updates
+    lastFetchedAt: now.getTime(),  // Track capture time for incremental updates
     startDate: iso(displaySince),
     endDate: iso(now),
     hiddenRoles: [],
