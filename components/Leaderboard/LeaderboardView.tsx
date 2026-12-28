@@ -1030,6 +1030,8 @@ export default function LeaderboardView({
                               <Link
                                 key={contributor.username}
                                 href={`https://github.com/${contributor.username}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="flex items-center gap-2.5 p-2 rounded-md hover:bg-accent transition-colors group"
                               >
                                 <div className="flex items-center justify-center w-5 h-5 shrink-0">
