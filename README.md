@@ -15,6 +15,7 @@
 ## ✨ Features
 
 - 📊 **Weekly, Monthly, and Yearly leaderboards**
+- 📰 **Filterable activity feed across contributors and repositories**
 - 🔍 **Search and filter contributors**
 - 🎨 **Dark/Light mode support**
 - 📱 **Mobile responsive**
