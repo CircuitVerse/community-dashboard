@@ -1029,7 +1029,7 @@ export default function LeaderboardView({
                             {contributors.map((contributor, index) => (
                               <Link
                                 key={contributor.username}
-                                href={`/${contributor.username}`}
+                                href={`https://github.com/${contributor.username}`}
                                 className="flex items-center gap-2.5 p-2 rounded-md hover:bg-accent transition-colors group"
                               >
                                 <div className="flex items-center justify-center w-5 h-5 shrink-0">
