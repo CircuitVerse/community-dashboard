@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, TooltipProps } from "recharts";
+import { useAnalytics } from "@/components/Analytics/AnalyticsProvider";
 
 interface AgeDistributionData {
   name: string;
@@ -24,58 +24,17 @@ interface AnalyticsData {
 }
 
 export function IssueAgeDistribution() {
-  const [data, setData] = useState<AgeDistributionData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: analytics, isLoading, error } = useAnalytics<AnalyticsData>();
+  const ageData = analytics?.issueMetrics?.ageDistribution;
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('/api/analytics');
-        if (!response.ok) {
-          throw new Error('Failed to fetch issue age distribution');
-        }
-        
-        const result: AnalyticsData = await response.json();
-        if (!result.issueMetrics?.ageDistribution) {
-          throw new Error('Issue metrics data not available');
-        }
-        
-        const ageData = result.issueMetrics.ageDistribution;
-        
-        const chartData: AgeDistributionData[] = [
-          { 
-            name: '< 24h', 
-            count: ageData.lessThan24h, 
-            color: '#10b981' // green - fresh
-          },
-          { 
-            name: '1-7 days', 
-            count: ageData.oneToSevenDays, 
-            color: '#3b82f6' // blue - recent
-          },
-          { 
-            name: '7-30 days', 
-            count: ageData.sevenToThirtyDays, 
-            color: '#f59e0b' // amber - aging
-          },
-          { 
-            name: '> 30 days', 
-            count: ageData.moreThanThirtyDays, 
-            color: '#ef4444' // red - stale
-          },
-        ];
-        
-        setData(chartData);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    fetchData();
-  }, []);
+  const data: AgeDistributionData[] = ageData
+    ? [
+        { name: '< 24h', count: ageData.lessThan24h, color: '#10b981' },
+        { name: '1-7 days', count: ageData.oneToSevenDays, color: '#3b82f6' },
+        { name: '7-30 days', count: ageData.sevenToThirtyDays, color: '#f59e0b' },
+        { name: '> 30 days', count: ageData.moreThanThirtyDays, color: '#ef4444' },
+      ]
+    : [];
 
   if (isLoading) {
     return (

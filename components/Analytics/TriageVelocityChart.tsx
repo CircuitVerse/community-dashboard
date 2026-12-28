@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Area, AreaChart } from "recharts";
+import { useAnalytics } from "@/components/Analytics/AnalyticsProvider";
 
 interface TriageData {
   date: string;
@@ -18,43 +18,21 @@ interface DailyTriageItem {
   total: number;
 }
 
+interface AnalyticsData {
+  issueMetrics?: {
+    dailyTriageData?: DailyTriageItem[];
+  };
+}
+
 export function TriageVelocityChart() {
-  const [data, setData] = useState<TriageData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: analytics, isLoading, error } = useAnalytics<AnalyticsData>();
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('/api/analytics');
-        if (!response.ok) {
-          throw new Error('Failed to fetch triage velocity data');
-        }
-        
-        const result = await response.json();
-        
-        // Use real triage data if available
-        if (result.issueMetrics?.dailyTriageData && result.issueMetrics.dailyTriageData.length > 0) {
-          const realData = result.issueMetrics.dailyTriageData.map((item: DailyTriageItem) => ({
-            date: new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-            triaged: item.triaged,
-            pending: item.pending,
-            total: item.total,
-          }));
-          setData(realData);
-        } else {
-          // No data available, use empty state
-          setData([]);
-        }
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    fetchData();
-  }, []);
+  const data: TriageData[] = (analytics?.issueMetrics?.dailyTriageData ?? []).map((item) => ({
+    date: new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+    triaged: item.triaged,
+    pending: item.pending,
+    total: item.total,
+  }));
 
   if (isLoading) {
     return (

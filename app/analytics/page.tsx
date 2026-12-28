@@ -10,11 +10,13 @@ import { PendingReviewsList } from "@/components/Analytics/PendingReviewsList";
 import { ReadyToMergeList } from "@/components/Analytics/ReadyToMergeList";
 import { PendingTriageList } from "@/components/Analytics/PendingTriageList";
 import { getConfig } from "@/lib/config";
+import { AnalyticsProvider } from "@/components/Analytics/AnalyticsProvider";
 
 export default async function AnalyticsPage() {
   const config = getConfig();
 
   return (
+    <AnalyticsProvider>
     <div className="min-h-screen transition-colors">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 space-y-8">
         <section className="text-center space-y-4">
@@ -94,6 +96,7 @@ export default async function AnalyticsPage() {
         </section>
       </div>
     </div>
+    </AnalyticsProvider>
   );
 }
 

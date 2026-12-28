@@ -3,11 +3,23 @@
 import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
+import { useAnalytics } from "@/components/Analytics/AnalyticsProvider";
 
 interface DistributionData {
   name: string;
   value: number;
   color: string;
+}
+
+interface AnalyticsData {
+  reviewMetrics?: {
+    reviewStateDistribution?: {
+      approved: number;
+      changesRequested: number;
+      commented: number;
+      pending: number;
+    };
+  };
 }
 
 const COLORS = {
@@ -18,9 +30,7 @@ const COLORS = {
 };
 
 export function ReviewDistributionChart() {
-  const [data, setData] = useState<DistributionData[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: analytics, isLoading, error } = useAnalytics<AnalyticsData>();
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -34,69 +44,19 @@ export function ReviewDistributionChart() {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const response = await fetch('/api/analytics');
-        if (!response.ok) {
-          throw new Error('Failed to fetch review distribution data');
-        }
-        
-        const result = await response.json();
-        
-        // Use real distribution data if available
-        if (result.reviewMetrics?.reviewStateDistribution) {
-          const distribution = result.reviewMetrics.reviewStateDistribution;
-          const total = distribution.approved + distribution.changesRequested + distribution.commented + distribution.pending;
-          
-          if (total > 0) {
-            const realData: DistributionData[] = [
-              { 
-                name: 'Approved', 
-                value: Math.round((distribution.approved / total) * 100), 
-                color: COLORS.approved 
-              },
-              { 
-                name: 'Changes Requested', 
-                value: Math.round((distribution.changesRequested / total) * 100), 
-                color: COLORS.changesRequested 
-              },
-              { 
-                name: 'Pending Review', 
-                value: Math.round((distribution.pending / total) * 100), 
-                color: COLORS.pending 
-              },
-              { 
-                name: 'Commented', 
-                value: Math.round((distribution.commented / total) * 100), 
-                color: COLORS.commented 
-              },
-            ].filter(item => item.value > 0); // Only show categories with data
-            
-            setData(realData);
-          } else {
-            // No data available, use empty state data
-            const emptyData: DistributionData[] = [
-              { name: 'No Data', value: 100, color: '#e5e7eb' },
-            ];
-            setData(emptyData);
-          }
-        } else {
-          // Missing reviewStateDistribution, provide empty state
-          const emptyData: DistributionData[] = [
-            { name: 'No Data', value: 100, color: '#e5e7eb' },
-          ];
-          setData(emptyData);
-        }
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An error occurred');
-      } finally {
-        setIsLoading(false);
-      }
-    }
+  const distribution = analytics?.reviewMetrics?.reviewStateDistribution;
+  const total = distribution
+    ? distribution.approved + distribution.changesRequested + distribution.commented + distribution.pending
+    : 0;
 
-    fetchData();
-  }, []);
+  const data: DistributionData[] = distribution && total > 0
+    ? [
+        { name: 'Approved', value: Math.round((distribution.approved / total) * 100), color: COLORS.approved },
+        { name: 'Changes Requested', value: Math.round((distribution.changesRequested / total) * 100), color: COLORS.changesRequested },
+        { name: 'Pending Review', value: Math.round((distribution.pending / total) * 100), color: COLORS.pending },
+        { name: 'Commented', value: Math.round((distribution.commented / total) * 100), color: COLORS.commented },
+      ].filter(item => item.value > 0)
+    : [{ name: 'No Data', value: 100, color: '#e5e7eb' }];
 
   if (isLoading) {
     return (
