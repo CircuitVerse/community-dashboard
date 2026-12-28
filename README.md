@@ -58,6 +58,8 @@ This project powers the **CircuitVerse Leaderboard**, which ranks contributors b
 - Pull Requests opened
 - Pull Requests merged
 - Issues opened
+- Pull Request reviews
+- Issue label triaging
 
 👉 **GitHub Actions periodically fetch GitHub data and generate static JSON files**, which are then committed to the repository and served directly by the frontend.
 
@@ -149,8 +151,13 @@ types/
 | PR opened       | 2      |
 | Issue opened    | 1      |
 | PR reviewed     | 4      |
+| Issue labeled   | 2      |
 
-> PR reviews and label triaging are intentionally excluded for now and will be added via separate issues.
+> Label triaging counts human-performed label additions (`labeled` events)
+> on repository issues, fetched via the GitHub Issue Events REST API.
+> Each GitHub issue event counts as one activity (2 points) and uses its
+> event ID for deduplication. Label removals (`unlabeled`), pull-request
+> label changes, and bot activity are excluded.
 
 ---
 
