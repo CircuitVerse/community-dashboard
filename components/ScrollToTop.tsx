@@ -38,16 +38,20 @@ export function ScrollToTop() {
   }, [toggleVisibility]);
 
   const scrollToTop = () => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: prefersReducedMotion ? "auto" : "smooth",
     });
   };
 
   return (
     <button
       onClick={scrollToTop}
-      className={`fixed md:bottom-8 bottom-4 right-8 z-50 h-12 w-12 rounded-full shadow-lg
+      className={`fixed bottom-20 right-4 lg:bottom-8 lg:right-8 z-50 h-12 w-12 rounded-full shadow-lg
             bg-emerald-600 hover:bg-emerald-700
             dark:bg-emerald-500 dark:hover:bg-emerald-600
             text-white flex items-center justify-center

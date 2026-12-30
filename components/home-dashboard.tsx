@@ -147,7 +147,7 @@ export default function HomeDashboard({
         <section className="text-center space-y-6">
           <div className="space-y-4">
             {/* Responsive Text Size */}
-            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight bg-clip-text text-transparent bg-linear-to-r from-[#50B78B] via-[#60C79B] to-[#70D7AB] px-2">
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight bg-clip-text text-transparent bg-linear-to-r from-[#26704f] via-[#2b7a59] to-[#26704f] dark:from-[#50B78B] dark:via-[#60C79B] dark:to-[#70D7AB] px-2">
               {config.org.name}
             </h1>
             <p className="max-w-2xl mx-auto text-sm sm:text-base text-zinc-600 dark:text-zinc-400 px-4">
@@ -156,25 +156,29 @@ export default function HomeDashboard({
           </div>
 
           <div className="flex justify-center mt-6">
-            <div className="inline-flex items-center p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm relative w-full sm:w-auto max-w-xs sm:max-w-none">
+            <div role="group" aria-label="Dashboard view" className="inline-flex items-center p-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-sm relative w-full sm:w-auto max-w-xs sm:max-w-none">
               {/* Buttons are flex-1 to ensure equal width on mobile */}
               <button
+                type="button"
+                aria-pressed={activeTab === "overview"}
                 onClick={() => setActiveTab("overview")}
                 className={cn(
                   "flex-1 sm:flex-none px-6 sm:px-8 py-2 rounded-full text-sm font-medium transition-all duration-300 relative z-10",
                   activeTab === "overview"
-                    ? "bg-[#50B78B] text-white shadow-md"
+                    ? "bg-[#26704f] text-white shadow-md dark:bg-[#50B78B] dark:text-zinc-950"
                     : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200",
                 )}
               >
                 Overview
               </button>
               <button
+                type="button"
+                aria-pressed={activeTab === "repositories"}
                 onClick={() => setActiveTab("repositories")}
                 className={cn(
                   "flex-1 sm:flex-none px-6 sm:px-8 py-2 rounded-full text-sm font-medium transition-all duration-300 relative z-10",
                   activeTab === "repositories"
-                    ? "bg-[#50B78B] text-white shadow-md"
+                    ? "bg-[#26704f] text-white shadow-md dark:bg-[#50B78B] dark:text-zinc-950"
                     : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-200",
                 )}
               >
@@ -189,7 +193,7 @@ export default function HomeDashboard({
           {activeTab === "overview" && (
             <div className="space-y-10 sm:space-y-14">
               {/* Stats Grid - 1 Col Mobile, 2 Col Tablet, 3 Col Desktop */}
-              <section className="grid gap-6 select-none grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+              <section className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 <ActivityLineCard
                   totalActivitiesLabel={totalMonth}
                   prev_month={previousMonthCount}
@@ -204,12 +208,12 @@ export default function HomeDashboard({
 
               <section className="space-y-6 max-w-5xl mx-auto">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#50B78B]">
+                  <h2 className="text-xl sm:text-2xl font-bold text-[#26704f] dark:text-[#50B78B]">
                     Recent Activities
                   </h2>
                   <Link
                     href="/leaderboard"
-                    className="flex items-center gap-2 text-sm font-medium text-[#50B78B] hover:underline"
+                    className="flex items-center gap-2 text-sm font-medium text-[#26704f] dark:text-[#50B78B] hover:underline"
                   >
                     View Leaderboard <ArrowRight className="h-4 w-4" />
                   </Link>
@@ -343,7 +347,7 @@ export default function HomeDashboard({
                           setLanguage("__all__");
                           setSort("contributions");
                         }}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#50B78B]/30 bg-[#50B78B]/10 text-[#50B78B] font-medium hover:bg-[#50B78B]/20 transition-colors"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#50B78B]/30 bg-[#50B78B]/10 text-[#26704f] dark:text-[#50B78B] font-medium hover:bg-[#50B78B]/20 transition-colors"
                       >
                         <X className="h-4 w-4" />
                         Clear Filters
@@ -389,7 +393,7 @@ function SummaryCard({
         <div>
           <div
             className={cn(
-              "font-bold tracking-tight text-[#50B78B] dark:text-white",
+              "font-bold tracking-tight text-[#26704f] dark:text-white",
               String(value).length > 15
                 ? "text-xl sm:text-2xl break-all"
                 : "text-5xl"
@@ -398,7 +402,7 @@ function SummaryCard({
             {value}
           </div>
           {sub && (
-            <p className="text-sm font-medium text-[#50B78B] mt-2">{sub}</p>
+            <p className="text-sm font-medium text-[#26704f] dark:text-[#50B78B] mt-2">{sub}</p>
           )}
         </div>
       </div>
@@ -414,7 +418,7 @@ function RepoCard({ repo }: { repo: RepoStats }) {
         <div className="flex items-start justify-between gap-3 sm:gap-4">
           {/* Avatar and Name Wrapper */}
           <div className="flex items-center gap-3 overflow-hidden min-w-0">
-            <div className="shrink-0 group-hover:border-[#50B78B]/30 group-hover:text-[#50B78B] transition-colors rounded-md overflow-hidden border border-zinc-100 dark:border-zinc-800">
+            <div className="shrink-0 group-hover:border-[#50B78B]/30 group-hover:text-[#26704f] dark:group-hover:text-[#50B78B] transition-colors rounded-md overflow-hidden border border-zinc-100 dark:border-zinc-800">
               <Image
                 src={repo.avatar_url}
                 alt={repo.name ?? "Image"}
@@ -424,7 +428,7 @@ function RepoCard({ repo }: { repo: RepoStats }) {
             </div>
             {/* Added min-w-0 to allow truncation inside flex */}
             <div className="min-w-0 flex-1">
-              <div className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#50B78B] dark:hover:text-[#50B78B] transition-colors truncate">
+              <div className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors truncate">
                 <Link
                   href={repo.html_url}
                   target="_blank"
@@ -517,8 +521,8 @@ function MetricFlowItem({ icon, count, label, variant }: MetricFlowItemProps) {
       bg: "hover:bg-blue-50 dark:hover:bg-blue-900/20",
     },
     success: {
-      icon: "text-[#50B78B]",
-      count: "text-[#50B78B] font-bold",
+      icon: "text-[#26704f] dark:text-[#50B78B]",
+      count: "text-[#26704f] dark:text-[#50B78B] font-bold",
       bg: "hover:bg-[#50B78B]/10",
     },
   };

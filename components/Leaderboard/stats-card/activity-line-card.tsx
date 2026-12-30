@@ -189,7 +189,7 @@ export function ActivityLineCard({
               <span className="h-2 w-2 rounded-full bg-[#50B78B] shadow-[0_0_8px_rgba(16,185,129,0.4)]" />
               Total Activities
             </CardTitle>
-            <div className="mt-2 text-5xl font-bold tracking-tight text-[#50B78B] dark:text-white">
+            <div className="mt-2 text-5xl font-bold tracking-tight text-[#26704f] dark:text-white">
               {formattedTotal}
             </div>
             <CardDescription className="mt-2 text-sm font-medium">
@@ -208,7 +208,7 @@ export function ActivityLineCard({
             <span
               className={`inline-flex items-center rounded-full px-3 py-1 text-sm font-semibold ${
                 isUp
-                  ? "bg-[#50B78B]/20 text-[#50B78B]"
+                  ? "bg-[#50B78B]/20 text-[#26704f] dark:text-[#50B78B]"
                   : isDown
                   ? "bg-rose-500/20 text-rose-400"
                   : "bg-zinc-500/20 text-zinc-400"
@@ -230,6 +230,8 @@ export function ActivityLineCard({
         <ChartContainer
           config={chartConfig}
           className="aspect-auto h-50 w-full"
+          role="img"
+          aria-label={`Weekly activity trend over the last four weeks: 4 weeks ago ${week4}, 3 weeks ago ${week3}, 2 weeks ago ${week2}, last week ${week1}.`}
         >
           <LineChart
             accessibilityLayer

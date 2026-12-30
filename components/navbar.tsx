@@ -51,7 +51,10 @@ const Navbar = ({ config }: NavbarProps) => {
           </Link>
 
           {/* Nav Links */}
-          <nav className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-full border bg-white/30 dark:bg-zinc-950/30 backdrop-blur-md shadow-sm">
+          <nav
+            aria-label="Primary"
+            className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center gap-1 rounded-full border bg-white/30 dark:bg-zinc-950/30 backdrop-blur-md shadow-sm"
+          >
             {navItems.map((item) => {
               const active = isActive(item.href);
 
@@ -59,11 +62,12 @@ const Navbar = ({ config }: NavbarProps) => {
                 <Link
                   key={item.name}
                   href={item.href}
+                  aria-current={active ? "page" : undefined}
                   className={`
                     px-4 py-1.5 text-sm font-medium rounded-full transition-all
                     ${
                       active
-                        ? "bg-[#50B78B]/20 text-[#50B78B] dark:bg-[#50B78B]/30 dark:text-[#50B78B]"
+                        ? "bg-[#50B78B]/20 text-[#26704f] dark:bg-[#50B78B]/30 dark:text-[#50B78B]"
                         : "text-muted-foreground hover:text-primary"
                     }
                   `}
@@ -107,6 +111,7 @@ const Navbar = ({ config }: NavbarProps) => {
 
       {/* Mobile Navbar */}
       <nav
+        aria-label="Mobile"
         className={`lg:hidden fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-300 ease-in-out ${
         scrollDirection === "down" ? "-bottom-40 opacity-0 pointer-events-none" : "bottom-4 opacity-100"
         }`}
@@ -120,17 +125,19 @@ const Navbar = ({ config }: NavbarProps) => {
               <Link
                 key={item.name}
                 href={item.href}
+                aria-label={item.name}
+                aria-current={active ? "page" : undefined}
                 className={`
                   flex items-center justify-center
                   px-3 py-2 rounded-full transition-all
                   ${
                     active
-                      ? "bg-[#50B78B]/20 text-[#50B78B] dark:text-[#50B78B]"
+                      ? "bg-[#50B78B]/20 text-[#26704f] dark:text-[#50B78B]"
                       : "text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
                   }
                 `}
               >
-                <Icon className="h-5.5 w-5.5" />
+                <Icon className="h-5.5 w-5.5" aria-hidden="true" />
               </Link>
             );
           })}

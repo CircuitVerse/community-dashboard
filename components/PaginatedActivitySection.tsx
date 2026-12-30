@@ -145,7 +145,7 @@ export function PaginatedActivitySection({
   };
 
   return (
-    <div ref={containerRef} className="space-y-3 select-none">
+    <div ref={containerRef} className="space-y-3">
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-[#50B78B]" />
@@ -212,9 +212,11 @@ export function PaginatedActivitySection({
                     <Link
                       href={activity.link ?? "#"}
                       target="_blank"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-zinc-400 hover:text-[#50B78B] p-1 shrink-0"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${activity.title ?? "activity"}${activity.repo ? ` in ${activity.repo}` : ""} on GitHub (opens in a new tab)`}
+                      className="opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity text-zinc-400 hover:text-[#26704f] dark:hover:text-[#50B78B] p-1 shrink-0 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#50B78B]"
                     >
-                      <ArrowUpRight className="h-4 w-4" />
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
 
@@ -225,7 +227,7 @@ export function PaginatedActivitySection({
   href={`https://github.com/${activity.contributor}`}
   target="_blank"
   rel="noopener noreferrer"
-  className="text-zinc-700 dark:text-zinc-300 hover:text-[#50B78B] hover:underline transition-colors"
+  className="text-zinc-700 dark:text-zinc-300 hover:text-[#26704f] dark:hover:text-[#50B78B] hover:underline transition-colors"
 >
   {activity.contributor_name ?? activity.contributor}
 </Link>
@@ -258,7 +260,8 @@ export function PaginatedActivitySection({
                   size="sm"
                   onClick={goToPrevious}
                   disabled={currentPage === 1}
-                  className="h-8 px-2 sm:px-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#50B78B] transition-colors disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-inherit disabled:cursor-not-allowed cursor-pointer"
+                  aria-label="Previous page"
+                  className="h-8 px-2 sm:px-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-inherit disabled:cursor-not-allowed cursor-pointer"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   <span className="hidden sm:inline">Previous</span>
@@ -271,10 +274,12 @@ export function PaginatedActivitySection({
                       variant={currentPage === pageNum ? "default" : "ghost"}
                       size="sm"
                       onClick={() => goToPage(pageNum)}
+                      aria-label={`Page ${pageNum}`}
+                      aria-current={currentPage === pageNum ? "page" : undefined}
                       className={`h-8 w-8 p-0 cursor-pointer ${
                         currentPage === pageNum
-                          ? "bg-[#50B78B] text-white"
-                          : "hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#50B78B]"
+                          ? "bg-[#26704f] text-white dark:bg-[#50B78B] dark:text-zinc-950"
+                          : "hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#26704f] dark:hover:text-[#50B78B]"
                       }`}
                     >
                       {pageNum}
@@ -289,10 +294,12 @@ export function PaginatedActivitySection({
                         variant={currentPage === page ? "default" : "ghost"}
                         size="sm"
                         onClick={() => goToPage(page)}
+                        aria-label={`Page ${page}`}
+                        aria-current={currentPage === page ? "page" : undefined}
                         className={`h-8 w-8 p-0 cursor-pointer ${
                           currentPage === page
-                            ? "bg-[#50B78B] text-white"
-                            : "hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#50B78B]"
+                            ? "bg-[#26704f] text-white dark:bg-[#50B78B] dark:text-zinc-950"
+                            : "hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#26704f] dark:hover:text-[#50B78B]"
                         }`}
                       >
                         {page}
@@ -315,7 +322,8 @@ export function PaginatedActivitySection({
                   size="sm"
                   onClick={goToNext}
                   disabled={currentPage === totalPages}
-                  className="h-8 px-2 sm:px-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#50B78B] transition-colors disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-inherit disabled:cursor-not-allowed cursor-pointer"
+                  aria-label="Next page"
+                  className="h-8 px-2 sm:px-3 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:text-inherit disabled:cursor-not-allowed cursor-pointer"
                 >
                   <span className="hidden sm:inline">Next</span>
                   <ChevronRight className="h-4 w-4" />

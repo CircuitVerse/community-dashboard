@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ReviewMetricsCard } from "@/components/Analytics/ReviewMetricsCard";
 import { IssueTriageCard } from "@/components/Analytics/IssueTriageCard";
@@ -10,10 +11,17 @@ import { PendingReviewsList } from "@/components/Analytics/PendingReviewsList";
 import { ReadyToMergeList } from "@/components/Analytics/ReadyToMergeList";
 import { PendingTriageList } from "@/components/Analytics/PendingTriageList";
 import { getConfig } from "@/lib/config";
+import { buildPageMetadata } from "@/lib/seo";
+
+const config = getConfig();
+
+export const metadata: Metadata = buildPageMetadata(config, {
+  title: "Analytics",
+  description: `Comprehensive review and issue management metrics for ${config.org.name}.`,
+  path: "/analytics/",
+});
 
 export default async function AnalyticsPage() {
-  const config = getConfig();
-
   return (
     <div className="min-h-screen transition-colors">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 space-y-8">

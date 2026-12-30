@@ -121,6 +121,10 @@ export function ActivityTypes({ entries, totalActivities }: ActivityTypesProps) 
         <ChartContainer
           config={chartConfig}
           className="mx-auto aspect-square max-h-50 w-full"
+          role="img"
+          aria-label={`Distribution of ${totalActivities} activities: ${chartData
+            .map((item) => `${item.name} ${calcPercentage(item.value, totalActivities)}%`)
+            .join(", ")}.`}
         >
           <PieChart>
             <ChartTooltip
