@@ -74,4 +74,20 @@ describe("buildPageMetadata", () => {
       "https://cv-community-dashboard.netlify.app/"
     );
   });
+
+  it("throws when site_url is malformed", () => {
+    expect(() =>
+      buildPageMetadata(
+        {
+          ...config,
+          meta: { ...config.meta, site_url: "not-a-valid-url" },
+        },
+        {
+          title: "People",
+          description: "Meet the contributors",
+          path: "/people/",
+        }
+      )
+    ).toThrow();
+  });
 });

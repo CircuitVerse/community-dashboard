@@ -182,7 +182,7 @@ export const Footer = async ({ config }: FooterProps) => {
                   href="/"
                   className="group inline-flex w-fit items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors"
                 >
-                  <span className="text-zinc-400 group-hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors">
+                  <span className="text-zinc-400 group-hover:text-[#26704f] dark:group-hover:text-[#50B78B] transition-colors">
                     <HomeIcon className="h-4 w-4" />
                   </span>
                   Home
@@ -195,7 +195,7 @@ export const Footer = async ({ config }: FooterProps) => {
                   href="/leaderboard"
                   className="group inline-flex w-fit items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors"
                 >
-                  <span className="text-zinc-400 group-hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors">
+                  <span className="text-zinc-400 group-hover:text-[#26704f] dark:group-hover:text-[#50B78B] transition-colors">
                     <Trophy className="h-4 w-4" />
                   </span>
                   Leaderboard
@@ -208,7 +208,7 @@ export const Footer = async ({ config }: FooterProps) => {
                   href="/people"
                   className="group inline-flex w-fit items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors"
                 >
-                  <span className="text-zinc-400 group-hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors">
+                  <span className="text-zinc-400 group-hover:text-[#26704f] dark:group-hover:text-[#50B78B] transition-colors">
                     <Users className="h-4 w-4" />
                   </span>
                   People
@@ -221,7 +221,7 @@ export const Footer = async ({ config }: FooterProps) => {
                   href="/analytics"
                   className="group flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors"
                 >
-                  <span className="text-zinc-400 group-hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors">
+                  <span className="text-zinc-400 group-hover:text-[#26704f] dark:group-hover:text-[#50B78B] transition-colors">
                     <BarChart3 className="h-4 w-4" />
                   </span>
                   Analytics
@@ -234,7 +234,7 @@ export const Footer = async ({ config }: FooterProps) => {
                   href="/releases"
                   className="group inline-flex w-fit items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors"
                 >
-                  <span className="text-zinc-400 group-hover:text-[#26704f] dark:hover:text-[#50B78B] transition-colors">
+                  <span className="text-zinc-400 group-hover:text-[#26704f] dark:group-hover:text-[#50B78B] transition-colors">
                     <Tag className="h-4 w-4" />
                   </span>
                   Releases

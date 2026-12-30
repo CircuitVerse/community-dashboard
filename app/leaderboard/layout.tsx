@@ -7,7 +7,7 @@ const config = getConfig();
 export const metadata: Metadata = buildPageMetadata(config, {
   title: "Leaderboard",
   description: `Weekly, monthly, and yearly open-source contributor leaderboard for ${config.org.name}.`,
-  path: "/leaderboard/",
+  path: "/leaderboard/month/",
 });
 
 export default function LeaderboardLayout({
