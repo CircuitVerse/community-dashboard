@@ -1,5 +1,16 @@
+import type { Metadata } from "next";
 import { getReleases } from "@/lib/releases";
+import { getConfig } from "@/lib/config";
+import { buildPageMetadata } from "@/lib/seo";
 import ReleasesClient from "@/components/Releases/ReleasesClient";
+
+const config = getConfig();
+
+export const metadata: Metadata = buildPageMetadata(config, {
+  title: "Releases",
+  description: `Celebrating contributors across ${config.org.name} releases.`,
+  path: "/releases/",
+});
 
 export default async function ReleasesPage() {
   const releases = await getReleases();

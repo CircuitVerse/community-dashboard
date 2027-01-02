@@ -24,6 +24,7 @@ const geistMono = Geist_Mono({
 const config = getConfig();
 
 export const metadata: Metadata = {
+  metadataBase: new URL(config.meta.site_url),
   title: config.meta.title,
   description: config.meta.description,
   icons: {
@@ -32,10 +33,12 @@ export const metadata: Metadata = {
     apple: '/favicon.ico',
   },
   openGraph: {
+    type: "website",
+    siteName: config.org.name,
     title: config.meta.title,
     description: config.meta.description,
     images: [config.meta.image_url],
-    url: config.meta.site_url,
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",

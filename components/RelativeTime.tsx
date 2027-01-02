@@ -22,7 +22,11 @@ export default function RelativeTime({
 
   return (
     <Hint label={absoluteTime} side="top">
-      <time className={className}>
+      <time
+        className={className}
+        dateTime={date.toISOString()}
+        suppressHydrationWarning
+      >
         {isYesterday(date)
           ? "Yesterday"
           : formatTimeAgo(date)}

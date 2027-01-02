@@ -1,10 +1,13 @@
 import fs from "fs";
 import path from "path";
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import LeaderboardView from "@/components/Leaderboard/LeaderboardView";
 import { LeaderboardSkeleton } from "@/components/Leaderboard/LeaderboardSkeleton";
 import { type LeaderboardEntry } from "@/components/Leaderboard/LeaderboardCard";
 import { notFound } from "next/navigation";
+import { getConfig } from "@/lib/config";
+import { buildPageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return [
@@ -12,6 +15,29 @@ export function generateStaticParams() {
     { period: "month" },
     { period: "year" },
   ];
+}
+
+const PERIOD_LABELS = {
+  week: "Weekly",
+  month: "Monthly",
+  year: "Yearly",
+} as const;
+
+const config = getConfig();
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ period: string }>;
+}): Promise<Metadata> {
+  const { period } = await params;
+  const label = isValidPeriod(period) ? PERIOD_LABELS[period] : "Top";
+
+  return buildPageMetadata(config, {
+    title: `${label} Leaderboard`,
+    description: `${label} open-source contributor leaderboard for ${config.org.name}.`,
+    path: `/leaderboard/${period}/`,
+  });
 }
 
 type LeaderboardJSON = {
