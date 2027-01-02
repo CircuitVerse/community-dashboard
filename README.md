@@ -57,7 +57,9 @@ This project powers the **CircuitVerse Leaderboard**, which ranks contributors b
 
 - Pull Requests opened
 - Pull Requests merged
+- Pull Request reviews submitted
 - Issues opened
+- Issues labeled, assigned and closed
 
 👉 **GitHub Actions periodically fetch GitHub data and generate static JSON files**, which are then committed to the repository and served directly by the frontend.
 
@@ -143,14 +145,16 @@ types/
 
 ## 🧮 Scoring Model (current)
 
-| Activity        | Points |
-|-----------------|--------|
-| PR Merged       | 5      |
-| PR opened       | 2      |
-| Issue opened    | 1      |
-| PR reviewed     | 4      |
+| Activity         | Points | What counts |
+|------------------|--------|-------------|
+| PR merged        | 5      | A merged pull request |
+| Review submitted | 4      |Approval or change request on someone else's PR, once per PR per generation run |
+| PR opened        | 2      | Opening a pull request |
+| Issue labeled    | 2      | Adding a label (some, like `stale` or `duplicate`, don't count) |
+| Issue assigned   | 2      | Assigning an issue to someone else |
+| Issue opened     | 1      | Opening an issue |
+| Issue closed     | 1      | Closing an issue opened by someone else |
 
-> PR reviews and label triaging are intentionally excluded for now and will be added via separate issues.
 
 ---
 
