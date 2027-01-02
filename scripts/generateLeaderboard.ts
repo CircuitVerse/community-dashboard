@@ -1,10 +1,22 @@
 import fs from "fs";
 import path from "path";
 import { coreTeamMembers, alumniMembers } from "../lib/team-data";
+import { getConfig, getHiddenRoles } from "../lib/config";
+import { fetchPRReviews } from "../lib/reviewFetching";
+import {
+  deduplicateReviewActivities,
+  isEligibleReview,
+  REVIEW_POINTS,
+  selectLatestReviewActivities,
+} from "../lib/reviewScoring";
 
 // Create sets for fast lookup
-const CORE_TEAM_USERNAMES = new Set(coreTeamMembers.map(m => m.username.toLowerCase()));
-const ALUMNI_USERNAMES = new Set(alumniMembers.map(m => m.username.toLowerCase()));
+const CORE_TEAM_USERNAMES = new Set(
+  coreTeamMembers.map((m) => m.username.toLowerCase()),
+);
+const ALUMNI_USERNAMES = new Set(
+  alumniMembers.map((m) => m.username.toLowerCase()),
+);
 
 /* -------------------------------------------------------
    CONFIG
@@ -12,7 +24,7 @@ const ALUMNI_USERNAMES = new Set(alumniMembers.map(m => m.username.toLowerCase()
 
 const ORG = "CircuitVerse";
 const GITHUB_API = "https://api.github.com";
-const TOKEN = process.env.GITHUB_TOKEN
+const TOKEN = process.env.GITHUB_TOKEN;
 
 if (!TOKEN) {
   throw new Error("❌ GITHUB_TOKEN is required");
@@ -26,7 +38,7 @@ const POINTS = {
   "PR opened": 2,
   "PR merged": 5,
   "Issue opened": 1,
-  "Review submitted": 4,
+  "Review submitted": REVIEW_POINTS,
   "Issue labeled": 2,
   "Issue assigned": 2,
   "Issue closed": 1,
@@ -37,7 +49,14 @@ const POINTS = {
 ------------------------------------------------------- */
 
 export type RawActivity = {
-  type: "PR opened" | "PR merged" | "Issue opened" | "Review submitted" | "Issue labeled" | "Issue assigned" | "Issue closed";
+  type:
+    | "PR opened"
+    | "PR merged"
+    | "Issue opened"
+    | "Review submitted"
+    | "Issue labeled"
+    | "Issue assigned"
+    | "Issue closed";
   occured_at: string;
   title?: string | null;
   link?: string | null;
@@ -76,7 +95,12 @@ export type UserEntry = {
 };
 
 interface GitHubSearchItem {
-  user: { login: string; name?: string | null; avatar_url?: string | null; type?: string };
+  user: {
+    login: string;
+    name?: string | null;
+    avatar_url?: string | null;
+    type?: string;
+  };
   title: string;
   html_url: string;
   created_at: string;
@@ -111,8 +135,11 @@ function sleep(ms: number) {
 }
 
 // Dynamic rate limiting based on GitHub API headers
-async function smartSleep(res: Response, defaultMs: number = 500): Promise<void> {
-  const remaining = res.headers.get('x-ratelimit-remaining');
+async function smartSleep(
+  res: Response,
+  defaultMs: number = 500,
+): Promise<void> {
+  const remaining = res.headers.get("x-ratelimit-remaining");
   if (remaining) {
     const remainingCount = parseInt(remaining, 10);
     if (remainingCount > 500) {
@@ -150,7 +177,9 @@ function sanitizeTitle(title?: string | null) {
     .trim();
 }
 
-function isBotUser(user: { login?: string; type?: string } | null | undefined): boolean {
+function isBotUser(
+  user: { login?: string; type?: string } | null | undefined,
+): boolean {
   if (!user?.login) return true;
   if (user.type && user.type !== "User") return true;
   return user.login.endsWith("[bot]");
@@ -193,7 +222,7 @@ async function searchByDateChunks(
   start: Date,
   end: Date,
   stepDays = 30,
-  dateField = "created"
+  dateField = "created",
 ): Promise<GitHubSearchItem[]> {
   const all: GitHubSearchItem[] = [];
   let cursor = new Date(start);
@@ -210,8 +239,8 @@ async function searchByDateChunks(
     while (true) {
       const res = await ghSearch(
         `${GITHUB_API}/search/issues?q=${baseQuery}+${dateField}:${from}..${iso(
-          to
-        )}&per_page=100&page=${page}`
+          to,
+        )}&per_page=100&page=${page}`,
       );
 
       all.push(...(res.items ?? []));
@@ -229,31 +258,40 @@ async function searchByDateChunks(
    CORE HELPERS
 ------------------------------------------------------- */
 
+function getContributorRole(
+  username: string,
+  fallbackRole = "Contributor",
+): string {
+  const usernameLower = username.toLowerCase();
+
+  if (CORE_TEAM_USERNAMES.has(usernameLower)) {
+    return "Maintainer";
+  }
+
+  if (ALUMNI_USERNAMES.has(usernameLower)) {
+    return "Alumni";
+  }
+
+  return fallbackRole;
+}
+
 function ensureUser(
   map: Map<string, Contributor>,
-  user: { login: string; name?: string | null; avatar_url?: string | null }
+  user: { login: string; name?: string | null; avatar_url?: string | null },
 ): Contributor {
   if (!map.has(user.login)) {
-    // Determine role based on team membership
-    const usernameLower = user.login.toLowerCase();
-    let role = "Contributor";
-    if (CORE_TEAM_USERNAMES.has(usernameLower)) {
-      role = "Maintainer";
-    } else if (ALUMNI_USERNAMES.has(usernameLower)) {
-      role = "Alumni";
-    }
-    
     map.set(user.login, {
       username: user.login,
       name: user.name ?? null,
       avatar_url: user.avatar_url ?? null,
-      role,
+      role: getContributorRole(user.login),
       total_points: 0,
       activity_breakdown: {},
       daily_activity: [],
       raw_activities: [],
     });
   }
+
   return map.get(user.login)!;
 }
 
@@ -262,7 +300,7 @@ function addActivity(
   type: RawActivity["type"],
   date: string,
   points: number,
-  meta?: { title?: string; link?: string }
+  meta?: { title?: string; link?: string },
 ) {
   const day = date.split("T")[0]!;
 
@@ -317,7 +355,6 @@ interface GitHubIssueEvent {
   assignee?: { login: string };
 }
 
-
 async function fetchOrgRepos(): Promise<string[]> {
   const repos: string[] = [];
   let page = 1;
@@ -332,12 +369,13 @@ async function fetchOrgRepos(): Promise<string[]> {
           Authorization: `Bearer ${TOKEN}`,
           Accept: "application/vnd.github+json",
         },
-      }
+      },
     );
 
     if (!res.ok) {
-        console.error(`   ⚠️ Failed to fetch repos: ${res.status}`);
-        break;
+      throw new Error(
+        `Failed to fetch repositories: ${res.status} ${res.statusText}`,
+      );
     }
 
     await smartSleep(res, 500);
@@ -363,114 +401,98 @@ async function fetchRepoPRs(repo: string, since: Date): Promise<GitHubPR[]> {
           Authorization: `Bearer ${TOKEN}`,
           Accept: "application/vnd.github+json",
         },
-      }
+      },
     );
     if (!res.ok) {
-      console.error(`   ⚠️ Failed to fetch PRs for ${repo}: ${res.status}`);
-      break;
+      throw new Error(
+        `Failed to fetch PRs for ${repo}: ${res.status} ${res.statusText}`,
+      );
     }
     const data = await res.json();
     if (!data.length) break;
-    
+
     // Filter PRs updated since the cutoff date
     for (const pr of data) {
       if (pr.updated_at && new Date(pr.updated_at) >= since) {
         prs.push(pr);
       }
     }
-    
-    // Stop if we've gone past the since date
-    const lastPR = data[data.length - 1];
-    if (lastPR?.updated_at && new Date(lastPR.updated_at) < since) break;
-    
+
     page++;
     await smartSleep(res, 1000);
   }
   return prs;
 }
 
-async function fetchPRReviews(repo: string, prNumber: number): Promise<GitHubReview[]> {
-  const res = await fetch(
-    `${GITHUB_API}/repos/${ORG}/${repo}/pulls/${prNumber}/reviews`,
-    {
-      headers: {
-        Authorization: `Bearer ${TOKEN}`,
-        Accept: "application/vnd.github+json",
-      },
-    }
-  );
-  if (!res.ok) {
-    console.error(`   ⚠️ Failed to fetch reviews for ${repo}#${prNumber}: ${res.status}`);
-    return [];
-  }
-  await smartSleep(res, 500);
-  return res.json();
-}
-
 async function fetchAllReviews(
   users: Map<string, Contributor>,
-  since: Date,
-  now: Date
+  now: Date,
+  reviewWindowStart: Date,
 ) {
   console.log("🔍 Review submitted");
-  
-  // Fetch all repos in the organization
+
+  // Fetch PRs updated within the rolling 365-day window,
+  // even during incremental leaderboard updates.
   const allRepos = await fetchOrgRepos();
-  
-  // Track reviews to avoid duplicates (one review per reviewer per PR)
-  const reviewSeen = new Set<string>();
-  
-  // Parallel batch size
+
   const BATCH_SIZE = 5;
-  
+
   for (const repoName of allRepos) {
     console.log(`   → ${repoName}`);
-    const prs = await fetchRepoPRs(repoName, since);
-    console.log(`      ${prs.length} PRs found (fetching in batches of ${BATCH_SIZE})`);
-    
-    // Process PRs in parallel batches
+
+    const prs = await fetchRepoPRs(repoName, reviewWindowStart);
+
+    console.log(
+      `      ${prs.length} PRs found (fetching in batches of ${BATCH_SIZE})`,
+    );
+
     const prBatches = chunk(prs, BATCH_SIZE);
-    
+
     for (const batch of prBatches) {
-      // Fetch reviews for batch in parallel
       const reviewResults = await Promise.all(
-        batch.map(pr => fetchPRReviews(repoName, pr.number).then(reviews => ({ pr, reviews })))
+        batch.map((pr) =>
+          fetchPRReviews(repoName, pr.number, {
+            org: ORG,
+            token: TOKEN!,
+            apiUrl: GITHUB_API,
+            smartSleep,
+          }).then((reviews) => ({ pr, reviews })),
+        ),
       );
-      
-      // Process review results
+
       for (const { pr, reviews } of reviewResults) {
         for (const review of reviews) {
-          // Skip bots
-          if (!review.user?.login) continue;
-          if (review.user.login.endsWith("[bot]")) continue;
-          if (review.user.type && review.user.type !== "User") continue;
-          
-          // Skip self-reviews
-          if (review.user.login === pr.user.login) continue;
-          
-          // Only count approved or changes_requested
-          if (!["APPROVED", "CHANGES_REQUESTED"].includes(review.state)) continue;
-          
-          // Check date
           const reviewDate = new Date(review.submitted_at);
-          if (reviewDate < since || reviewDate > now) continue;
-          
-          // Deduplicate: only count one review per reviewer per PR
-          const dedupKey = `${review.user.login}:${repoName}:${pr.number}`;
-          if (reviewSeen.has(dedupKey)) continue;
-          reviewSeen.add(dedupKey);
-          
+
+          if (reviewDate < reviewWindowStart || reviewDate > now) {
+            continue;
+          }
+
+          if (
+            !isEligibleReview({
+              reviewer: review.user,
+              prAuthor: pr.user.login,
+              repo: repoName,
+              prNumber: pr.number,
+              state: review.state,
+            })
+          ) {
+            continue;
+          }
+
           addActivity(
             ensureUser(users, review.user),
             "Review submitted",
             review.submitted_at,
             POINTS["Review submitted"],
-            { title: `Review on PR #${pr.number}`, link: `https://github.com/${ORG}/${repoName}/pull/${pr.number}` }
+            {
+              title: `Review on PR #${pr.number}`,
+              link: `https://github.com/${ORG}/${repoName}/pull/${pr.number}`,
+            },
           );
         }
       }
-      
-      // Small delay between batches to avoid overwhelming the API
+
       await sleep(300);
     }
   }
@@ -493,10 +515,10 @@ export type RepoStats = {
     pr_merged: number;
     issue_created: number;
     currentTotalContribution: number;
-  }
+  };
   previous: {
     pr_merged: number;
-  }
+  };
   growth: {
     pr_merged: number;
   };
@@ -504,30 +526,30 @@ export type RepoStats = {
 
 // ------ Helpers ------
 
-async function fetchRepoMeta(repo:string) {
-   const res = await fetch(`${GITHUB_API}/repos/${ORG}/${repo}`, {
+async function fetchRepoMeta(repo: string) {
+  const res = await fetch(`${GITHUB_API}/repos/${ORG}/${repo}`, {
     headers: {
       Authorization: `Bearer ${TOKEN}`,
       Accept: "application/vnd.github+json",
-    }
+    },
   });
 
   if (!res.ok) return null;
-  await smartSleep(res, 300)
-  return res.json()
+  await smartSleep(res, 300);
+  return res.json();
 }
 
 async function fetchAll<T = any>(url: string): Promise<T[]> {
-   let page = 1;
-   const results: T[] = [];
-   while (true) {
+  let page = 1;
+  const results: T[] = [];
+  while (true) {
     const join = url.includes("?") ? "&" : "?";
     const res = await fetch(`${url}${join}per_page=100&page=${page}`, {
-       headers: {
-         Authorization: `Bearer ${TOKEN}`,
-         Accept: "application/vnd.github+json",
-       },
-     });
+      headers: {
+        Authorization: `Bearer ${TOKEN}`,
+        Accept: "application/vnd.github+json",
+      },
+    });
 
     if (!res.ok) {
       const text = await res.text().catch(() => "");
@@ -537,26 +559,26 @@ async function fetchAll<T = any>(url: string): Promise<T[]> {
     const data: T[] = await res.json();
     results.push(...data);
 
-     if (data.length < 100) break;
-     page++;
-   }
+    if (data.length < 100) break;
+    page++;
+  }
 
-   return results;
- }
+  return results;
+}
 
 // ------ Metric fetchers ------
 
 async function fetchIssuesCreated(repo: string, current_start: Date) {
   console.log("      🔎 Fetching current issues...");
   const issues = await fetchAll(
-    `${GITHUB_API}/repos/${ORG}/${repo}/issues?state=all&since=${iso(current_start)}`
+    `${GITHUB_API}/repos/${ORG}/${repo}/issues?state=all&since=${iso(current_start)}`,
   );
 
   return issues.filter(
-    i =>
+    (i) =>
       !i.pull_request &&
       new Date(i.created_at) >= current_start &&
-      !isBotUser(i.user)
+      !isBotUser(i.user),
   ).length;
 }
 
@@ -569,7 +591,12 @@ async function fetchPRsOpened(repo: string, current_start: Date) {
   while (true) {
     const res = await fetch(
       `${GITHUB_API}/repos/${ORG}/${repo}/pulls?state=all&sort=created&direction=desc&per_page=100&page=${page}`,
-      { headers: { Authorization: `Bearer ${TOKEN}`, Accept: "application/vnd.github+json" } }
+      {
+        headers: {
+          Authorization: `Bearer ${TOKEN}`,
+          Accept: "application/vnd.github+json",
+        },
+      },
     );
 
     if (!res.ok) break;
@@ -578,10 +605,10 @@ async function fetchPRsOpened(repo: string, current_start: Date) {
 
     const prs = await res.json();
     if (!prs.length) break;
-    
+
     for (const pr of prs) {
       if (new Date(pr.created_at) < current_start) return count; // Early exit
-     if (!isBotUser(pr.user)) count++;
+      if (!isBotUser(pr.user)) count++;
     }
 
     if (prs.length < 100) break;
@@ -591,10 +618,15 @@ async function fetchPRsOpened(repo: string, current_start: Date) {
   return count;
 }
 
-async function fetchPRsMerge(repo:string, current_start: Date, previous_start: Date, now: Date) {
+async function fetchPRsMerge(
+  repo: string,
+  current_start: Date,
+  previous_start: Date,
+  now: Date,
+) {
   console.log("      🔎 Fetching PRs merged...");
   const prs = await fetchAll(
-    `${GITHUB_API}/repos/${ORG}/${repo}/pulls?state=closed&sort=updated&direction=desc`
+    `${GITHUB_API}/repos/${ORG}/${repo}/pulls?state=closed&sort=updated&direction=desc`,
   );
 
   let current = 0;
@@ -611,21 +643,25 @@ async function fetchPRsMerge(repo:string, current_start: Date, previous_start: D
   return { current, previous };
 }
 
-function writeRepoOverview(repo:RepoStats[]) {
+function writeRepoOverview(repo: RepoStats[]) {
   fs.writeFileSync(
-      path.join(process.cwd(), "public", "leaderboard", "overview.json"),
-      JSON.stringify({
+    path.join(process.cwd(), "public", "leaderboard", "overview.json"),
+    JSON.stringify(
+      {
         updatedAt: Date.now(),
         period: "Last_30days",
-        repos: repo
-      }, null, 2)
-    );
-    console.log(`✅ Generated overview.json (${repo.length} repos)`);
+        repos: repo,
+      },
+      null,
+      2,
+    ),
+  );
+  console.log(`✅ Generated overview.json (${repo.length} repos)`);
 }
 
 async function generateRepoOverview() {
   console.log("📊 Generating repo overview");
-  
+
   const NOW = new Date();
   const CURRENT_START = daysAgo(30);
   const PREVIOUS_START = daysAgo(60);
@@ -647,14 +683,15 @@ async function generateRepoOverview() {
       console.log(`      📈 Fetching CURRENT stats`);
       const issue_created = await fetchIssuesCreated(repo, CURRENT_START);
       const pr_opened = await fetchPRsOpened(repo, CURRENT_START);
-      const { current: pr_merged, previous: pr_merged_prev } = await fetchPRsMerge(repo, CURRENT_START, PREVIOUS_START, NOW);
-      
+      const { current: pr_merged, previous: pr_merged_prev } =
+        await fetchPRsMerge(repo, CURRENT_START, PREVIOUS_START, NOW);
+
       const currentTotal = issue_created + pr_opened + pr_merged;
       res.push({
         name: repo,
         description: meta.description,
         language: meta.language,
-        avatar_url: meta.owner?.avatar_url ?? '',
+        avatar_url: meta.owner?.avatar_url ?? "",
         html_url: meta.html_url,
         stars: meta.stargazers_count,
         forks: meta.forks,
@@ -662,7 +699,7 @@ async function generateRepoOverview() {
           pr_opened,
           pr_merged,
           issue_created,
-          currentTotalContribution: currentTotal
+          currentTotalContribution: currentTotal,
         },
         previous: {
           pr_merged: pr_merged_prev,
@@ -688,40 +725,46 @@ async function generateRepoOverview() {
 async function fetchIssueTriagingActivities(
   users: Map<string, Contributor>,
   since: Date,
-  now: Date
+  now: Date,
 ) {
   console.log("🔍 Issue triaging activities");
-  
+
   // Use GitHub Search API for better historical coverage
   console.log("   📌 Fetching issue events (labeled, assigned, closed)...");
-  
+
   // Search for issues that were updated in our timeframe to capture triaging activities
   const updatedIssues = await searchByDateChunks(
     `org:${ORG}+is:issue`,
     since,
     now,
     30,
-    "updated"
+    "updated",
   );
-  
-  console.log(`   📊 Found ${updatedIssues.length} updated issues to scan for triaging activities`);
-  
+
+  console.log(
+    `   📊 Found ${updatedIssues.length} updated issues to scan for triaging activities`,
+  );
+
   // Process issues in batches to avoid rate limiting
   const batchSize = 10;
   const issueBatches = chunk(updatedIssues, batchSize);
-  
+
   for (const [batchIndex, batch] of issueBatches.entries()) {
-    console.log(`   🔄 Processing issue batch ${batchIndex + 1}/${issueBatches.length}...`);
-    
+    console.log(
+      `   🔄 Processing issue batch ${batchIndex + 1}/${issueBatches.length}...`,
+    );
+
     // Process each issue for events
     await Promise.all(
-      batch.map(issue => processIssueTriagingEvents(users, issue, since, now))
+      batch.map((issue) =>
+        processIssueTriagingEvents(users, issue, since, now),
+      ),
     );
-    
+
     // Small delay between batches
     await sleep(1000);
   }
-  
+
   console.log("✅ Issue triaging activities scan completed");
 }
 
@@ -729,20 +772,20 @@ async function processIssueTriagingEvents(
   users: Map<string, Contributor>,
   issue: GitHubSearchItem,
   since: Date,
-  now: Date
+  now: Date,
 ) {
   try {
     // Extract repo name from html_url
     const url = new URL(issue.html_url);
-    const pathParts = url.pathname.split('/').filter(Boolean);
+    const pathParts = url.pathname.split("/").filter(Boolean);
     // Expected: [org, repo, 'issues', number]
-    if (pathParts.length < 4 || pathParts[2] !== 'issues') return;
-    
+    if (pathParts.length < 4 || pathParts[2] !== "issues") return;
+
     const repoName = pathParts[1];
     const issueNumber = pathParts[3];
-    
+
     if (!repoName || !issueNumber || isNaN(Number(issueNumber))) return;
-    
+
     // Fetch issue events (labeled, assigned, closed)
     const eventsRes = await fetch(
       `${GITHUB_API}/repos/${ORG}/${repoName}/issues/${issueNumber}/events`,
@@ -751,26 +794,28 @@ async function processIssueTriagingEvents(
           Authorization: `Bearer ${TOKEN}`,
           Accept: "application/vnd.github+json",
         },
-      }
+      },
     );
-    
+
     if (!eventsRes.ok) {
-      console.error(`     ⚠️ Failed to fetch events for ${repoName}#${issueNumber}: ${eventsRes.status}`);
+      console.error(
+        `     ⚠️ Failed to fetch events for ${repoName}#${issueNumber}: ${eventsRes.status}`,
+      );
       return;
     }
-    
+
     const events: GitHubIssueEvent[] = await eventsRes.json();
     await smartSleep(eventsRes, 500);
-    
+
     // Process events for triaging activities
     for (const event of events) {
       if (!event.actor?.login || isBotUser(event.actor)) continue;
-      
+
       const eventDate = new Date(event.created_at);
       if (eventDate < since || eventDate > now) continue;
-      
+
       const user = ensureUser(users, event.actor);
-      
+
       switch (event.event) {
         case "labeled":
           // Only count meaningful labels (not automated ones)
@@ -780,14 +825,14 @@ async function processIssueTriagingEvents(
               "Issue labeled",
               event.created_at,
               POINTS["Issue labeled"],
-              { 
-                title: `Labeled issue #${issueNumber}: ${event.label.name}`, 
-                link: issue.html_url 
-              }
+              {
+                title: `Labeled issue #${issueNumber}: ${event.label.name}`,
+                link: issue.html_url,
+              },
             );
           }
           break;
-          
+
         case "assigned":
           // Only count assignments where the actor is not assigning themselves
           if (event.assignee && event.actor.login !== event.assignee.login) {
@@ -796,14 +841,14 @@ async function processIssueTriagingEvents(
               "Issue assigned",
               event.created_at,
               POINTS["Issue assigned"],
-              { 
-                title: `Assigned issue #${issueNumber} to ${event.assignee.login}`, 
-                link: issue.html_url 
-              }
+              {
+                title: `Assigned issue #${issueNumber} to ${event.assignee.login}`,
+                link: issue.html_url,
+              },
             );
           }
           break;
-          
+
         case "closed":
           // Only count manual closures by maintainers
           if (event.actor.login !== issue.user.login) {
@@ -812,10 +857,10 @@ async function processIssueTriagingEvents(
               "Issue closed",
               event.created_at,
               POINTS["Issue closed"],
-              { 
-                title: `Closed issue #${issueNumber}: ${sanitizeTitle(issue.title)}`, 
-                link: issue.html_url 
-              }
+              {
+                title: `Closed issue #${issueNumber}: ${sanitizeTitle(issue.title)}`,
+                link: issue.html_url,
+              },
             );
           }
           break;
@@ -829,20 +874,19 @@ async function processIssueTriagingEvents(
 // Helper function to filter out automated labels
 function isAutomatedLabel(labelName: string): boolean {
   const automatedLabels = [
-    'stale',
-    'wontfix',
-    'duplicate',
-    'invalid',
-    'dependencies',
-    'security',
-    'github_actions'
+    "stale",
+    "wontfix",
+    "duplicate",
+    "invalid",
+    "dependencies",
+    "security",
+    "github_actions",
   ];
-  
-  return automatedLabels.some(auto => 
-    labelName.toLowerCase().includes(auto.toLowerCase())
+
+  return automatedLabels.some((auto) =>
+    labelName.toLowerCase().includes(auto.toLowerCase()),
   );
 }
-
 
 /* -------------------------------------------------------
    INCREMENTAL UPDATE HELPERS
@@ -867,7 +911,12 @@ interface ExistingYearData {
 }
 
 function loadExistingYearData(): ExistingYearData | null {
-  const filePath = path.join(process.cwd(), "public", "leaderboard", "year.json");
+  const filePath = path.join(
+    process.cwd(),
+    "public",
+    "leaderboard",
+    "year.json",
+  );
   if (!fs.existsSync(filePath)) return null;
   try {
     const data = JSON.parse(fs.readFileSync(filePath, "utf-8"));
@@ -879,27 +928,29 @@ function loadExistingYearData(): ExistingYearData | null {
 
 function mergeExistingActivities(
   users: Map<string, Contributor>,
-  existing: ExistingYearData | null
+  existing: ExistingYearData | null,
 ) {
   if (!existing) return;
-  
+
   for (const entry of existing.entries) {
     // Create or get user
     let user = users.get(entry.username);
+
     if (!user) {
       user = {
         username: entry.username,
         name: entry.name,
         avatar_url: entry.avatar_url,
-        role: entry.role,
+        role: getContributorRole(entry.username, entry.role),
         total_points: 0,
         activity_breakdown: {},
         daily_activity: [],
         raw_activities: [],
       };
+
       users.set(entry.username, user);
     }
-    
+
     // Merge raw_activities from existing data
     if (entry.raw_activities) {
       for (const act of entry.raw_activities) {
@@ -909,67 +960,83 @@ function mergeExistingActivities(
   }
 }
 
-function deduplicateAndRecalculate(users: Map<string, Contributor>) {
+function deduplicateAndRecalculate(
+  users: Map<string, Contributor>,
+  reviewWindowStart: Date,
+) {
   for (const user of users.values()) {
-    // Deduplicate raw_activities by unique key
+    const latestReviews = new Set(
+      selectLatestReviewActivities(user.raw_activities, reviewWindowStart),
+    );
+
     const seen = new Set<string>();
-    user.raw_activities = user.raw_activities.filter(act => {
+
+    const nonReviewActivities = user.raw_activities.filter((act) => {
+      if (act.type === "Review submitted") return false;
+
       const key = `${act.type}:${act.occured_at}:${act.link ?? act.title}`;
+
       if (seen.has(key)) return false;
+
       seen.add(key);
       return true;
     });
-    
-    // Recalculate totals from deduplicated activities
+
+    const reviewActivities = deduplicateReviewActivities(
+      user.raw_activities,
+    ).filter((act) => act.type === "Review submitted");
+
+    user.raw_activities = [...nonReviewActivities, ...reviewActivities];
+
     user.total_points = 0;
     user.activity_breakdown = {};
     user.daily_activity = [];
-    
+
     const dailyMap = new Map<string, { count: number; points: number }>();
-    
+
     for (const act of user.raw_activities) {
-      // Update total points
+      if (act.type === "Review submitted" && !latestReviews.has(act)) {
+        continue;
+      }
+
       user.total_points += act.points;
-      
-      // Update activity breakdown
+
       if (!user.activity_breakdown[act.type]) {
         user.activity_breakdown[act.type] = { count: 0, points: 0 };
       }
+
       const breakdown = user.activity_breakdown[act.type]!;
       breakdown.count++;
       breakdown.points += act.points;
-      
-      // Update daily activity
+
       const day = act.occured_at.slice(0, 10);
+
       if (!dailyMap.has(day)) {
         dailyMap.set(day, { count: 0, points: 0 });
       }
+
       const d = dailyMap.get(day)!;
       d.count++;
       d.points += act.points;
     }
-    
-    // Convert daily map to array
+
     user.daily_activity = [...dailyMap.entries()]
       .map(([date, d]) => ({ date, count: d.count, points: d.points }))
       .sort((a, b) => b.date.localeCompare(a.date));
   }
 }
 
-/* -------------------------------------------------------
-   GENERATE YEAR
-------------------------------------------------------- */
-
 async function generateYear() {
   console.log("🚀 Generating leaderboard");
 
   const now = new Date();
+  const reviewWindowStart = daysAgo(365);
   const users = new Map<string, Contributor>();
-  
+
   // Load existing data for incremental update
   const existing = loadExistingYearData();
   const isIncremental = existing?.lastFetchedAt != null;
-  
+
   // Determine fetch start date
   let since: Date;
   if (isIncremental && existing?.lastFetchedAt) {
@@ -978,7 +1045,7 @@ async function generateYear() {
     console.log(`📦 Incremental update since ${iso(since)}`);
   } else {
     // Full fetch: last 365 days
-    since = daysAgo(365);
+    since = reviewWindowStart;
     console.log(`📦 Full fetch from ${iso(since)}`);
   }
 
@@ -990,7 +1057,7 @@ async function generateYear() {
       "PR opened",
       pr.created_at,
       POINTS["PR opened"],
-      { title: pr.title, link: pr.html_url }
+      { title: pr.title, link: pr.html_url },
     );
   }
 
@@ -1000,7 +1067,7 @@ async function generateYear() {
     since,
     now,
     30,
-    "merged"
+    "merged",
   )) {
     if (isBotUser(pr.user)) continue;
     addActivity(
@@ -1008,7 +1075,7 @@ async function generateYear() {
       "PR merged",
       pr.closed_at!,
       POINTS["PR merged"],
-      { title: pr.title, link: pr.html_url }
+      { title: pr.title, link: pr.html_url },
     );
   }
 
@@ -1016,7 +1083,7 @@ async function generateYear() {
   for (const issue of await searchByDateChunks(
     `org:${ORG}+is:issue`,
     since,
-    now
+    now,
   )) {
     if (isBotUser(issue.user)) continue;
     addActivity(
@@ -1024,25 +1091,25 @@ async function generateYear() {
       "Issue opened",
       issue.created_at,
       POINTS["Issue opened"],
-      { title: issue.title, link: issue.html_url }
+      { title: issue.title, link: issue.html_url },
     );
   }
 
-  // Fetch reviews
-  await fetchAllReviews(users, since, now);
-  
-  // Fetch issue triaging activities
-  await fetchIssueTriagingActivities(users, since, now);
-  
-  // Merge existing activities (incremental mode)
+  // Merge existing activities before fetching new reviews
   if (isIncremental) {
     console.log("🔄 Merging with existing data...");
     mergeExistingActivities(users, existing);
   }
-  
+
+  // Fetch reviews
+  await fetchAllReviews(users, now, reviewWindowStart);
+
+  // Fetch issue triaging activities
+  await fetchIssueTriagingActivities(users, since, now);
+
   // Deduplicate and recalculate all totals
   console.log("🧹 Deduplicating activities...");
-  deduplicateAndRecalculate(users);
+  deduplicateAndRecalculate(users, reviewWindowStart);
 
   const entries = [...users.values()]
     .filter((u) => u.total_points > 0)
@@ -1052,12 +1119,12 @@ async function generateYear() {
   fs.mkdirSync(outDir, { recursive: true });
 
   // Calculate actual date range (always show full year range for display)
-  const displaySince = daysAgo(365);
-  
+  const displaySince = reviewWindowStart;
+
   const yearData = {
     period: "year",
     updatedAt: Date.now(),
-    lastFetchedAt: Date.now(),  // Track when we last fetched for incremental updates
+    lastFetchedAt: now.getTime(), // Track capture time for incremental updates
     startDate: iso(displaySince),
     endDate: iso(now),
     hiddenRoles: [],
@@ -1067,7 +1134,7 @@ async function generateYear() {
 
   fs.writeFileSync(
     path.join(outDir, "year.json"),
-    JSON.stringify(yearData, null, 2)
+    JSON.stringify(yearData, null, 2),
   );
 
   const mode = isIncremental ? "(incremental)" : "(full)";
@@ -1076,7 +1143,7 @@ async function generateYear() {
   derivePeriod(yearData, 7, "week");
   derivePeriod(yearData, 30, "month");
   generateRecentActivities(yearData);
-  await generateRepoOverview()
+  await generateRepoOverview();
 }
 
 /* -------------------------------------------------------
@@ -1088,16 +1155,25 @@ function derivePeriod(source: YearData, days: number, period: string) {
 
   const entries = source.entries
     .map((entry: Contributor) => {
-      const acts = entry.raw_activities.filter(
-        (a) => new Date(a.occured_at) >= cutoff
+      const latestReviews = selectLatestReviewActivities(
+        entry.raw_activities,
+        daysAgo(365),
       );
+
+      const acts = [
+        ...entry.raw_activities.filter(
+          (a) =>
+            a.type !== "Review submitted" && new Date(a.occured_at) >= cutoff,
+        ),
+        ...latestReviews.filter((a) => new Date(a.occured_at) >= cutoff),
+      ];
       if (acts.length === 0) return null;
 
       const breakdown: Record<string, { count: number; points: number }> = {};
       const daily: Record<string, DailyActivity> = {};
       let total = 0;
 
-       for (const a of acts) {
+      for (const a of acts) {
         const day = a.occured_at.split("T")[0]!;
 
         total += a.points;
@@ -1127,7 +1203,10 @@ function derivePeriod(source: YearData, days: number, period: string) {
       };
     })
     .filter(Boolean)
-    .sort((a: UserEntry | null, b: UserEntry | null) => (b?.total_points ?? 0) - (a?.total_points ?? 0));
+    .sort(
+      (a: UserEntry | null, b: UserEntry | null) =>
+        (b?.total_points ?? 0) - (a?.total_points ?? 0),
+    );
 
   fs.writeFileSync(
     path.join(process.cwd(), "public", "leaderboard", `${period}.json`),
@@ -1142,8 +1221,8 @@ function derivePeriod(source: YearData, days: number, period: string) {
         entries,
       },
       null,
-      2
-    )
+      2,
+    ),
   );
 
   console.log(`✅ Generated ${period}.json`);
@@ -1158,7 +1237,15 @@ function generateRecentActivities(source: YearData, days = 14) {
   const groups = new Map<string, RecentActivityItem[]>();
 
   for (const entry of source.entries) {
+    const latestReviews = new Set(
+      selectLatestReviewActivities(entry.raw_activities, daysAgo(365)),
+    );
+
     for (const act of entry.raw_activities) {
+      if (act.type === "Review submitted" && !latestReviews.has(act)) {
+        continue;
+      }
+
       const day = act.occured_at.split("T")[0]!;
       if (new Date(day) < cutoff) continue;
 
@@ -1179,8 +1266,8 @@ function generateRecentActivities(source: YearData, days = 14) {
     JSON.stringify(
       { updatedAt: Date.now(), groups: [...groups.entries()] },
       null,
-      2
-    )
+      2,
+    ),
   );
 
   console.log("✅ Generated recent-activities.json");
