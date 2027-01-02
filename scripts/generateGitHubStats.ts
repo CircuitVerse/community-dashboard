@@ -100,7 +100,7 @@ async function fetchAllPages<T = unknown>(url: string): Promise<T[]> {
       if (data.length < 100) break;
       page++;
     } catch (e) {
-      console.warn(`Warning: Failed to fetch page ${page} of ${url}`, e);
+      console.warn(`Warning: Failed to fetch page ${page} of ${url}`);
       break;
     }
   }
@@ -115,7 +115,7 @@ async function fetchSearchCount(query: string): Promise<number> {
     );
     return data?.total_count || 0;
   } catch (e) {
-    console.warn(`Warning: Failed search query '${query}'`, e);
+    console.warn(`Warning: Failed search query '${query}'`);
     return 0;
   }
 }
@@ -183,7 +183,7 @@ async function fetchOrgStats(): Promise<OrgStats> {
       useLocalData = false;
     }
   } catch (e) {
-    console.log("   ⚠️ Failed to read overview.json, falling back to API");
+    console.log("   ⚠️ Failed to read overview.json, falling back to API",e);
     useLocalData = false;
   }
 
